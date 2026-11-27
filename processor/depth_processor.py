@@ -355,11 +355,11 @@ class Depth_Processor:
 
 # ---------------------------------------------------------------------- MAIN FUNCTION # ---------------------------------------------------------------------- 
 
-datapath = './data/nuScenes/NUSCv1.0-trainval_12hz/CAM_FRONT'
-
-proc = Depth_Processor(root = datapath)
-proc.process(0,100, use_gt = None) # Use start_id, end_id if you have multiple threads 
+if __name__ == '__main__':
+    datapath = './data/nuScenes/NUSCv1.0-trainval_12hz/CAM_FRONT'
+    proc = Depth_Processor(root=datapath)
+    proc.process(0, 100, use_gt=None)
 
 # For training datasets, toggle the use_gt='instrinsics-of-respective-datasets.json' to generate reliable depth for training
 # For testing, we will be using estimated depth for paper benchmarking
-# ------------------------------------------------------------------------------------------------------------------------------------------------------------- 
+# -------------------------------------------------------------------------------------------------------------------------------------------------------------

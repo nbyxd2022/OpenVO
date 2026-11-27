@@ -1,0 +1,9 @@
+{
+  "poses": 271,
+  "duration_s": 28.10894,
+  "gt_length_m": 393.6451343898442,
+  "pred_length_m": 404.712457892543,
+  "end_position_error_m": 31.73239550990639,
+  "max_reference_position_delta_m": 0.0597454677094354,
+  "reference_position_rmse_m": 0.027010360245565933
+}

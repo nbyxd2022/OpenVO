@@ -1,0 +1,48 @@
+{
+  "Street_01": {
+    "reference_m": 12.570392722739117,
+    "reference_on_accepted_m": 7.504762365708743,
+    "reference_on_held_m": 5.065630357030375,
+    "longest_hold_pairs": 17,
+    "accepted_pairs": 178,
+    "pairs": 264,
+    "OpenVO": {
+      "accepted_path_m": 40.43310778275044,
+      "failed_path_m": 32.428141974056004,
+      "ATE_m": 19.969107262540057
+    },
+    "PnP with hold": {
+      "accepted_path_m": 13.14553229287945,
+      "failed_path_m": 0.0,
+      "ATE_m": 0.4367132706698025
+    },
+    "PnP with short keyframes": {
+      "accepted_path_m": 14.168858094597832,
+      "failed_path_m": 3.0634973434124158,
+      "ATE_m": 1.311308399882825
+    }
+  },
+  "Street_02": {
+    "reference_m": 35.04139257773621,
+    "reference_on_accepted_m": 20.115466287382322,
+    "reference_on_held_m": 14.925926290353889,
+    "longest_hold_pairs": 52,
+    "accepted_pairs": 378,
+    "pairs": 606,
+    "OpenVO": {
+      "accepted_path_m": 129.68381507559337,
+      "failed_path_m": 95.75390948584051,
+      "ATE_m": 52.32954730587269
+    },
+    "PnP with hold": {
+      "accepted_path_m": 34.71394651398225,
+      "failed_path_m": 0.0,
+      "ATE_m": 1.6759140002975061
+    },
+    "PnP with short keyframes": {
+      "accepted_path_m": 37.33320640682494,
+      "failed_path_m": 6.569627064844489,
+      "ATE_m": 2.8506822366608775
+    }
+  }
+}

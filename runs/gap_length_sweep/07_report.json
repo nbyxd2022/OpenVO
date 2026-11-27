@@ -1,0 +1,332 @@
+{
+  "seq": "07",
+  "start": 0,
+  "source_frames": 151,
+  "gap_lengths": {
+    "1": {
+      "missing_frames_per_gap": 1,
+      "gap_frame_stride": 2,
+      "gap_duration_s_range": [
+        0.2072689999999997,
+        0.20887999999999884
+      ],
+      "retained_frames": 141,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.07700497259390768,
+            "long_gap_translation_p90_m": 0.12254977117521283,
+            "ATE_m": 6.979566756818987,
+            "path_m": 90.40202891878047
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.0838895366311047,
+            "long_gap_translation_p90_m": 0.11785390003020707,
+            "ATE_m": 6.939936155099699,
+            "path_m": 90.32756501806284
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.08087332488008972,
+            "long_gap_translation_p90_m": 0.11581287183012491,
+            "ATE_m": 6.985353837900495,
+            "path_m": 90.4312734644997
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.08109951860194628,
+            "long_gap_translation_p90_m": 0.12473221508255687,
+            "ATE_m": 7.023126437623952,
+            "path_m": 90.50721093846461
+          },
+          "eligible_gaps": 10
+        },
+        "independent": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.10191533803204592,
+            "long_gap_translation_p90_m": 0.171240978890134,
+            "ATE_m": 7.669122996491519,
+            "path_m": 92.0399623206112
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.09374784599260286,
+            "long_gap_translation_p90_m": 0.163534168405041,
+            "ATE_m": 7.556357497404283,
+            "path_m": 91.9828304081329
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.10765941326791803,
+            "long_gap_translation_p90_m": 0.21419921919444504,
+            "ATE_m": 7.632990072420736,
+            "path_m": 92.12840289992228
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.106292586848025,
+            "long_gap_translation_p90_m": 0.19542810984956074,
+            "ATE_m": 7.681902086411583,
+            "path_m": 92.13454863226539
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "2": {
+      "missing_frames_per_gap": 2,
+      "gap_frame_stride": 3,
+      "gap_duration_s_range": [
+        0.3110179999999998,
+        0.31337999999999866
+      ],
+      "retained_frames": 131,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.20981251204534238,
+            "long_gap_translation_p90_m": 0.2799955593770056,
+            "ATE_m": 6.936893800086153,
+            "path_m": 90.76971160505977
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.15218583382549689,
+            "long_gap_translation_p90_m": 0.24120754066487432,
+            "ATE_m": 6.592083203109616,
+            "path_m": 90.30069607923721
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.12620428938399164,
+            "long_gap_translation_p90_m": 0.18127229698981123,
+            "ATE_m": 6.686156821197983,
+            "path_m": 90.43324534684126
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.147525868379952,
+            "long_gap_translation_p90_m": 0.21051972415452272,
+            "ATE_m": 6.757585594828935,
+            "path_m": 90.26366593741466
+          },
+          "eligible_gaps": 10
+        },
+        "independent": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.20687297064246368,
+            "long_gap_translation_p90_m": 0.3099926040987258,
+            "ATE_m": 7.558658980698864,
+            "path_m": 92.00450513631851
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.16139532729454198,
+            "long_gap_translation_p90_m": 0.3152196177372375,
+            "ATE_m": 7.229742218711264,
+            "path_m": 91.90287247391103
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.16409681289910674,
+            "long_gap_translation_p90_m": 0.3111500518574632,
+            "ATE_m": 7.368940088676725,
+            "path_m": 92.1493909521688
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.15286661658215614,
+            "long_gap_translation_p90_m": 0.21417000570954453,
+            "ATE_m": 7.4449569173637125,
+            "path_m": 91.81285112166537
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "3": {
+      "missing_frames_per_gap": 3,
+      "gap_frame_stride": 4,
+      "gap_duration_s_range": [
+        0.4144939999999999,
+        0.41774999999999984
+      ],
+      "retained_frames": 121,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.42704407774338443,
+            "long_gap_translation_p90_m": 0.6751475406836608,
+            "ATE_m": 8.587430322963447,
+            "path_m": 89.65575429601695
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.20563300959257563,
+            "long_gap_translation_p90_m": 0.32973771067839047,
+            "ATE_m": 8.25321634904217,
+            "path_m": 89.77571051389859
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.12381032446883662,
+            "long_gap_translation_p90_m": 0.219511945335333,
+            "ATE_m": 8.306188167493264,
+            "path_m": 89.71100896780266
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.3106120965575107,
+            "long_gap_translation_p90_m": 0.6707399082577459,
+            "ATE_m": 8.36183372009864,
+            "path_m": 88.69693932493936
+          },
+          "eligible_gaps": 10
+        },
+        "independent": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.3836759353489173,
+            "long_gap_translation_p90_m": 0.6838293154728964,
+            "ATE_m": 9.08853580276154,
+            "path_m": 90.40130476529794
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.22388256465228676,
+            "long_gap_translation_p90_m": 0.403313012337688,
+            "ATE_m": 9.007751167436332,
+            "path_m": 91.72106143552514
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.21311677323389797,
+            "long_gap_translation_p90_m": 0.36100867955730676,
+            "ATE_m": 9.18989191139637,
+            "path_m": 92.08503083087305
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.26954112335784264,
+            "long_gap_translation_p90_m": 0.487446937933892,
+            "ATE_m": 9.073516296890038,
+            "path_m": 90.46362809776303
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "4": {
+      "missing_frames_per_gap": 4,
+      "gap_frame_stride": 5,
+      "gap_duration_s_range": [
+        0.518122,
+        0.522120000000001
+      ],
+      "retained_frames": 111,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.5453612722095494,
+            "long_gap_translation_p90_m": 1.3054804189698805,
+            "ATE_m": 11.745927905944132,
+            "path_m": 85.08688717448551
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.2774331503195938,
+            "long_gap_translation_p90_m": 0.49543956364340774,
+            "ATE_m": 12.582638338990673,
+            "path_m": 89.72674825271854
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.17023491599714857,
+            "long_gap_translation_p90_m": 0.307654645342638,
+            "ATE_m": 12.76256566130574,
+            "path_m": 89.73872737961815
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.3892079866557805,
+            "long_gap_translation_p90_m": 1.1401368739320132,
+            "ATE_m": 12.12971642768972,
+            "path_m": 86.23729822631762
+          },
+          "eligible_gaps": 10
+        },
+        "independent": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.5245787965857114,
+            "long_gap_translation_p90_m": 1.1547344825452468,
+            "ATE_m": 12.174778302686336,
+            "path_m": 85.55877496824137
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.302139174080518,
+            "long_gap_translation_p90_m": 0.6090646414827326,
+            "ATE_m": 13.205806802384274,
+            "path_m": 91.60811276579399
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.2748518409076842,
+            "long_gap_translation_p90_m": 0.45108873689381923,
+            "ATE_m": 13.465585980022096,
+            "path_m": 92.12752844318445
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.33546400068409293,
+            "long_gap_translation_p90_m": 0.7579662885401299,
+            "ATE_m": 12.631775845271337,
+            "path_m": 87.93678442949906
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "5": {
+      "missing_frames_per_gap": 5,
+      "gap_frame_stride": 6,
+      "gap_duration_s_range": [
+        0.6218309999999998,
+        0.6266200000000008
+      ],
+      "retained_frames": 101,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.8094478908137417,
+            "long_gap_translation_p90_m": 2.1906759933777096,
+            "ATE_m": 22.312936781700387,
+            "path_m": 81.09984340062762
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.3483232413391084,
+            "long_gap_translation_p90_m": 0.6001795962491179,
+            "ATE_m": 23.35989349696148,
+            "path_m": 89.25836409167255
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.23597854637509386,
+            "long_gap_translation_p90_m": 0.4911008782748789,
+            "ATE_m": 23.749826208877977,
+            "path_m": 89.23920730996028
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.5365064295708976,
+            "long_gap_translation_p90_m": 1.1894074381016524,
+            "ATE_m": 22.90334052741069,
+            "path_m": 83.83488557678268
+          },
+          "eligible_gaps": 10
+        },
+        "independent": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.9103424177403662,
+            "long_gap_translation_p90_m": 2.0834989401066015,
+            "ATE_m": 22.55730093548227,
+            "path_m": 81.1717334246645
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.3827002632336503,
+            "long_gap_translation_p90_m": 0.714345638251144,
+            "ATE_m": 23.882458230430785,
+            "path_m": 91.38578414248039
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.32631236103017547,
+            "long_gap_translation_p90_m": 0.6374159760145442,
+            "ATE_m": 24.282749903745934,
+            "path_m": 91.96609849501196
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.37623528520469396,
+            "long_gap_translation_p90_m": 0.6421348271766538,
+            "ATE_m": 23.509856905948958,
+            "path_m": 86.85280038783216
+          },
+          "eligible_gaps": 10
+        }
+      }
+    }
+  }
+}

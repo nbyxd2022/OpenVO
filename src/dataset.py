@@ -422,6 +422,7 @@ def get_infer_data_info(args, infer_data, data_path, depth_path, data_intrinsics
     intrinsics = []
     depth_map_paths = []
     time_freqs = []
+    timestamp_paths = getattr(args, 'frame_timestamps_ns', {})
 
     
     for key in infer_data.keys():
@@ -441,14 +442,19 @@ def get_infer_data_info(args, infer_data, data_path, depth_path, data_intrinsics
             else:
                 org_hz = 10
             time_step = int(org_hz // time_freq)
-            scene_poses = []
-            scene_freqs = []
-            for i in range(0, len(scene_imgs_path)-time_step, time_step):
-                scene_poses.append(0) #Degree
-                if enforce == None:
-                    scene_freqs.append(time_freq)
-                else:
-                    scene_freqs.append(enforce)
+            timestamp_path = timestamp_paths.get(key, {}).get(scene)
+            if timestamp_path is not None:
+                # The input directory already contains the selected consecutive frames.
+                stamps = np.loadtxt(timestamp_path, dtype=np.int64, ndmin=1)
+                if stamps.shape != (len(scene_imgs_path),) or np.any(np.diff(stamps) <= 0):
+                    raise ValueError(f"Expected one increasing timestamp per image in {timestamp_path}")
+                if enforce is not None:
+                    raise ValueError("Cannot override observed frame intervals")
+                time_step = 1
+                scene_freqs = (1e9 / np.diff(stamps)).tolist()
+            else:
+                pair_count = len(range(0, len(scene_imgs_path)-time_step, time_step))
+                scene_freqs = [time_freq if enforce is None else enforce] * pair_count
 
             
             scene_imgs_path_paired = [[scene_imgs_path[i], scene_imgs_path[i+time_step]] for i in range(0, len(scene_imgs_path)-time_step, time_step)] # List: N-1
@@ -467,14 +473,17 @@ def get_infer_data_info(args, infer_data, data_path, depth_path, data_intrinsics
             depth_map_paths = depth_map_paths + scene_depth_path_paired
             time_freqs = time_freqs + scene_freqs
 
-    data = {'imgs_paths': imgs_paths, 'intrinsics': intrinsics, 'depth_paths': depth_map_paths, 'time_freqs':time_freqs, 'scene_poses': scene_poses }
+    data = {'imgs_paths': imgs_paths, 'intrinsics': intrinsics, 'depth_paths': depth_map_paths, 'time_freqs':time_freqs, 'scene_poses': [0] * len(imgs_paths)}
     df = pd.DataFrame(data, columns = ['imgs_paths', 'intrinsics', 'depth_paths', 'time_freqs', 'scene_poses'])
 
     return df
 
 
 class InferDataset(Dataset):
-    def __init__(self, data_df, img_size):
+    def __init__(self, data_df, img_size, depth_units_per_meter=200.0):
+        # The released inference path uses 200; save_depth_png writes 256.
+        if not np.isfinite(depth_units_per_meter) or depth_units_per_meter <= 0:
+            raise ValueError("depth_units_per_meter must be finite and positive")
         self.data_df = data_df
         self.imgs_paths = np.asarray(data_df.imgs_paths)
         self.img_size = img_size  # (H, W)
@@ -489,7 +498,7 @@ class InferDataset(Dataset):
         self.depth_transform = transforms.Compose([
             transforms.Resize((self.img_size[0], self.img_size[1]), interpolation=Image.BICUBIC), 
             transforms.Lambda(lambda img: img.convert('I;16')),
-            transforms.Lambda(lambda img: torch.tensor(np.array(img, dtype=np.float32)) / 200.0 / 300.0)
+            transforms.Lambda(lambda img: torch.tensor(np.array(img, dtype=np.float32)) / depth_units_per_meter / 300.0)
                 ])        
 
     def __len__(self):

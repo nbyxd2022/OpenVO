@@ -1,0 +1,39 @@
+{
+  "rtk_path_m": 12.570392722739117,
+  "frames": 265,
+  "pnp_accepted_pairs": 178,
+  "fallback_on_moving_pairs": 86,
+  "keyframe_recovered_failed_pairs": 15,
+  "keyframe_accepted_pairs": 193,
+  "OpenVO": {
+    "ATE_m": 20.622567741763774,
+    "path_m": 74.76228030104252,
+    "1s_displacement_MAE_m": 1.2019073337149848,
+    "path_on_failed_pairs_m": 33.1673748575924
+  },
+  "PnP with hold": {
+    "ATE_m": 0.4367132706698026,
+    "path_m": 13.14553229287945,
+    "1s_displacement_MAE_m": 0.14049720480148245,
+    "path_on_failed_pairs_m": 0.0
+  },
+  "PnP with OpenVO fallback": {
+    "ATE_m": 11.832956021194688,
+    "path_m": 46.325972639960526,
+    "1s_displacement_MAE_m": 0.6593053451711672,
+    "path_on_failed_pairs_m": 33.16737485759256
+  },
+  "PnP with scaled fallback": {
+    "ATE_m": 3.079854527078309,
+    "path_m": 22.228212931367636,
+    "1s_displacement_MAE_m": 0.19751789871999986,
+    "path_on_failed_pairs_m": 9.069615148999642
+  },
+  "PnP with short keyframes": {
+    "ATE_m": 1.3113083998828252,
+    "path_m": 17.23235543801025,
+    "1s_displacement_MAE_m": 0.13846674486122468,
+    "path_on_failed_pairs_m": 3.0634973434124158
+  },
+  "rtk_path_on_failed_pairs_m": 5.065630357030375
+}

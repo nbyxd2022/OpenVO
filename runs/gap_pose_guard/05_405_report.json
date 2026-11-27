@@ -1,0 +1,143 @@
+{
+  "sequence": "05",
+  "start": 405,
+  "translation_trigger_periods": 2.5,
+  "rotation_bridge_min_deg": 8.0,
+  "gap_lengths": {
+    "1": {
+      "gap_duration_s_mean": 0.209016,
+      "gap_count": 10,
+      "eligible_gap_count": 0,
+      "rotation_bridge_count": 0,
+      "observed_openvo": {
+        "gap_translation_mean_m": 0.05358594668002349,
+        "gap_translation_p90_m": 0.08065326733193472,
+        "gap_rotation_mean_deg": 0.33906244234318994,
+        "gap_rotation_p90_deg": 0.5875235735011154,
+        "ATE_m": 5.79873630637557
+      },
+      "translation_guard": {
+        "gap_translation_mean_m": 0.05358594668002457,
+        "gap_translation_p90_m": 0.08065326733193355,
+        "gap_rotation_mean_deg": 0.3390624423431898,
+        "gap_rotation_p90_deg": 0.5875235735011162,
+        "ATE_m": 5.798736306375573
+      },
+      "pose_guard_6dof": {
+        "gap_translation_mean_m": 0.05358594668002457,
+        "gap_translation_p90_m": 0.08065326733193355,
+        "gap_rotation_mean_deg": 0.3390624423431898,
+        "gap_rotation_p90_deg": 0.5875235735011162,
+        "ATE_m": 5.798736306375573
+      }
+    },
+    "2": {
+      "gap_duration_s_mean": 0.31319599999999975,
+      "gap_count": 10,
+      "eligible_gap_count": 10,
+      "rotation_bridge_count": 1,
+      "observed_openvo": {
+        "gap_translation_mean_m": 0.1730101399965194,
+        "gap_translation_p90_m": 0.25925975511604327,
+        "gap_rotation_mean_deg": 0.5112711422708088,
+        "gap_rotation_p90_deg": 0.780431788334645,
+        "ATE_m": 5.479374414898663
+      },
+      "translation_guard": {
+        "gap_translation_mean_m": 0.16199994144327484,
+        "gap_translation_p90_m": 0.2282857787961944,
+        "gap_rotation_mean_deg": 0.5112711422708077,
+        "gap_rotation_p90_deg": 0.7804317883346452,
+        "ATE_m": 5.459123669371395
+      },
+      "pose_guard_6dof": {
+        "gap_translation_mean_m": 0.16199994144327542,
+        "gap_translation_p90_m": 0.2282857787961944,
+        "gap_rotation_mean_deg": 0.27964683836087734,
+        "gap_rotation_p90_deg": 0.5488074844247154,
+        "ATE_m": 5.413144203749833
+      }
+    },
+    "3": {
+      "gap_duration_s_mean": 0.4168279999999999,
+      "gap_count": 10,
+      "eligible_gap_count": 10,
+      "rotation_bridge_count": 2,
+      "observed_openvo": {
+        "gap_translation_mean_m": 0.2872199787110431,
+        "gap_translation_p90_m": 0.5165702624461692,
+        "gap_rotation_mean_deg": 1.6979223198343025,
+        "gap_rotation_p90_deg": 2.8547632728598296,
+        "ATE_m": 6.1197551415656495
+      },
+      "translation_guard": {
+        "gap_translation_mean_m": 0.17672405396191498,
+        "gap_translation_p90_m": 0.2648772098009773,
+        "gap_rotation_mean_deg": 1.6979223198343014,
+        "gap_rotation_p90_deg": 2.8547632728598247,
+        "ATE_m": 6.026166716380985
+      },
+      "pose_guard_6dof": {
+        "gap_translation_mean_m": 0.17672405396191895,
+        "gap_translation_p90_m": 0.2648772098009799,
+        "gap_rotation_mean_deg": 0.43546004700558766,
+        "gap_rotation_p90_deg": 0.8384245682265703,
+        "ATE_m": 5.140276977954193
+      }
+    },
+    "4": {
+      "gap_duration_s_mean": 0.5210150000000002,
+      "gap_count": 10,
+      "eligible_gap_count": 10,
+      "rotation_bridge_count": 4,
+      "observed_openvo": {
+        "gap_translation_mean_m": 0.3888923893031343,
+        "gap_translation_p90_m": 0.8345377320101494,
+        "gap_rotation_mean_deg": 2.5150162014968034,
+        "gap_rotation_p90_deg": 5.350626773031156,
+        "ATE_m": 7.947957750474183
+      },
+      "translation_guard": {
+        "gap_translation_mean_m": 0.24236653602995067,
+        "gap_translation_p90_m": 0.49150494341077844,
+        "gap_rotation_mean_deg": 2.5150162014968043,
+        "gap_rotation_p90_deg": 5.350626773031156,
+        "ATE_m": 9.413157958194004
+      },
+      "pose_guard_6dof": {
+        "gap_translation_mean_m": 0.2423665360299485,
+        "gap_translation_p90_m": 0.4915049434107767,
+        "gap_rotation_mean_deg": 0.762689548461678,
+        "gap_rotation_p90_deg": 2.1193730046771844,
+        "ATE_m": 5.519883528768393
+      }
+    },
+    "5": {
+      "gap_duration_s_mean": 0.6252990000000003,
+      "gap_count": 10,
+      "eligible_gap_count": 10,
+      "rotation_bridge_count": 5,
+      "observed_openvo": {
+        "gap_translation_mean_m": 0.7962758285953382,
+        "gap_translation_p90_m": 1.3868632304292368,
+        "gap_rotation_mean_deg": 4.852164297345386,
+        "gap_rotation_p90_deg": 17.613512565644825,
+        "ATE_m": 18.251400510265665
+      },
+      "translation_guard": {
+        "gap_translation_mean_m": 0.2873742571007961,
+        "gap_translation_p90_m": 0.6529384075102437,
+        "gap_rotation_mean_deg": 4.852164297345384,
+        "gap_rotation_p90_deg": 17.61351256564483,
+        "ATE_m": 20.325349912053802
+      },
+      "pose_guard_6dof": {
+        "gap_translation_mean_m": 0.2873742571007951,
+        "gap_translation_p90_m": 0.652938407510242,
+        "gap_rotation_mean_deg": 1.0001890073273028,
+        "gap_rotation_p90_deg": 2.0479179355989054,
+        "ATE_m": 5.975730434128189
+      }
+    }
+  }
+}

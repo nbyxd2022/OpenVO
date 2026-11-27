@@ -1,0 +1,71 @@
+{
+  "04": {
+    "fixed": {
+      "all_step_translation_mean_m": 0.14064992461243414,
+      "long_gap_translation_mean_m": 1.2421862947867028,
+      "long_gap_translation_p90_m": 1.6541039902169452,
+      "ATE_m": 14.409352034253459,
+      "path_m": 373.77736673290053
+    },
+    "gap_end": {
+      "all_step_translation_mean_m": 0.13660040917032154,
+      "long_gap_translation_mean_m": 1.2377695407719824,
+      "long_gap_translation_p90_m": 1.6423436133394564,
+      "ATE_m": 13.619436163046299,
+      "path_m": 375.8267655761205
+    },
+    "gap_start": {
+      "all_step_translation_mean_m": 0.1707451158835336,
+      "long_gap_translation_mean_m": 1.6499965194556672,
+      "long_gap_translation_p90_m": 2.1405413217060376,
+      "ATE_m": 16.621301580669986,
+      "path_m": 368.22511367023105
+    }
+  },
+  "05": {
+    "fixed": {
+      "all_step_translation_mean_m": 0.08338927026372994,
+      "long_gap_translation_mean_m": 0.24153706968994956,
+      "long_gap_translation_p90_m": 0.36750107868083254,
+      "ATE_m": 5.263957445399502,
+      "path_m": 152.5026284351472
+    },
+    "gap_end": {
+      "all_step_translation_mean_m": 0.08708082704587519,
+      "long_gap_translation_mean_m": 0.244434614137144,
+      "long_gap_translation_p90_m": 0.37533876906345554,
+      "ATE_m": 5.6142420176248,
+      "path_m": 153.12057609905776
+    },
+    "gap_start": {
+      "all_step_translation_mean_m": 0.07878570636011376,
+      "long_gap_translation_mean_m": 0.12655012440673583,
+      "long_gap_translation_p90_m": 0.21772113630928205,
+      "ATE_m": 4.229888513737963,
+      "path_m": 150.6723755851988
+    }
+  },
+  "07": {
+    "fixed": {
+      "all_step_translation_mean_m": 0.07951167653922604,
+      "long_gap_translation_mean_m": 0.4270437220881368,
+      "long_gap_translation_p90_m": 0.6751473291445429,
+      "ATE_m": 8.58741549021526,
+      "path_m": 89.6559962989002
+    },
+    "gap_end": {
+      "all_step_translation_mean_m": 0.08192506543499224,
+      "long_gap_translation_mean_m": 0.4302147294974696,
+      "long_gap_translation_p90_m": 0.674402529875333,
+      "ATE_m": 8.715414305117443,
+      "path_m": 89.97447854164015
+    },
+    "gap_start": {
+      "all_step_translation_mean_m": 0.07811436163230304,
+      "long_gap_translation_mean_m": 0.3836762301824981,
+      "long_gap_translation_p90_m": 0.6838290146284178,
+      "ATE_m": 8.696154792025245,
+      "path_m": 89.3420785085102
+    }
+  }
+}

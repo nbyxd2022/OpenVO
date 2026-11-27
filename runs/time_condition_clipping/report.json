@@ -1,0 +1,209 @@
+{
+  "description": "Time embedding is clipped while velocity-to-displacement scaling uses observed dt",
+  "conditions": {
+    "observed": null,
+    "clip_250ms": 0.25,
+    "clip_167ms": 0.16666666666666666,
+    "clip_100ms": 0.1
+  },
+  "sequences": {
+    "04": {
+      "observed": {
+        "direct": {
+          "long_gap_translation_mean_m": 1.2421868582456606,
+          "long_gap_translation_p90_m": 1.6541024637147457,
+          "long_gap_rotation_mean_deg": 0.20128762317584273,
+          "ATE_m": 14.409402915554413,
+          "path_m": 373.7763832979794
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.14219333616754473,
+          "long_gap_translation_p90_m": 0.197399249492834,
+          "long_gap_rotation_mean_deg": 0.20128762317549212,
+          "ATE_m": 10.321917350032415,
+          "path_m": 394.4361557633049
+        }
+      },
+      "clip_250ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 1.420955653631597,
+          "long_gap_translation_p90_m": 1.8118762971118494,
+          "long_gap_rotation_mean_deg": 0.1793904941956568,
+          "ATE_m": 15.587857528945465,
+          "path_m": 370.90912054857563
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.12493550969236357,
+          "long_gap_translation_p90_m": 0.16901817134217767,
+          "long_gap_rotation_mean_deg": 0.17939049419613234,
+          "ATE_m": 10.0625007038226,
+          "path_m": 395.44615189273577
+        }
+      },
+      "clip_167ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 1.430683854076538,
+          "long_gap_translation_p90_m": 1.8208472773394184,
+          "long_gap_rotation_mean_deg": 0.1703323034932015,
+          "ATE_m": 15.76881784472341,
+          "path_m": 370.74600190118997
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.12466790190188008,
+          "long_gap_translation_p90_m": 0.1697942652280022,
+          "long_gap_rotation_mean_deg": 0.1703323034936283,
+          "ATE_m": 10.239569962038617,
+          "path_m": 395.4800797391838
+        }
+      },
+      "clip_100ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 1.427515134865515,
+          "long_gap_translation_p90_m": 1.8177948166153353,
+          "long_gap_rotation_mean_deg": 0.17940286580884202,
+          "ATE_m": 16.278828120993953,
+          "path_m": 368.7833947469213
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.14448342221255434,
+          "long_gap_translation_p90_m": 0.19709270082037064,
+          "long_gap_rotation_mean_deg": 0.17940286580839382,
+          "ATE_m": 9.475096777989593,
+          "path_m": 392.7438719444683
+        }
+      }
+    },
+    "05": {
+      "observed": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.24153702510143688,
+          "long_gap_translation_p90_m": 0.3675009131383445,
+          "long_gap_rotation_mean_deg": 0.15227162226036717,
+          "ATE_m": 5.264111879922467,
+          "path_m": 152.50294531259863
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.16620116264735244,
+          "long_gap_translation_p90_m": 0.2841323922206725,
+          "long_gap_rotation_mean_deg": 0.15227162225994245,
+          "ATE_m": 4.7225446451365505,
+          "path_m": 151.72617140999938
+        }
+      },
+      "clip_250ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.10323335256790622,
+          "long_gap_translation_p90_m": 0.19164979150612618,
+          "long_gap_rotation_mean_deg": 0.10659384972501136,
+          "ATE_m": 4.032123357052392,
+          "path_m": 150.33590259065176
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.18853076186837825,
+          "long_gap_translation_p90_m": 0.3015626140810352,
+          "long_gap_rotation_mean_deg": 0.10659384972641095,
+          "ATE_m": 4.940363349018166,
+          "path_m": 152.1033914512725
+        }
+      },
+      "clip_167ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.10318227744273653,
+          "long_gap_translation_p90_m": 0.1884184280277764,
+          "long_gap_rotation_mean_deg": 0.11066357634970217,
+          "ATE_m": 4.006692938977238,
+          "path_m": 150.2916913781711
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.18939919772801356,
+          "long_gap_translation_p90_m": 0.301872399826559,
+          "long_gap_rotation_mean_deg": 0.110663576344556,
+          "ATE_m": 4.947888217920426,
+          "path_m": 152.11815528343055
+        }
+      },
+      "clip_100ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.10362418154724842,
+          "long_gap_translation_p90_m": 0.1898936174180641,
+          "long_gap_rotation_mean_deg": 0.11813551836052616,
+          "ATE_m": 3.492347178360311,
+          "path_m": 149.35682641743813
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.1609144247821501,
+          "long_gap_translation_p90_m": 0.27024925816451106,
+          "long_gap_rotation_mean_deg": 0.1181355183602711,
+          "ATE_m": 4.238603718348607,
+          "path_m": 150.85620564622332
+        }
+      }
+    },
+    "07": {
+      "observed": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.42704479312858884,
+          "long_gap_translation_p90_m": 0.67514719853861,
+          "long_gap_rotation_mean_deg": 1.4842889822521321,
+          "ATE_m": 8.58738743146582,
+          "path_m": 89.65579483271719
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.12381067053656739,
+          "long_gap_translation_p90_m": 0.21951206929603384,
+          "long_gap_rotation_mean_deg": 1.4842889822531913,
+          "ATE_m": 8.306142721869364,
+          "path_m": 89.71104275663465
+        }
+      },
+      "clip_250ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.2262178217256277,
+          "long_gap_translation_p90_m": 0.47195263445325963,
+          "long_gap_rotation_mean_deg": 1.3640481861818814,
+          "ATE_m": 8.468041059536157,
+          "path_m": 88.55208138397566
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.12853168468538714,
+          "long_gap_translation_p90_m": 0.2114297452717109,
+          "long_gap_rotation_mean_deg": 1.3640481861816676,
+          "ATE_m": 8.57155997456217,
+          "path_m": 89.8476725503149
+        }
+      },
+      "clip_167ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.21773219538285637,
+          "long_gap_translation_p90_m": 0.4616360385899865,
+          "long_gap_rotation_mean_deg": 1.3633939023953885,
+          "ATE_m": 8.497947145776203,
+          "path_m": 88.50595703199355
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.12911183809197807,
+          "long_gap_translation_p90_m": 0.21054846431825774,
+          "long_gap_rotation_mean_deg": 1.3633939023958634,
+          "ATE_m": 8.616907320958342,
+          "path_m": 89.86067319961191
+        }
+      },
+      "clip_100ms": {
+        "direct": {
+          "long_gap_translation_mean_m": 0.22067894871730925,
+          "long_gap_translation_p90_m": 0.4558346439506734,
+          "long_gap_rotation_mean_deg": 1.362911138055495,
+          "ATE_m": 8.662202186128148,
+          "path_m": 88.03339013735012
+        },
+        "gap_guard": {
+          "long_gap_translation_mean_m": 0.11619676008766944,
+          "long_gap_translation_p90_m": 0.20495343110354738,
+          "long_gap_rotation_mean_deg": 1.362911138055582,
+          "ATE_m": 8.709834646057717,
+          "path_m": 89.15798126649801
+        }
+      }
+    }
+  }
+}

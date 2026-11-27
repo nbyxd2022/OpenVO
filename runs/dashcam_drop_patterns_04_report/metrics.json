@@ -1,0 +1,150 @@
+{
+  "seq": "04",
+  "first_frame": 0,
+  "last_frame": 270,
+  "source_frames": 271,
+  "blocks": 18,
+  "block_length_frames": 15,
+  "common_anchor_frames": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165,
+    180,
+    195,
+    210,
+    225,
+    240,
+    255,
+    270
+  ],
+  "patterns": {
+    "scattered": {
+      "retained_frames": 217,
+      "removed_frames": 54,
+      "max_gap_s": 0.20863999999999905,
+      "runs": {
+        "observed": {
+          "retained": {
+            "ATE_m": 14.581809515596582,
+            "translation_m_by_gap": {
+              "1": {
+                "pairs": 162,
+                "mean_m": 0.05257651737267536
+              },
+              "2": {
+                "pairs": 54,
+                "mean_m": 0.10964065224034204
+              }
+            }
+          },
+          "common_anchors": {
+            "ATE_m": 15.033736537932233,
+            "translation_m_by_gap": {
+              "15": {
+                "pairs": 18,
+                "mean_m": 0.7616259302431693
+              }
+            }
+          }
+        },
+        "fixed_10hz": {
+          "retained": {
+            "ATE_m": 14.828300744554943,
+            "translation_m_by_gap": {
+              "1": {
+                "pairs": 162,
+                "mean_m": 0.044321857152048456
+              },
+              "2": {
+                "pairs": 54,
+                "mean_m": 0.14987095991213362
+              }
+            }
+          },
+          "common_anchors": {
+            "ATE_m": 15.284739179528717,
+            "translation_m_by_gap": {
+              "15": {
+                "pairs": 18,
+                "mean_m": 0.801537897708909
+              }
+            }
+          }
+        }
+      }
+    },
+    "burst": {
+      "retained_frames": 217,
+      "removed_frames": 54,
+      "max_gap_s": 0.4166350000000003,
+      "runs": {
+        "observed": {
+          "retained": {
+            "ATE_m": 13.320453251389894,
+            "translation_m_by_gap": {
+              "1": {
+                "pairs": 198,
+                "mean_m": 0.05734982016258963
+              },
+              "4": {
+                "pairs": 18,
+                "mean_m": 1.2184576396401814
+              }
+            }
+          },
+          "common_anchors": {
+            "ATE_m": 13.780940018792004,
+            "translation_m_by_gap": {
+              "15": {
+                "pairs": 18,
+                "mean_m": 0.8361239669276055
+              }
+            }
+          }
+        },
+        "fixed_10hz": {
+          "retained": {
+            "ATE_m": 14.506031682176515,
+            "translation_m_by_gap": {
+              "1": {
+                "pairs": 198,
+                "mean_m": 0.04903137420000463
+              },
+              "4": {
+                "pairs": 18,
+                "mean_m": 1.3966444767613095
+              }
+            }
+          },
+          "common_anchors": {
+            "ATE_m": 14.944860957494734,
+            "translation_m_by_gap": {
+              "15": {
+                "pairs": 18,
+                "mean_m": 1.0860095376626353
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "full_at_common_anchors": {
+    "ATE_m": 15.265241449069354,
+    "translation_m_by_gap": {
+      "15": {
+        "pairs": 18,
+        "mean_m": 0.7094613806285787
+      }
+    }
+  }
+}

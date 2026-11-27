@@ -1,0 +1,20 @@
+{
+  "04": {
+    "disjoint_50_step_windows": 5,
+    "lower_translation_windows": 4,
+    "lower_rotation_windows": 5,
+    "base_median_trans_m": 2.3607431581609277,
+    "ours_median_trans_m": 2.248861703030451,
+    "base_median_rot_deg": 2.5925863477003426,
+    "ours_median_rot_deg": 0.3174628622213525
+  },
+  "07": {
+    "disjoint_50_step_windows": 22,
+    "lower_translation_windows": 2,
+    "lower_rotation_windows": 12,
+    "base_median_trans_m": 2.9209651227024147,
+    "ours_median_trans_m": 2.9722020222047068,
+    "base_median_rot_deg": 2.293292301998452,
+    "ours_median_rot_deg": 1.7463973157569312
+  }
+}

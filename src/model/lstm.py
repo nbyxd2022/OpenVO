@@ -54,10 +54,24 @@ class LSTM(nn.Module):
                 elif 'bias' in name:
                     p.data.fill_(0)
 
-    def forward(self, input):
+    def forward(self, input, independent=False):
+        """Decode translation and rotation features.
 
-        x, hc = self.lstm1(input)
-        x, hc = self.lstm2(x)
+        The published path passes a two-dimensional ``[N, F]`` tensor to the
+        LSTMs.  PyTorch interprets that as one unbatched sequence of length N,
+        which couples otherwise independent samples inside a DataLoader batch.
+        ``independent=True`` keeps the pretrained weights but represents every
+        feature vector as its own one-step sequence ``[N, 1, F]``.
+        """
+        if independent:
+            if input.ndim != 2:
+                raise ValueError("Independent decoding expects [batch, feature]")
+            x, hc = self.lstm1(input.unsqueeze(1))
+            x, hc = self.lstm2(x)
+            x = x.squeeze(1)
+        else:
+            x, hc = self.lstm1(input)
+            x, hc = self.lstm2(x)
         x = self.dropout(x)
         p = self.out(x)
 

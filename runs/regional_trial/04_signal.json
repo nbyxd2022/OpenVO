@@ -1,0 +1,49 @@
+{
+  "seq": "04",
+  "accepted": 270,
+  "region_valid": 262,
+  "mean_gate_weight": 0.4130828768892196,
+  "all": {
+    "n": 270,
+    "geo_wins": 0.5555555555555556,
+    "mean_advantage_deg": 0.0030480345426307366,
+    "median_geo_err_deg": 0.060703777693014965,
+    "median_net_err_deg": 0.06683993876634825
+  },
+  "quartiles": [
+    {
+      "upper_disagreement_deg": 0.1206694245774427,
+      "n": 66,
+      "geo_wins": 0.5454545454545454,
+      "mean_advantage_deg": -0.0060055049953153415,
+      "median_geo_err_deg": 0.06940020007267456,
+      "median_net_err_deg": 0.07002238177990558
+    },
+    {
+      "upper_disagreement_deg": 0.185410487421364,
+      "n": 65,
+      "geo_wins": 0.5846153846153846,
+      "mean_advantage_deg": 0.01142915227723926,
+      "median_geo_err_deg": 0.06077459091971532,
+      "median_net_err_deg": 0.07157049943911327
+    },
+    {
+      "upper_disagreement_deg": 0.282689988598166,
+      "n": 65,
+      "geo_wins": 0.6,
+      "mean_advantage_deg": 0.007664229000912823,
+      "median_geo_err_deg": 0.05247515355049288,
+      "median_net_err_deg": 0.06337973776631067
+    },
+    {
+      "upper_disagreement_deg": 0.7779532016548292,
+      "n": 66,
+      "geo_wins": 0.5454545454545454,
+      "mean_advantage_deg": 0.0015804878793425877,
+      "median_geo_err_deg": 0.060265149410883886,
+      "median_net_err_deg": 0.06169668586426731
+    }
+  ],
+  "spearman_spread_vs_geo_error": -0.06616143064798255,
+  "spearman_spread_vs_geo_advantage": 0.06038577959445669
+}

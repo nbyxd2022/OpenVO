@@ -1,0 +1,10 @@
+{
+  "matched_depth": 265,
+  "median_rgb_depth_gap_ms": 0.0,
+  "median_per_frame_estimated_to_sensor_depth_ratio": 2.6227240048957716,
+  "depth_ratio_frames": 264,
+  "accepted_pnp_pairs": 255,
+  "pnp_distance_m": 11.439343011943704,
+  "rtk_distance_on_accepted_pairs_m": 12.147193215363753,
+  "openvo_distance_on_accepted_pairs_m": 71.91280646113374
+}

@@ -22,6 +22,45 @@ from visualization.visualizer import visualizer, show_pcd
 from dataset import get_infer_data_info, InferDataset
 from argparse import Namespace
 
+
+def _split_segment(start, stop, size, keep_end):
+    """Split [start, stop) into ordered batches, preserving a chosen boundary."""
+    if keep_end:
+        cut = start + (stop - start) % size
+        batches = [] if cut == start else [list(range(start, cut))]
+        batches.extend(list(range(i, min(i + size, stop))) for i in range(cut, stop, size))
+        return batches
+    return [list(range(i, min(i + size, stop))) for i in range(start, stop, size)]
+
+
+def gap_aligned_batches(time_freqs, size, policy, nominal_hz=10.0, gap_factor=2.5):
+    """Build deterministic temporal batches whose boundaries coincide with gaps."""
+    frequencies = np.asarray(time_freqs, dtype=float)
+    if frequencies.ndim != 1 or np.any(~np.isfinite(frequencies)) or np.any(frequencies <= 0):
+        raise ValueError("Expected one positive finite frequency per frame pair")
+    gaps = np.flatnonzero(1.0 / frequencies >= gap_factor / nominal_hz)
+    batches = []
+    start = 0
+    if policy == "gap_end":
+        for gap in gaps:
+            stop = int(gap) + 1
+            batches.extend(_split_segment(start, stop, size, keep_end=True))
+            start = stop
+        batches.extend(_split_segment(start, len(frequencies), size, keep_end=True))
+    elif policy == "gap_start":
+        for gap in gaps:
+            stop = int(gap)
+            batches.extend(_split_segment(start, stop, size, keep_end=False))
+            start = stop
+        batches.extend(_split_segment(start, len(frequencies), size, keep_end=False))
+    else:
+        raise ValueError("inference_batch_policy must be fixed, gap_start, or gap_end")
+    batches = [batch for batch in batches if batch]
+    flattened = [index for batch in batches for index in batch]
+    if flattened != list(range(len(frequencies))) or any(len(batch) > size for batch in batches):
+        raise AssertionError("Gap-aligned batches must cover every pair exactly once")
+    return batches
+
 def _strip_module_prefix(state):
     new = OrderedDict()
     for k, v in state.items():
@@ -97,14 +136,34 @@ class InferenceVO_Util:
                 time_freq = 10 # else
 
             df = get_infer_data_info(self.args, scene_info, data_path, depth_path, intrinsics, time_freq, None)
-            dataset = InferDataset(df, (self.args.img_h, self.args.img_w))
-            dataloader = DataLoader(
-                dataset, 
-                batch_size=16, # set = 1 for debugging
-                shuffle=False, 
+            dataset = InferDataset(
+                df, (self.args.img_h, self.args.img_w),
+                depth_units_per_meter=getattr(self.args, "depth_units_per_meter", 200.0),
+            )
+            inference_batch_size = getattr(self.args, "inference_batch_size", 16)
+            if not isinstance(inference_batch_size, int) or not 1 <= inference_batch_size <= 16:
+                raise ValueError("inference_batch_size must be an integer from 1 to 16")
+            batch_policy = getattr(self.args, "inference_batch_policy", "fixed")
+            loader_options = dict(
+                dataset=dataset,
                 num_workers=self.args.n_processors,
                 pin_memory=True,
             )
+            if batch_policy == "fixed":
+                dataloader = DataLoader(
+                    batch_size=inference_batch_size,
+                    shuffle=False,
+                    **loader_options,
+                )
+            else:
+                temporal_batches = gap_aligned_batches(
+                    df["time_freqs"].to_numpy(),
+                    inference_batch_size,
+                    batch_policy,
+                    nominal_hz=getattr(self.args, "gap_nominal_hz", 10.0),
+                    gap_factor=getattr(self.args, "gap_factor", 2.5),
+                )
+                dataloader = DataLoader(batch_sampler=temporal_batches, **loader_options)
             poses_dict = []
             scene_poses = [[1.0,0.0,0.0,0.0,
                         0.0,1.0,0.0,0.0,
@@ -180,4 +239,3 @@ if __name__ == "__main__":
 
     IVO = InferenceVO_Util(args_dict, root_path, save_path, weight, scheduler)
     IVO.runVO(start, end)
-    

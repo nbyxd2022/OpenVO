@@ -256,7 +256,15 @@ class OpenVO(nn.Module):
         batch_size = x.size(0)
         x, flow_2d = self.encoder(x) # x = (16, 102, 96, 160)
         
-        t_emb = self.time_pe(1/time_freqs) # [B,1+2K]
+        observed_dt = 1 / time_freqs
+        max_condition_dt = getattr(self.args, "max_time_condition_s", None)
+        if max_condition_dt is not None:
+            if not np.isfinite(max_condition_dt) or max_condition_dt <= 0:
+                raise ValueError("max_time_condition_s must be finite and positive")
+            condition_dt = torch.clamp(observed_dt, max=float(max_condition_dt))
+        else:
+            condition_dt = observed_dt
+        t_emb = self.time_pe(condition_dt) # [B,1+2K]
         x  = self.film_flow(x, t_emb) # time-aware flow feature
         
         flow_3d, _ = project_depth_map_batch(depth_map0[:,0,:,:], depth_map1[:,0,:,:], flow_2d, intrs)
@@ -276,7 +284,12 @@ class OpenVO(nn.Module):
         ##### Ablate Flow Feature
         # return self.decoder(flow_feature.reshape(batch_size, -1))
         ##################
-        return self.decoder(torch.cat((flow_feature.reshape(batch_size, -1), depth_3d_feature.reshape(batch_size, -1)), dim=1))
+        features = torch.cat((flow_feature.reshape(batch_size, -1),
+                              depth_3d_feature.reshape(batch_size, -1)), dim=1)
+        return self.decoder(
+            features,
+            independent=getattr(self.args, "independent_pair_decoding", False),
+        )
 
     
     def get_loss(self, x, y, intrs, intrs_map, depth_map0, depth_map1, depth_3d, time_freqs):

@@ -1,0 +1,197 @@
+{
+  "seq": "07",
+  "start": 700,
+  "source_frames": 151,
+  "gap_lengths": {
+    "1": {
+      "missing_frames_per_gap": 1,
+      "gap_frame_stride": 2,
+      "gap_duration_s_range": [
+        0.20749000000000706,
+        0.20857999999999777
+      ],
+      "retained_frames": 141,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.09568450183715235,
+            "long_gap_translation_p90_m": 0.14128565134003876,
+            "ATE_m": 6.6522734304525075,
+            "path_m": 116.1488674200422
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.12767941126042637,
+            "long_gap_translation_p90_m": 0.2438736723441563,
+            "ATE_m": 6.6732357824513455,
+            "path_m": 116.3654370873816
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.13049190734018346,
+            "long_gap_translation_p90_m": 0.20304217593932616,
+            "ATE_m": 6.688787358498644,
+            "path_m": 116.41322094635342
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.11742522763051352,
+            "long_gap_translation_p90_m": 0.20290809347111663,
+            "ATE_m": 6.720845398287339,
+            "path_m": 116.36715222458463
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "2": {
+      "missing_frames_per_gap": 2,
+      "gap_frame_stride": 3,
+      "gap_duration_s_range": [
+        0.3107600000000019,
+        0.31298000000001025
+      ],
+      "retained_frames": 131,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.171511186408377,
+            "long_gap_translation_p90_m": 0.253194850778084,
+            "ATE_m": 6.324768160820635,
+            "path_m": 116.00272197845709
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.1452613341232222,
+            "long_gap_translation_p90_m": 0.3075395577478818,
+            "ATE_m": 6.11990347694257,
+            "path_m": 115.64798043070334
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.14881290400088293,
+            "long_gap_translation_p90_m": 0.2601347663494109,
+            "ATE_m": 6.131689882828243,
+            "path_m": 115.63739884675243
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.15377635517619764,
+            "long_gap_translation_p90_m": 0.26140775872502736,
+            "ATE_m": 6.287534716105165,
+            "path_m": 115.85341223642979
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "3": {
+      "missing_frames_per_gap": 3,
+      "gap_frame_stride": 4,
+      "gap_duration_s_range": [
+        0.4146199999999993,
+        0.4173500000000132
+      ],
+      "retained_frames": 121,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.2115910741326969,
+            "long_gap_translation_p90_m": 0.38755663750855807,
+            "ATE_m": 6.857457257072138,
+            "path_m": 112.77750127566284
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.20871407140118364,
+            "long_gap_translation_p90_m": 0.411628761119549,
+            "ATE_m": 7.213064782023365,
+            "path_m": 114.95943582605486
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.1618587014648574,
+            "long_gap_translation_p90_m": 0.24252392705701248,
+            "ATE_m": 7.251661060554406,
+            "path_m": 114.79406500321113
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.1448508202558037,
+            "long_gap_translation_p90_m": 0.2523002513128519,
+            "ATE_m": 6.946402624206104,
+            "path_m": 113.9445679664388
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "4": {
+      "missing_frames_per_gap": 4,
+      "gap_frame_stride": 5,
+      "gap_duration_s_range": [
+        0.5189000000000021,
+        0.5217300000000051
+      ],
+      "retained_frames": 111,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 0.772492365335614,
+            "long_gap_translation_p90_m": 1.3540157191183093,
+            "ATE_m": 15.514081151386948,
+            "path_m": 106.40933249639141
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.2945873071957726,
+            "long_gap_translation_p90_m": 0.5202171306218335,
+            "ATE_m": 16.29335040468364,
+            "path_m": 114.52865152618912
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.19456362120329312,
+            "long_gap_translation_p90_m": 0.31984172161846597,
+            "ATE_m": 16.483171558858814,
+            "path_m": 114.39492157108079
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.31428533965262917,
+            "long_gap_translation_p90_m": 0.5108537845566145,
+            "ATE_m": 15.892944628221846,
+            "path_m": 111.1508730947471
+          },
+          "eligible_gaps": 10
+        }
+      }
+    },
+    "5": {
+      "missing_frames_per_gap": 5,
+      "gap_frame_stride": 6,
+      "gap_duration_s_range": [
+        0.6226599999999962,
+        0.6259900000000016
+      ],
+      "retained_frames": 101,
+      "decoders": {
+        "published": {
+          "direct": {
+            "long_gap_translation_mean_m": 1.420472591458426,
+            "long_gap_translation_p90_m": 2.2404721243384276,
+            "ATE_m": 21.829921876508273,
+            "path_m": 99.18856328786822
+          },
+          "previous_velocity": {
+            "long_gap_translation_mean_m": 0.3729265964683139,
+            "long_gap_translation_p90_m": 0.6316055965036352,
+            "ATE_m": 23.141561208362443,
+            "path_m": 114.12994151592574
+          },
+          "two_sided": {
+            "long_gap_translation_mean_m": 0.2669775555790559,
+            "long_gap_translation_p90_m": 0.48263946377765315,
+            "ATE_m": 23.509523085077547,
+            "path_m": 114.4420304648305
+          },
+          "agreement_weighted": {
+            "long_gap_translation_mean_m": 0.5205360762911265,
+            "long_gap_translation_p90_m": 0.857359560742784,
+            "ATE_m": 22.480013324675667,
+            "path_m": 109.18911464392819
+          },
+          "eligible_gaps": 10
+        }
+      }
+    }
+  }
+}

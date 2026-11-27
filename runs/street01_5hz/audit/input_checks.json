@@ -1,0 +1,27 @@
+{
+  "gt_path_m": 12.570392722739117,
+  "wheel_odom_path_m": 11.984193871683107,
+  "rtk_path_during_odom_overlap_m": 12.568217136640873,
+  "wheel_odom_overlap_frames": 264,
+  "camera_path_m": 74.69407430377916,
+  "camera_net_displacement_m": 72.90976769183425,
+  "gt_net_displacement_m": 11.88253794498037,
+  "timestamp_checks": {
+    "images": 795,
+    "selected": 265,
+    "header_vs_record_max_abs_s": 0.13550383000000002,
+    "sensor_depth_images": 795
+  },
+  "split_at_gt_0.05_mps": {
+    "near_stop": {
+      "n_pairs": 35,
+      "gt_m": 0.05893158009460623,
+      "camera_m": 0.6009596212959081
+    },
+    "moving": {
+      "n_pairs": 229,
+      "gt_m": 12.51146114264451,
+      "camera_m": 74.09311468248328
+    }
+  }
+}

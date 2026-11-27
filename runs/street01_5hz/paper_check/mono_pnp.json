@@ -1,0 +1,13 @@
+{
+  "accepted_pairs": 178,
+  "all_pairs": 264,
+  "accepted_distance_m": {
+    "mono_pnp": 13.059715951400037,
+    "rtk": 7.504762365708743,
+    "openvo": 41.51917266845703
+  },
+  "accepted_pair_distance_mae_m": {
+    "mono_pnp": 0.04001802500893722,
+    "openvo": 0.19462944554940198
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "n": 265,
+  "duration_s": 52.839839220047,
+  "reference_length_m": 12.570392661537497,
+  "reference_displacement_m": 11.882537944983154,
+  "estimated_intrinsics": {
+    "Street_01": [
+      530.6865310668945,
+      598.3262176513672,
+      340.255428314209,
+      234.30366325378418
+    ]
+  },
+  "alignment": "Per trajectory SE(3), unit scale; predicted LiDAR origin, RTK receiver approximated by LiDAR origin.",
+  "OpenVO": {
+    "ATE_m": 20.622567731643155,
+    "aligned_endpoint_error_m": 34.49808341570789,
+    "path_length_m": 74.76228030104255,
+    "one_second_chord_MAE_m": 1.2019073333720558,
+    "one_second_rotation_magnitude_MAE_deg": 0.3243249827618788,
+    "uncorrected_camera_position_proxy_RMSE_m": 20.589815753418282
+  },
+  "fixed_50": {
+    "ATE_m": 20.621011870327177,
+    "aligned_endpoint_error_m": 34.50404386225744,
+    "path_length_m": 74.72980365920853,
+    "one_second_chord_MAE_m": 1.2013067023651642,
+    "one_second_rotation_magnitude_MAE_deg": 0.276250578453127,
+    "uncorrected_camera_position_proxy_RMSE_m": 20.599369740845546
+  },
+  "accepted_pairs": 155,
+  "pairs": 264,
+  "median_tracks": 512.0,
+  "median_pose_inliers": 155.5,
+  "below_support_threshold": 98,
+  "rotation_disagreement_gt5deg": 0
+}

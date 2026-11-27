@@ -1,0 +1,26 @@
+{
+  "implementation": "gap_guard_6dof",
+  "repetitions": 200,
+  "device": "CPU post-processing on server",
+  "extra_openvo_forwards": 0,
+  "windows": {
+    "KITTI_05_405_mixed": {
+      "poses": 121,
+      "eligible_gaps": 8,
+      "rotation_bridges": 3,
+      "mean_runtime_ms": 5.687,
+      "mean_runtime_per_eligible_gap_ms": 0.711,
+      "mean_lookahead_ms": 104.28,
+      "max_lookahead_ms": 104.56
+    },
+    "KITTI_07_700_mixed": {
+      "poses": 121,
+      "eligible_gaps": 8,
+      "rotation_bridges": 1,
+      "mean_runtime_ms": 5.480,
+      "mean_runtime_per_eligible_gap_ms": 0.685,
+      "mean_lookahead_ms": 103.88,
+      "max_lookahead_ms": 104.25
+    }
+  }
+}
