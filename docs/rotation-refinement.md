@@ -355,3 +355,13 @@ KITTI 07 帧 700–850 在平移规则冻结后用于长度留出验证；旋转
 重锚版本保留了四条序列一致的短时收益，并把 09/10 永久修正造成的 ATE 恶化从 0.416/0.874 m 限制到 `-0.084/+0.016 m`；代价是放弃 05/07 中永久修正带来的长期偶然收益。它的研究主张因此应严格表述为“对不规则掉帧造成的局部相对运动异常进行时间间隙感知修复，并用重锚机制限制对原里程计长期漂移的干扰”，而不是宣称解决 OpenVO 的全局漂移。在服务器 CPU 上对 KITTI 09 的 121 位姿、8 个合格缺口重复 500 次，包含重锚的完整后处理平均为 11.076 ms，即每个缺口约 1.385 ms；最终位姿与原 OpenVO 的数值差为零。[实现](../src/refine_gap_translation.py) · [评估脚本](../runs/gap_pose_guard/evaluate_reanchored_guard.py) · [05](../runs/gap_pose_guard/new_holdout/reanchored_05.json) · [07](../runs/gap_pose_guard/new_holdout/reanchored_07.json) · [09](../runs/gap_pose_guard/new_holdout/reanchored_09.json) · [10](../runs/gap_pose_guard/new_holdout/reanchored_10.json) · [多尺度图](../runs/gap_pose_guard/new_holdout/reanchored_multiscale.png) · [ATE 图](../runs/gap_pose_guard/new_holdout/reanchored_ate.png)
 
 若干更复杂候选没有进入最终方法。迭代坐标传输和机体系 twist 平均只带来厘米级 ATE 变化，未解决中等缺口；仅按间隙时长渐进融合在 07 改善、在 05 退化；稀疏本质矩阵方向准确但存在少量退化离群值，Metric3Dv2 深度 PnP 又受局部尺度噪声影响。它们说明额外几何模块并不自动提高 OpenVO，最终保留结构更简单且跨序列作用边界明确的重锚版本。
+
+### 一致性门控的多边全局平移图
+
+为继续改善全局 ATE，在冻结权重和原版相邻轨迹不变的前提下，额外预测 `i→i+2` 跨两帧边。OpenVO 的公开翻译 LSTM 会把二维 `[N,F]` 输入解释为一段序列，因此跨帧边也严格按照原版 batch 16 协议、按起点顺序解码，并保证相邻边流和跨帧边流不混入同一批。该协议在 KITTI 05、07、09、10 的相邻边上逐数值复现了已经缓存的官方推理轨迹。只保留两个相邻时间差都不超过 1.5 个标称周期的跨帧边，跨越掉帧缺口的边不进入全局图。
+
+对每条合格跨帧边，计算其平移与两条相邻边乘积之间的闭环残差向量 `e_i`，并定义序列级方向一致性 `c = ||mean(e_i)|| / mean(||e_i||)`。`c` 较高表示冗余边持续指出同一方向的系统漂移，较低则表示冲突更接近无方向的随机扰动。开发掩码固定门限 `c≥0.65`；低于门限时逐元素返回原 OpenVO 轨迹。通过门控后，以相邻边权重 1、跨帧边权重 3 建立全局平移最小二乘，使用尺度 0.05 m 的 Cauchy IRLS 迭代 8 次。旋转、首位姿和模型权重保持不变。
+
+固定参数后的 mask 02–04 共包含 12 个新随机掉帧样本。原 OpenVO、无门控图优化和门控图优化的平均 ATE 分别为 6.257、5.818 和 5.755 m；门控版本平均下降 8.03%。图优化改善 9 个样本，3 个失败样本全部来自 KITTI 07；门控恰好拒绝这 3 个样本，最终为 9 个改善、3 个不变、0 个恶化。单个被接受样本的 ATE 改善为 8.67%–24.09%。整理后的核心模块在 KITTI 05 mask 02 上得到 4.6534718 m，与原实验脚本的 4.6534714 m 相差 `4.7e-7` m。
+
+该模块与局部重锚的职责不同：跨帧图只使用未跨缺口的冗余边改善长期位置一致性，局部 6-DoF 重锚负责缺口附近约一秒的运动异常。当前全局结果仍限于 121 位姿短窗和 12 个固定参数验证样本，不能替代完整 20 掩码、长序列及跨数据集验证。代价也不是免费的：需要额外运行约 `N-2` 条跨帧 OpenVO 边，网络前向数量接近翻倍；纯 NumPy 图求解本身开销很小。[核心实现](../src/refine_cycle_graph.py) · [构造测试](../tests/test_refine_cycle_graph.py) · [闭环探针](../runs/gap_pose_graph/run_cycle_probe.py) · [图优化扫描](../runs/gap_pose_graph/optimize_translation_graph.py) · [固定参数验证](../runs/gap_pose_graph/validate_published_graph.py) · [mask 02–04 结果](../runs/gap_pose_graph/validation_masks_02_04.json)

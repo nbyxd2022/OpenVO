@@ -1,0 +1,81 @@
+import numpy as np
+
+from src.refine_cycle_graph import refine_cycle_graph
+
+
+def trajectory(step_lengths):
+    poses = [np.eye(4)]
+    for length in step_lengths:
+        step = np.eye(4)
+        step[0, 3] = length
+        poses.append(poses[-1] @ step)
+    return np.stack(poses)
+
+
+def skip_transforms(lengths):
+    edges = np.tile(np.eye(4), (len(lengths), 1, 1))
+    edges[:, 0, 3] = lengths
+    return edges
+
+
+def position_rmse(poses, truth):
+    return np.sqrt(np.mean(np.square(poses[:, 0, 3] - truth[:, 0, 3])))
+
+
+def test_coherent_skip_edges_reduce_systematic_translation_drift():
+    truth = trajectory(np.ones(11))
+    direct = trajectory(np.full(11, 1.1))
+    refined, diagnostics = refine_cycle_graph(
+        direct,
+        skip_transforms(np.full(10, 2.0)),
+        np.arange(12) * 0.1,
+        0.1,
+    )
+
+    assert diagnostics["accepted"]
+    assert diagnostics["coherence"] > 0.99
+    assert position_rmse(refined, truth) < position_rmse(direct, truth)
+    np.testing.assert_allclose(refined[:, :3, :3], direct[:, :3, :3])
+    np.testing.assert_allclose(refined[0], direct[0])
+
+
+def test_incoherent_cycles_fall_back_to_openvo_exactly():
+    direct = trajectory(np.ones(11))
+    residuals = np.tile(np.array([-0.2, 0.2]), 5)
+    refined, diagnostics = refine_cycle_graph(
+        direct,
+        skip_transforms(2.0 + residuals),
+        np.arange(12) * 0.1,
+        0.1,
+    )
+
+    assert not diagnostics["accepted"]
+    assert diagnostics["coherence"] < 1e-12
+    np.testing.assert_array_equal(refined, direct)
+
+
+def test_skip_edges_crossing_a_gap_are_excluded():
+    direct = trajectory(np.ones(6))
+    timestamps = np.array([0.0, 0.1, 0.2, 0.4, 0.5, 0.6, 0.7])
+    refined, diagnostics = refine_cycle_graph(
+        direct,
+        skip_transforms(np.full(5, 1.8)),
+        timestamps,
+        0.1,
+        min_regular_edges=1,
+    )
+
+    assert diagnostics["accepted"]
+    assert diagnostics["regular_skip_edges"] == 3
+    assert np.isfinite(refined).all()
+
+
+def test_invalid_timestamps_are_rejected():
+    direct = trajectory(np.ones(3))
+    with np.testing.assert_raises(ValueError):
+        refine_cycle_graph(
+            direct,
+            skip_transforms(np.ones(2)),
+            np.array([0.0, 0.1, 0.1, 0.3]),
+            0.1,
+        )
