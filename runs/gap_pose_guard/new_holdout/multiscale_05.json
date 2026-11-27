@@ -1,0 +1,969 @@
+{
+  "sequence": "05",
+  "mask_count": 20,
+  "pair_selection": "elapsed-time windows containing at least one eligible gap",
+  "horizons": {
+    "0.5": {
+      "mask_count": 20,
+      "pair_count": 399,
+      "translation": {
+        "direct_mean_m": 0.38769157916211605,
+        "guarded_mean_m": 0.2741944485037309,
+        "mean_improvement_m": 0.1134971306583851,
+        "relative_mean_improvement": 0.2927510855502112,
+        "mean_improvement_95ci_m": [
+          0.08392188139924418,
+          0.14556154688479295
+        ],
+        "improved_masks": 19,
+        "worsened_masks": 1
+      },
+      "rotation": {
+        "direct_mean_deg": 1.5275126103103815,
+        "guarded_mean_deg": 0.6661382678747421,
+        "mean_improvement_deg": 0.8613743424356392,
+        "relative_mean_improvement": 0.5639065344675701,
+        "mean_improvement_95ci_deg": [
+          0.625143714782515,
+          1.1019747738520003
+        ],
+        "improved_masks": 19,
+        "worsened_masks": 1
+      }
+    },
+    "1.0": {
+      "mask_count": 20,
+      "pair_count": 1117,
+      "translation": {
+        "direct_mean_m": 0.5825230015304101,
+        "guarded_mean_m": 0.5113443943581117,
+        "mean_improvement_m": 0.0711786071722984,
+        "relative_mean_improvement": 0.1221902087733828,
+        "mean_improvement_95ci_m": [
+          0.027727346610347016,
+          0.11686454444200534
+        ],
+        "improved_masks": 14,
+        "worsened_masks": 6
+      },
+      "rotation": {
+        "direct_mean_deg": 2.485723632310862,
+        "guarded_mean_deg": 1.2280963774399805,
+        "mean_improvement_deg": 1.2576272548708813,
+        "relative_mean_improvement": 0.5059400966879506,
+        "mean_improvement_95ci_deg": [
+          0.861602869263398,
+          1.6860705748714964
+        ],
+        "improved_masks": 19,
+        "worsened_masks": 1
+      }
+    },
+    "2.0": {
+      "mask_count": 20,
+      "pair_count": 1399,
+      "translation": {
+        "direct_mean_m": 0.9975088025234478,
+        "guarded_mean_m": 1.027659023089778,
+        "mean_improvement_m": -0.030150220566330203,
+        "relative_mean_improvement": -0.03022551830124976,
+        "mean_improvement_95ci_m": [
+          -0.0826010263221177,
+          0.025794524482110094
+        ],
+        "improved_masks": 7,
+        "worsened_masks": 13
+      },
+      "rotation": {
+        "direct_mean_deg": 3.876318254685696,
+        "guarded_mean_deg": 2.404057061011314,
+        "mean_improvement_deg": 1.4722611936743815,
+        "relative_mean_improvement": 0.3798091634748285,
+        "mean_improvement_95ci_deg": [
+          1.004361382766613,
+          2.0132461627355656
+        ],
+        "improved_masks": 19,
+        "worsened_masks": 1
+      }
+    },
+    "5.0": {
+      "mask_count": 20,
+      "pair_count": 1376,
+      "translation": {
+        "direct_mean_m": 2.534609035108036,
+        "guarded_mean_m": 2.3622727047969234,
+        "mean_improvement_m": 0.17233633031111292,
+        "relative_mean_improvement": 0.06799325967989663,
+        "mean_improvement_95ci_m": [
+          -0.010982995474100385,
+          0.39903179158157664
+        ],
+        "improved_masks": 12,
+        "worsened_masks": 8
+      },
+      "rotation": {
+        "direct_mean_deg": 7.0554992110327035,
+        "guarded_mean_deg": 4.816398804112696,
+        "mean_improvement_deg": 2.239100406920008,
+        "relative_mean_improvement": 0.3173553479275741,
+        "mean_improvement_95ci_deg": [
+          1.4651276212617184,
+          3.0986767536652557
+        ],
+        "improved_masks": 19,
+        "worsened_masks": 1
+      }
+    },
+    "10.0": {
+      "mask_count": 20,
+      "pair_count": 726,
+      "translation": {
+        "direct_mean_m": 6.760547752307177,
+        "guarded_mean_m": 5.334664445437663,
+        "mean_improvement_m": 1.4258833068695131,
+        "relative_mean_improvement": 0.21091239336086354,
+        "mean_improvement_95ci_m": [
+          0.5250238026528191,
+          2.6295325285969304
+        ],
+        "improved_masks": 16,
+        "worsened_masks": 4
+      },
+      "rotation": {
+        "direct_mean_deg": 13.218630571463885,
+        "guarded_mean_deg": 8.892057815166192,
+        "mean_improvement_deg": 4.32657275629769,
+        "relative_mean_improvement": 0.32730869759215514,
+        "mean_improvement_95ci_deg": [
+          2.850780349330998,
+          5.961831825853128
+        ],
+        "improved_masks": 19,
+        "worsened_masks": 1
+      }
+    }
+  },
+  "masks": [
+    {
+      "mask_id": 0,
+      "seed": 20261127,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.3469840602031879,
+          "guarded_translation_m": 0.19272335386484077,
+          "direct_rotation_deg": 2.0655959306377216,
+          "guarded_rotation_deg": 0.7073472400365219
+        },
+        "1.0": {
+          "pair_count": 56,
+          "direct_translation_m": 0.49153244622717407,
+          "guarded_translation_m": 0.41705886406334425,
+          "direct_rotation_deg": 2.967852336472901,
+          "guarded_rotation_deg": 1.3241675755999578
+        },
+        "2.0": {
+          "pair_count": 61,
+          "direct_translation_m": 0.7688944032945341,
+          "guarded_translation_m": 0.9634555646130492,
+          "direct_rotation_deg": 5.011636096792919,
+          "guarded_rotation_deg": 2.759478833723061
+        },
+        "5.0": {
+          "pair_count": 69,
+          "direct_translation_m": 1.9916928179031077,
+          "guarded_translation_m": 2.129909680258023,
+          "direct_rotation_deg": 8.09866656892593,
+          "guarded_rotation_deg": 5.065256679248039
+        },
+        "10.0": {
+          "pair_count": 37,
+          "direct_translation_m": 5.445494872504633,
+          "guarded_translation_m": 4.7761650879190425,
+          "direct_rotation_deg": 15.63197312156576,
+          "guarded_rotation_deg": 9.317848804698325
+        }
+      }
+    },
+    {
+      "mask_id": 1,
+      "seed": 20261128,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.45360905603510054,
+          "guarded_translation_m": 0.27533359989278794,
+          "direct_rotation_deg": 2.58851657801634,
+          "guarded_rotation_deg": 0.6803647257293347
+        },
+        "1.0": {
+          "pair_count": 56,
+          "direct_translation_m": 0.7207649375863812,
+          "guarded_translation_m": 0.5654664702913258,
+          "direct_rotation_deg": 5.334349538093875,
+          "guarded_rotation_deg": 1.452040435000319
+        },
+        "2.0": {
+          "pair_count": 73,
+          "direct_translation_m": 1.1825437356488917,
+          "guarded_translation_m": 1.0826000681689267,
+          "direct_rotation_deg": 7.311489499710168,
+          "guarded_rotation_deg": 2.4958025464651263
+        },
+        "5.0": {
+          "pair_count": 71,
+          "direct_translation_m": 4.045560348931876,
+          "guarded_translation_m": 2.610046300834673,
+          "direct_rotation_deg": 12.639213939307117,
+          "guarded_rotation_deg": 5.012872923982843
+        },
+        "10.0": {
+          "pair_count": 35,
+          "direct_translation_m": 15.472789718260636,
+          "guarded_translation_m": 6.222218358714174,
+          "direct_rotation_deg": 23.544615942866262,
+          "guarded_rotation_deg": 9.091705590522546
+        }
+      }
+    },
+    {
+      "mask_id": 2,
+      "seed": 20261129,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.4492463487421808,
+          "guarded_translation_m": 0.3018886721938152,
+          "direct_rotation_deg": 1.2964574948799084,
+          "guarded_rotation_deg": 0.6949000203046891
+        },
+        "1.0": {
+          "pair_count": 57,
+          "direct_translation_m": 0.6197621443619993,
+          "guarded_translation_m": 0.5403870116241094,
+          "direct_rotation_deg": 2.2271202789370643,
+          "guarded_rotation_deg": 1.2453228001883287
+        },
+        "2.0": {
+          "pair_count": 65,
+          "direct_translation_m": 0.9461576130147258,
+          "guarded_translation_m": 1.032467152649727,
+          "direct_rotation_deg": 3.1103285551978996,
+          "guarded_rotation_deg": 2.1481137771472376
+        },
+        "5.0": {
+          "pair_count": 70,
+          "direct_translation_m": 2.6123378279037452,
+          "guarded_translation_m": 2.506963263852871,
+          "direct_rotation_deg": 5.545015041742095,
+          "guarded_rotation_deg": 4.595938225850574
+        },
+        "10.0": {
+          "pair_count": 34,
+          "direct_translation_m": 5.847964617998115,
+          "guarded_translation_m": 5.5202434372881655,
+          "direct_rotation_deg": 11.310769705665876,
+          "guarded_rotation_deg": 9.039377665060922
+        }
+      }
+    },
+    {
+      "mask_id": 3,
+      "seed": 20261130,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.3038326389025423,
+          "guarded_translation_m": 0.2792645719185458,
+          "direct_rotation_deg": 1.6977212775522286,
+          "guarded_rotation_deg": 0.7043963928162377
+        },
+        "1.0": {
+          "pair_count": 58,
+          "direct_translation_m": 0.4710812970058194,
+          "guarded_translation_m": 0.5347731096461111,
+          "direct_rotation_deg": 3.2074630431520172,
+          "guarded_rotation_deg": 1.330885114427576
+        },
+        "2.0": {
+          "pair_count": 79,
+          "direct_translation_m": 0.9666493386861202,
+          "guarded_translation_m": 1.0271189786597987,
+          "direct_rotation_deg": 4.358043169210478,
+          "guarded_rotation_deg": 2.335859000978859
+        },
+        "5.0": {
+          "pair_count": 71,
+          "direct_translation_m": 2.6469184693678263,
+          "guarded_translation_m": 2.48269954751868,
+          "direct_rotation_deg": 8.94578321493712,
+          "guarded_rotation_deg": 4.8825201254742465
+        },
+        "10.0": {
+          "pair_count": 34,
+          "direct_translation_m": 6.44158222279334,
+          "guarded_translation_m": 5.726699895565497,
+          "direct_rotation_deg": 15.166646120129409,
+          "guarded_rotation_deg": 8.801095596644974
+        }
+      }
+    },
+    {
+      "mask_id": 4,
+      "seed": 20261131,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.3430501911201612,
+          "guarded_translation_m": 0.23584280565236723,
+          "direct_rotation_deg": 0.5389033082799277,
+          "guarded_rotation_deg": 0.4114901853080616
+        },
+        "1.0": {
+          "pair_count": 51,
+          "direct_translation_m": 0.4998258502309459,
+          "guarded_translation_m": 0.39818790509074276,
+          "direct_rotation_deg": 1.0057698771172041,
+          "guarded_rotation_deg": 0.831623700775911
+        },
+        "2.0": {
+          "pair_count": 72,
+          "direct_translation_m": 0.8783112722398582,
+          "guarded_translation_m": 0.9343195864568392,
+          "direct_rotation_deg": 2.0329965064430784,
+          "guarded_rotation_deg": 1.8412614081411114
+        },
+        "5.0": {
+          "pair_count": 68,
+          "direct_translation_m": 2.3012461941500795,
+          "guarded_translation_m": 2.3551985835719678,
+          "direct_rotation_deg": 5.2016377012636115,
+          "guarded_rotation_deg": 4.785527234302756
+        },
+        "10.0": {
+          "pair_count": 35,
+          "direct_translation_m": 5.562465157537725,
+          "guarded_translation_m": 5.387168712325222,
+          "direct_rotation_deg": 9.398555665471465,
+          "guarded_rotation_deg": 8.495509854508652
+        }
+      }
+    },
+    {
+      "mask_id": 5,
+      "seed": 20261132,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.310988915990854,
+          "guarded_translation_m": 0.2605325325519468,
+          "direct_rotation_deg": 1.901594867593228,
+          "guarded_rotation_deg": 0.6687074038482792
+        },
+        "1.0": {
+          "pair_count": 58,
+          "direct_translation_m": 0.5283337585133014,
+          "guarded_translation_m": 0.46743914426510286,
+          "direct_rotation_deg": 2.721306938325057,
+          "guarded_rotation_deg": 1.2193391256758657
+        },
+        "2.0": {
+          "pair_count": 79,
+          "direct_translation_m": 1.0196579479098404,
+          "guarded_translation_m": 0.9740691157303163,
+          "direct_rotation_deg": 4.187482100797931,
+          "guarded_rotation_deg": 2.5042501816383966
+        },
+        "5.0": {
+          "pair_count": 68,
+          "direct_translation_m": 2.0769851416718956,
+          "guarded_translation_m": 2.1669194084434418,
+          "direct_rotation_deg": 7.259569717896634,
+          "guarded_rotation_deg": 4.6002415026937085
+        },
+        "10.0": {
+          "pair_count": 37,
+          "direct_translation_m": 4.753676157294967,
+          "guarded_translation_m": 4.991037626385006,
+          "direct_rotation_deg": 12.37055187321215,
+          "guarded_rotation_deg": 8.296110661893785
+        }
+      }
+    },
+    {
+      "mask_id": 6,
+      "seed": 20261133,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.2962801734524615,
+          "guarded_translation_m": 0.2743620499287369,
+          "direct_rotation_deg": 0.9341089455911845,
+          "guarded_rotation_deg": 0.8225655243273844
+        },
+        "1.0": {
+          "pair_count": 59,
+          "direct_translation_m": 0.47965808673704924,
+          "guarded_translation_m": 0.5542643161278099,
+          "direct_rotation_deg": 1.5800166943821647,
+          "guarded_rotation_deg": 1.3265402932614772
+        },
+        "2.0": {
+          "pair_count": 72,
+          "direct_translation_m": 0.9227376690026782,
+          "guarded_translation_m": 1.1050878932228156,
+          "direct_rotation_deg": 2.860657929367712,
+          "guarded_rotation_deg": 2.698921045951137
+        },
+        "5.0": {
+          "pair_count": 63,
+          "direct_translation_m": 2.1824089217046874,
+          "guarded_translation_m": 2.3012683102855327,
+          "direct_rotation_deg": 4.708168442555061,
+          "guarded_rotation_deg": 4.673017638790344
+        },
+        "10.0": {
+          "pair_count": 39,
+          "direct_translation_m": 5.117273632774131,
+          "guarded_translation_m": 5.234280732383028,
+          "direct_rotation_deg": 8.67160220600317,
+          "guarded_rotation_deg": 8.50155910902246
+        }
+      }
+    },
+    {
+      "mask_id": 7,
+      "seed": 20261134,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.4177431802616649,
+          "guarded_translation_m": 0.2901206159700472,
+          "direct_rotation_deg": 1.8217718651896473,
+          "guarded_rotation_deg": 0.5358347839999344
+        },
+        "1.0": {
+          "pair_count": 53,
+          "direct_translation_m": 0.5942636805368133,
+          "guarded_translation_m": 0.5609317918293211,
+          "direct_rotation_deg": 3.7194027363177966,
+          "guarded_rotation_deg": 1.2733054312305903
+        },
+        "2.0": {
+          "pair_count": 63,
+          "direct_translation_m": 1.105392872917389,
+          "guarded_translation_m": 0.9774002272463979,
+          "direct_rotation_deg": 3.9005158201017913,
+          "guarded_rotation_deg": 1.9756455850418124
+        },
+        "5.0": {
+          "pair_count": 71,
+          "direct_translation_m": 2.8604584503691455,
+          "guarded_translation_m": 2.4780906890056857,
+          "direct_rotation_deg": 8.990373203399864,
+          "guarded_rotation_deg": 5.093627997542806
+        },
+        "10.0": {
+          "pair_count": 37,
+          "direct_translation_m": 6.6812759176183825,
+          "guarded_translation_m": 5.657441787505926,
+          "direct_rotation_deg": 18.511896969135094,
+          "guarded_rotation_deg": 9.735762983642097
+        }
+      }
+    },
+    {
+      "mask_id": 8,
+      "seed": 20261135,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.28749200390554,
+          "guarded_translation_m": 0.2882379808419074,
+          "direct_rotation_deg": 1.213240193061258,
+          "guarded_rotation_deg": 0.5861789485240992
+        },
+        "1.0": {
+          "pair_count": 55,
+          "direct_translation_m": 0.45051526406892844,
+          "guarded_translation_m": 0.5519654921079726,
+          "direct_rotation_deg": 1.5865869927968306,
+          "guarded_rotation_deg": 1.1222458557411712
+        },
+        "2.0": {
+          "pair_count": 67,
+          "direct_translation_m": 0.9875446057299496,
+          "guarded_translation_m": 1.1966121160741272,
+          "direct_rotation_deg": 2.752691865218433,
+          "guarded_rotation_deg": 2.373341744357114
+        },
+        "5.0": {
+          "pair_count": 71,
+          "direct_translation_m": 2.079241725802174,
+          "guarded_translation_m": 2.441848088624478,
+          "direct_rotation_deg": 5.107413038046536,
+          "guarded_rotation_deg": 4.546552854893089
+        },
+        "10.0": {
+          "pair_count": 36,
+          "direct_translation_m": 4.741585710406014,
+          "guarded_translation_m": 5.206831908738627,
+          "direct_rotation_deg": 10.107726780745049,
+          "guarded_rotation_deg": 8.689299331360997
+        }
+      }
+    },
+    {
+      "mask_id": 9,
+      "seed": 20261136,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.3429507253599316,
+          "guarded_translation_m": 0.19519153178244258,
+          "direct_rotation_deg": 1.6068116046590586,
+          "guarded_rotation_deg": 0.5181372535065483
+        },
+        "1.0": {
+          "pair_count": 58,
+          "direct_translation_m": 0.6136436373165675,
+          "guarded_translation_m": 0.4672845964824049,
+          "direct_rotation_deg": 3.4488996627975963,
+          "guarded_rotation_deg": 1.2417919777827213
+        },
+        "2.0": {
+          "pair_count": 71,
+          "direct_translation_m": 1.0534323716765104,
+          "guarded_translation_m": 0.9585212996550179,
+          "direct_rotation_deg": 5.375119141481354,
+          "guarded_rotation_deg": 2.4004819709333667
+        },
+        "5.0": {
+          "pair_count": 69,
+          "direct_translation_m": 2.5005734887445605,
+          "guarded_translation_m": 2.2581594410834076,
+          "direct_rotation_deg": 8.193613731520498,
+          "guarded_rotation_deg": 4.666779702507744
+        },
+        "10.0": {
+          "pair_count": 36,
+          "direct_translation_m": 6.874036803706177,
+          "guarded_translation_m": 5.151097176427867,
+          "direct_rotation_deg": 17.333082569187294,
+          "guarded_rotation_deg": 9.087044468113797
+        }
+      }
+    },
+    {
+      "mask_id": 10,
+      "seed": 20261137,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.46397989704004255,
+          "guarded_translation_m": 0.34476826003532507,
+          "direct_rotation_deg": 1.8189037482535522,
+          "guarded_rotation_deg": 1.0514756134262653
+        },
+        "1.0": {
+          "pair_count": 54,
+          "direct_translation_m": 0.638306937214743,
+          "guarded_translation_m": 0.5078344764511754,
+          "direct_rotation_deg": 2.205114333505437,
+          "guarded_rotation_deg": 1.4679013319156966
+        },
+        "2.0": {
+          "pair_count": 71,
+          "direct_translation_m": 0.9230132146164267,
+          "guarded_translation_m": 0.9944978281306792,
+          "direct_rotation_deg": 3.7962167154729882,
+          "guarded_rotation_deg": 2.7576606663566032
+        },
+        "5.0": {
+          "pair_count": 66,
+          "direct_translation_m": 2.108199700764652,
+          "guarded_translation_m": 2.063458782288344,
+          "direct_rotation_deg": 6.144854407435376,
+          "guarded_rotation_deg": 4.927655192727502
+        },
+        "10.0": {
+          "pair_count": 38,
+          "direct_translation_m": 5.375518138841586,
+          "guarded_translation_m": 5.038826179916827,
+          "direct_rotation_deg": 10.86175111017991,
+          "guarded_rotation_deg": 8.678401590282403
+        }
+      }
+    },
+    {
+      "mask_id": 11,
+      "seed": 20261138,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.4221395242624041,
+          "guarded_translation_m": 0.19189142734569348,
+          "direct_rotation_deg": 2.0353216727910373,
+          "guarded_rotation_deg": 0.5665507295528236
+        },
+        "1.0": {
+          "pair_count": 52,
+          "direct_translation_m": 0.6905663019937104,
+          "guarded_translation_m": 0.4199024120251445,
+          "direct_rotation_deg": 2.8894315288638976,
+          "guarded_rotation_deg": 1.1852552098970848
+        },
+        "2.0": {
+          "pair_count": 66,
+          "direct_translation_m": 1.2667477217174168,
+          "guarded_translation_m": 1.0396916676235664,
+          "direct_rotation_deg": 5.018204283478266,
+          "guarded_rotation_deg": 2.77982718481611
+        },
+        "5.0": {
+          "pair_count": 65,
+          "direct_translation_m": 2.6709635291133993,
+          "guarded_translation_m": 2.3315210803648427,
+          "direct_rotation_deg": 8.3450799231784,
+          "guarded_rotation_deg": 5.06349117814194
+        },
+        "10.0": {
+          "pair_count": 39,
+          "direct_translation_m": 7.194069663397506,
+          "guarded_translation_m": 5.616975233604026,
+          "direct_rotation_deg": 14.521988350413459,
+          "guarded_rotation_deg": 8.82595634407229
+        }
+      }
+    },
+    {
+      "mask_id": 12,
+      "seed": 20261139,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.4230580874987721,
+          "guarded_translation_m": 0.3488355385640415,
+          "direct_rotation_deg": 2.6416178207640177,
+          "guarded_rotation_deg": 0.9163111654344164
+        },
+        "1.0": {
+          "pair_count": 58,
+          "direct_translation_m": 0.5746544276254685,
+          "guarded_translation_m": 0.5821090242367598,
+          "direct_rotation_deg": 3.174900325661285,
+          "guarded_rotation_deg": 1.6027350332913568
+        },
+        "2.0": {
+          "pair_count": 70,
+          "direct_translation_m": 1.0124692542156877,
+          "guarded_translation_m": 1.0497513631578004,
+          "direct_rotation_deg": 4.394577299303751,
+          "guarded_rotation_deg": 2.735518120540278
+        },
+        "5.0": {
+          "pair_count": 72,
+          "direct_translation_m": 2.481623075849359,
+          "guarded_translation_m": 2.3694393160609493,
+          "direct_rotation_deg": 7.746103576796306,
+          "guarded_rotation_deg": 4.967038391901911
+        },
+        "10.0": {
+          "pair_count": 36,
+          "direct_translation_m": 5.9269411745527,
+          "guarded_translation_m": 5.118036179561594,
+          "direct_rotation_deg": 15.262974742196677,
+          "guarded_rotation_deg": 9.46405482165216
+        }
+      }
+    },
+    {
+      "mask_id": 13,
+      "seed": 20261140,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.31489376942362557,
+          "guarded_translation_m": 0.22937147713483777,
+          "direct_rotation_deg": 0.8015366265056866,
+          "guarded_rotation_deg": 0.5114562265181726
+        },
+        "1.0": {
+          "pair_count": 57,
+          "direct_translation_m": 0.42268141898357864,
+          "guarded_translation_m": 0.4475965098034537,
+          "direct_rotation_deg": 1.334856031962948,
+          "guarded_rotation_deg": 0.9218494557877004
+        },
+        "2.0": {
+          "pair_count": 77,
+          "direct_translation_m": 0.829300289529849,
+          "guarded_translation_m": 0.9403136147821712,
+          "direct_rotation_deg": 2.549956202320014,
+          "guarded_rotation_deg": 2.1077658734944285
+        },
+        "5.0": {
+          "pair_count": 68,
+          "direct_translation_m": 2.44805488474287,
+          "guarded_translation_m": 2.2801640973730857,
+          "direct_rotation_deg": 5.161532246996384,
+          "guarded_rotation_deg": 4.637246798719451
+        },
+        "10.0": {
+          "pair_count": 39,
+          "direct_translation_m": 6.014051163052525,
+          "guarded_translation_m": 5.074735173431058,
+          "direct_rotation_deg": 9.992975753762718,
+          "guarded_rotation_deg": 8.915721427343204
+        }
+      }
+    },
+    {
+      "mask_id": 14,
+      "seed": 20261141,
+      "horizons": {
+        "0.5": {
+          "pair_count": 19,
+          "direct_translation_m": 0.34486518179019765,
+          "guarded_translation_m": 0.2952359381799008,
+          "direct_rotation_deg": 0.4425919343724402,
+          "guarded_rotation_deg": 0.5178810329963289
+        },
+        "1.0": {
+          "pair_count": 53,
+          "direct_translation_m": 0.4975615555197498,
+          "guarded_translation_m": 0.505671918762446,
+          "direct_rotation_deg": 0.796703907903637,
+          "guarded_rotation_deg": 0.8679556295117892
+        },
+        "2.0": {
+          "pair_count": 67,
+          "direct_translation_m": 0.9095409339808348,
+          "guarded_translation_m": 0.9814629713837437,
+          "direct_rotation_deg": 2.0679028689257475,
+          "guarded_rotation_deg": 2.1400544098099306
+        },
+        "5.0": {
+          "pair_count": 68,
+          "direct_translation_m": 1.9689640087738383,
+          "guarded_translation_m": 2.266418062698606,
+          "direct_rotation_deg": 4.649919099447409,
+          "guarded_rotation_deg": 4.692807224341265
+        },
+        "10.0": {
+          "pair_count": 37,
+          "direct_translation_m": 4.329975408493534,
+          "guarded_translation_m": 4.9193095678028325,
+          "direct_rotation_deg": 8.324036260768349,
+          "guarded_rotation_deg": 8.382686701802763
+        }
+      }
+    },
+    {
+      "mask_id": 15,
+      "seed": 20261142,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.44160311699013166,
+          "guarded_translation_m": 0.3150446386601683,
+          "direct_rotation_deg": 2.052347049001862,
+          "guarded_rotation_deg": 0.8989656872967469
+        },
+        "1.0": {
+          "pair_count": 59,
+          "direct_translation_m": 0.6764062507037717,
+          "guarded_translation_m": 0.5555965241888291,
+          "direct_rotation_deg": 2.5982554543625858,
+          "guarded_rotation_deg": 1.5093594963016128
+        },
+        "2.0": {
+          "pair_count": 66,
+          "direct_translation_m": 1.068135954130284,
+          "guarded_translation_m": 1.0659702676522365,
+          "direct_rotation_deg": 3.811635263204289,
+          "guarded_rotation_deg": 2.5933727720567696
+        },
+        "5.0": {
+          "pair_count": 66,
+          "direct_translation_m": 2.5906873279462723,
+          "guarded_translation_m": 2.403017972987807,
+          "direct_rotation_deg": 6.436940465656904,
+          "guarded_rotation_deg": 4.542259216162029
+        },
+        "10.0": {
+          "pair_count": 34,
+          "direct_translation_m": 7.083202502011605,
+          "guarded_translation_m": 5.339495691708514,
+          "direct_rotation_deg": 12.261173895348223,
+          "guarded_rotation_deg": 8.610976632004691
+        }
+      }
+    },
+    {
+      "mask_id": 16,
+      "seed": 20261143,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.49970199957781636,
+          "guarded_translation_m": 0.2003198805653333,
+          "direct_rotation_deg": 1.3783286187127628,
+          "guarded_rotation_deg": 0.3729495716962418
+        },
+        "1.0": {
+          "pair_count": 54,
+          "direct_translation_m": 0.7543088332344448,
+          "guarded_translation_m": 0.45163429872676286,
+          "direct_rotation_deg": 3.077752210453874,
+          "guarded_rotation_deg": 0.8416347470039443
+        },
+        "2.0": {
+          "pair_count": 68,
+          "direct_translation_m": 1.138549070779481,
+          "guarded_translation_m": 0.9289476879949193,
+          "direct_rotation_deg": 4.720543418043859,
+          "guarded_rotation_deg": 1.856133060142789
+        },
+        "5.0": {
+          "pair_count": 69,
+          "direct_translation_m": 4.032206458896971,
+          "guarded_translation_m": 2.5236645760605225,
+          "direct_rotation_deg": 9.68696041334388,
+          "guarded_rotation_deg": 5.271148861201619
+        },
+        "10.0": {
+          "pair_count": 37,
+          "direct_translation_m": 13.200933661062418,
+          "guarded_translation_m": 5.690984725686425,
+          "direct_rotation_deg": 17.64289948620679,
+          "guarded_rotation_deg": 9.45623574924083
+        }
+      }
+    },
+    {
+      "mask_id": 17,
+      "seed": 20261144,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.45182629490433346,
+          "guarded_translation_m": 0.3235613260830495,
+          "direct_rotation_deg": 1.3019416334083957,
+          "guarded_rotation_deg": 0.6502177096078705
+        },
+        "1.0": {
+          "pair_count": 57,
+          "direct_translation_m": 0.6350231794091121,
+          "guarded_translation_m": 0.5745903955529773,
+          "direct_rotation_deg": 2.038850570056625,
+          "guarded_rotation_deg": 1.17325453579529
+        },
+        "2.0": {
+          "pair_count": 66,
+          "direct_translation_m": 1.0180308430206637,
+          "guarded_translation_m": 1.1302048770856776,
+          "direct_rotation_deg": 3.9729301303043054,
+          "guarded_rotation_deg": 2.688662061868972
+        },
+        "5.0": {
+          "pair_count": 72,
+          "direct_translation_m": 2.3745753718150064,
+          "guarded_translation_m": 2.542904432091566,
+          "direct_rotation_deg": 7.211923764261169,
+          "guarded_rotation_deg": 4.988541768286748
+        },
+        "10.0": {
+          "pair_count": 36,
+          "direct_translation_m": 7.119105202065656,
+          "guarded_translation_m": 5.511332139581696,
+          "direct_rotation_deg": 13.497013609241925,
+          "guarded_rotation_deg": 9.59854033003301
+        }
+      }
+    },
+    {
+      "mask_id": 18,
+      "seed": 20261145,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.45146082649674646,
+          "guarded_translation_m": 0.3277212586495868,
+          "direct_rotation_deg": 1.4125628916700217,
+          "guarded_rotation_deg": 0.9339660620085184
+        },
+        "1.0": {
+          "pair_count": 54,
+          "direct_translation_m": 0.6383224504095701,
+          "guarded_translation_m": 0.5776444360773214,
+          "direct_rotation_deg": 2.1989398429215146,
+          "guarded_rotation_deg": 1.5251568373364242
+        },
+        "2.0": {
+          "pair_count": 68,
+          "direct_translation_m": 0.9614110473188437,
+          "guarded_translation_m": 1.113844190758434,
+          "direct_rotation_deg": 3.2962657864545957,
+          "guarded_rotation_deg": 2.580053333349818
+        },
+        "5.0": {
+          "pair_count": 69,
+          "direct_translation_m": 2.407109581394044,
+          "guarded_translation_m": 2.360620075859468,
+          "direct_rotation_deg": 5.8608355214243115,
+          "guarded_rotation_deg": 4.7842057823936015
+        },
+        "10.0": {
+          "pair_count": 36,
+          "direct_translation_m": 6.527655086411284,
+          "guarded_translation_m": 5.475317350535227,
+          "direct_rotation_deg": 10.767696304161444,
+          "guarded_rotation_deg": 8.708324162634772
+        }
+      }
+    },
+    {
+      "mask_id": 19,
+      "seed": 20261146,
+      "horizons": {
+        "0.5": {
+          "pair_count": 20,
+          "direct_translation_m": 0.388125591284626,
+          "guarded_translation_m": 0.31364151025924414,
+          "direct_rotation_deg": 1.0003781452673493,
+          "guarded_rotation_deg": 0.5730690805563652
+        },
+        "1.0": {
+          "pair_count": 58,
+          "direct_translation_m": 0.6532475729290744,
+          "guarded_translation_m": 0.54654918980912,
+          "direct_rotation_deg": 1.6009003421329282,
+          "guarded_rotation_deg": 1.0995629622747918
+        },
+        "2.0": {
+          "pair_count": 78,
+          "direct_translation_m": 0.9916558910389686,
+          "guarded_translation_m": 1.0568439907493135,
+          "direct_rotation_deg": 2.997172441884326,
+          "guarded_rotation_deg": 2.3089376434133593
+        },
+        "5.0": {
+          "pair_count": 70,
+          "direct_translation_m": 2.3123733763152137,
+          "guarded_translation_m": 2.3731423866745134,
+          "direct_rotation_deg": 5.176380202519456,
+          "guarded_rotation_deg": 4.531246783091686
+        },
+        "10.0": {
+          "pair_count": 34,
+          "direct_translation_m": 5.501358235360605,
+          "guarded_translation_m": 5.035091943672522,
+          "direct_rotation_deg": 9.192680963016652,
+          "guarded_rotation_deg": 8.144944478789178
+        }
+      }
+    }
+  ]
+}

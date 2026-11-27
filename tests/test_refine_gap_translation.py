@@ -67,3 +67,36 @@ def test_invalid_rotation_threshold_is_rejected():
     with np.testing.assert_raises(ValueError):
         refine_gaps(poses, np.array([0.0, 0.1]), 0.1,
                     rotation_bridge_min_deg=-1.0)
+
+
+def test_reanchored_guard_applies_gap_then_rejoins_openvo():
+    steps = np.stack([
+        make_step([0.1, 0.0, 0.0], 2.0),
+        make_step([0.5, 0.1, 0.0], 1.0),
+        make_step([0.1, 0.0, 0.0], 2.0),
+        make_step([0.1, 0.0, 0.0], 2.0),
+        make_step([0.1, 0.0, 0.0], 2.0),
+    ])
+    direct = trajectory_from_steps(steps)
+    output, diagnostics = refine_gaps(
+        direct,
+        np.array([0.0, 0.1, 0.3, 0.4, 0.5, 0.6]),
+        nominal_period=0.1,
+        gap_factor=1.5,
+        rotation_bridge_min_deg=5.0,
+        recovery_s=0.2,
+    )
+
+    reanchored = output["gap_guard_reanchored"]
+    np.testing.assert_allclose(reanchored[:2], direct[:2], atol=1e-12)
+    np.testing.assert_allclose(
+        reanchored[2], output["gap_guard_6dof"][2], atol=1e-12
+    )
+    np.testing.assert_allclose(reanchored[4:], direct[4:], atol=1e-12)
+    assert len(diagnostics) == 1
+
+
+def test_invalid_recovery_duration_is_rejected():
+    poses = np.stack([np.eye(4), np.eye(4)])
+    with np.testing.assert_raises(ValueError):
+        refine_gaps(poses, np.array([0.0, 0.1]), 0.1, recovery_s=0.0)

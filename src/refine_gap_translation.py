@@ -49,12 +49,69 @@ def _rotation_matrix(vector):
     return np.eye(3) + np.sin(angle) * matrix + (1.0 - np.cos(angle)) * matrix @ matrix
 
 
+def _so3_left_jacobian(vector):
+    """SO(3) left Jacobian used by the SE(3) recovery interpolation."""
+    angle = np.linalg.norm(vector)
+    matrix = _skew(vector)
+    if angle < 1e-7:
+        return np.eye(3) + 0.5 * matrix + matrix @ matrix / 6.0
+    angle_sq = angle * angle
+    return (
+        np.eye(3)
+        + (1.0 - np.cos(angle)) / angle_sq * matrix
+        + (angle - np.sin(angle)) / (angle_sq * angle) * matrix @ matrix
+    )
+
+
+def _se3_log(transform):
+    rotation = _rotation_vector(transform[:3, :3])
+    translation = np.linalg.solve(
+        _so3_left_jacobian(rotation), transform[:3, 3]
+    )
+    return np.concatenate((translation, rotation))
+
+
+def _se3_exp(vector):
+    transform = np.eye(4)
+    translation = vector[:3]
+    rotation = vector[3:]
+    transform[:3, :3] = _rotation_matrix(rotation)
+    transform[:3, 3] = _so3_left_jacobian(rotation) @ translation
+    return transform
+
+
+def _reanchor_guard(direct, guarded, diagnostics, time_s, recovery_s):
+    """Decay each gap correction and rejoin the direct OpenVO trajectory."""
+    guarded_steps = np.linalg.solve(guarded[:-1], guarded[1:])
+    gap_indices = sorted(int(item[0]) for item in diagnostics)
+    output = direct.copy()
+    for position, gap_index in enumerate(gap_indices):
+        gap_end = gap_index + 1
+        output[gap_end] = output[gap_index] @ guarded_steps[gap_index]
+        anchor = int(np.searchsorted(time_s, time_s[gap_end] + recovery_s))
+        anchor = min(anchor, len(direct) - 1)
+        if position + 1 < len(gap_indices):
+            anchor = min(anchor, gap_indices[position + 1])
+        anchor = max(anchor, gap_end + 1)
+
+        world_offset = output[gap_end] @ np.linalg.inv(direct[gap_end])
+        offset_vector = _se3_log(world_offset)
+        duration = time_s[anchor] - time_s[gap_end]
+        for index in range(gap_end, anchor + 1):
+            fraction = (time_s[index] - time_s[gap_end]) / duration
+            output[index] = _se3_exp(
+                (1.0 - fraction) * offset_vector
+            ) @ direct[index]
+    return output
+
+
 def refine_gaps(
     poses,
     time_s,
     nominal_period,
     gap_factor=2.5,
     rotation_bridge_min_deg=8.0,
+    recovery_s=0.5,
 ):
     """Return previous-velocity, two-sided, and agreement-weighted variants.
 
@@ -72,6 +129,8 @@ def refine_gaps(
     steps = np.linalg.solve(poses[:-1], poses[1:])
     if not np.isfinite(rotation_bridge_min_deg) or rotation_bridge_min_deg < 0:
         raise ValueError("The rotation bridge threshold must be finite and non-negative")
+    if not np.isfinite(recovery_s) or recovery_s <= 0:
+        raise ValueError("The recovery duration must be finite and positive")
     candidates = {
         name: steps.copy() for name in (
             "previous_velocity", "two_sided", "agreement_weighted", "gap_guard",
@@ -138,6 +197,13 @@ def refine_gaps(
         for step in relative:
             trajectory.append(trajectory[-1] @ step)
         output[name] = np.stack(trajectory)
+    output["gap_guard_reanchored"] = _reanchor_guard(
+        poses,
+        output["gap_guard_6dof"],
+        diagnostics,
+        time_s,
+        recovery_s,
+    )
     return output, diagnostics
 
 
@@ -148,6 +214,7 @@ def main():
     parser.add_argument("--nominal-hz", type=float, default=10.0)
     parser.add_argument("--gap-factor", type=float, default=2.5)
     parser.add_argument("--rotation-bridge-min-deg", type=float, default=8.0)
+    parser.add_argument("--recovery-s", type=float, default=0.5)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
@@ -168,6 +235,7 @@ def main():
         1.0 / args.nominal_hz,
         args.gap_factor,
         args.rotation_bridge_min_deg,
+        args.recovery_s,
     )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)

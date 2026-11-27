@@ -327,3 +327,31 @@ KITTI 07 帧 700–850 在平移规则冻结后用于长度留出验证；旋转
 仅平移版本的平均 ATE 在 05 上由 7.464 m 升至 8.213 m，在 07 上由 12.554 m 升至 13.604 m；其配对改善置信区间分别为 `[-1.003, -0.493]` 和 `[-1.153, -0.941]` m，均完全位于零以下。这为选择性旋转模块的必要性提供了重复随机实验支持。
 
 分长度统计揭示了适用边界。05 从约 0.3 到 0.6 秒的平移均值分别改善 20.9%、32.4%、49.0% 和 58.9%；07 的约 0.3、0.4 秒组分别变差 12.6% 和 4.9%，约 0.5、0.6 秒组则改善 70.1% 和 77.7%。合并两序列后中等间隙仍取得小幅平均收益，但其场景依赖明显强于长间隙。现阶段保留冻结触发规则并如实报告该限制，不使用已经查看过的随机测试结果重新调阈值。[随机协议脚本](../runs/gap_pose_guard/run_random_masks.py) · [05 汇总](../runs/gap_pose_guard/random_masks/random_05_405_report.json) · [05 逐缺口](../runs/gap_pose_guard/random_masks/random_05_405_per_gap.csv) · [07 汇总](../runs/gap_pose_guard/random_masks/random_07_700_report.json) · [07 逐缺口](../runs/gap_pose_guard/random_masks/random_07_700_per_gap.csv) · [局部误差图](../runs/gap_pose_guard/random_masks/random_gap_local_errors.png) · [ATE 分布图](../runs/gap_pose_guard/random_masks/random_gap_ate_distribution.png)
+
+### 未见序列上的局部收益与全局误差矛盾
+
+在不查看候选窗口误差的前提下预注册 KITTI 09 帧 600–750 和 KITTI 10 帧 400–550，并沿用完全相同的 20 组随机掩码、2.5 周期触发条件和 8°旋转门控。两条序列只有灰度 `image_0`，因此将单通道值确定性复制为三个相同通道，未改变图像内容；每个窗口重新生成 151 张 Metric3Dv2 深度。
+
+| 冻结验证窗口 | 合格缺口平移 OpenVO / 永久修正（m） | 改善缺口 | 合格缺口旋转 OpenVO / 永久修正（°） | ATE OpenVO / 永久修正（m） |
+|---|---:|---:|---:|---:|
+| KITTI 09，600–750 | 0.797 / 0.146 | 128/160 | 0.753 / 0.680 | 3.038 / 3.454 |
+| KITTI 10，400–550 | 0.519 / 0.167 | 148/160 | 0.503 / 0.503 | 4.228 / 5.101 |
+
+两条未见序列再次复现了跨缺口相对平移改善，平均误差分别下降 81.7% 和 67.8%；但永久累积修正的 ATE 同时恶化，10 的 20 个掩码全部如此。逐步真值残差变小而 ATE 变大并不矛盾：OpenVO 的其他步仍有方向相关误差，原轨迹中可能存在偶然抵消；永久改变某些长步会改变后续所有位姿，从而破坏这种抵消。因此不能再把局部缺口改善直接外推为全局轨迹改善。[09 汇总](../runs/gap_pose_guard/new_holdout/random_09_600_report.json) · [10 汇总](../runs/gap_pose_guard/new_holdout/random_10_400_report.json)
+
+只统计包含至少一个合格缺口的相对运动窗口时，永久 6-DoF 修正在 0.5 秒尺度将 05、07、09、10 的平移误差分别降低 29.3%、35.1%、64.2% 和 52.5%；1 秒尺度仍分别降低 12.2%、9.8%、59.0% 和 32.4%。从 2 秒开始结果分化，10 在 5 秒和 10 秒尺度分别恶化 23.9% 和 27.0%。这将方法的稳定作用范围限定在缺口附近约一秒，而不是长期漂移校正。[多尺度评估脚本](../runs/gap_pose_guard/evaluate_multiscale.py) · [05](../runs/gap_pose_guard/new_holdout/multiscale_05.json) · [07](../runs/gap_pose_guard/new_holdout/multiscale_07.json) · [09](../runs/gap_pose_guard/new_holdout/multiscale_09.json) · [10](../runs/gap_pose_guard/new_holdout/multiscale_10.json)
+
+### 漂移中性的局部重锚定
+
+最终候选 `gap_guard_reanchored` 在缺口处应用同一个冻结 6-DoF 桥接，然后把桥接轨迹与原 OpenVO 轨迹的世界坐标 SE(3) 偏移在随后 0.5 秒内沿李代数平滑衰减到零。恢复窗结束后位姿与 OpenVO 原轨迹严格相同，因此修正不会继续传播到长期漂移；若下一个缺口提前到来，恢复终点截断到下一缺口起点。该过程不增加网络前向，也不使用真值在线决策。
+
+| 序列 | 0.5 秒平移误差改善 | 1 秒平移误差改善 | ATE OpenVO / 永久修正 / 0.5 秒重锚（m） | 重锚 ATE 改善掩码 |
+|---|---:|---:|---:|---:|
+| 05 | 29.4% | 10.8% | 7.464 / 5.397 / 7.443 | 19/20 |
+| 07 | 37.9% | 18.5% | 12.554 / 5.663 / 12.595 | 0/20 |
+| 09 | 63.9% | 37.5% | 3.038 / 3.454 / 2.954 | 18/20 |
+| 10 | 49.5% | 21.7% | 4.228 / 5.101 / 4.244 | 5/20 |
+
+重锚版本保留了四条序列一致的短时收益，并把 09/10 永久修正造成的 ATE 恶化从 0.416/0.874 m 限制到 `-0.084/+0.016 m`；代价是放弃 05/07 中永久修正带来的长期偶然收益。它的研究主张因此应严格表述为“对不规则掉帧造成的局部相对运动异常进行时间间隙感知修复，并用重锚机制限制对原里程计长期漂移的干扰”，而不是宣称解决 OpenVO 的全局漂移。在服务器 CPU 上对 KITTI 09 的 121 位姿、8 个合格缺口重复 500 次，包含重锚的完整后处理平均为 11.076 ms，即每个缺口约 1.385 ms；最终位姿与原 OpenVO 的数值差为零。[实现](../src/refine_gap_translation.py) · [评估脚本](../runs/gap_pose_guard/evaluate_reanchored_guard.py) · [05](../runs/gap_pose_guard/new_holdout/reanchored_05.json) · [07](../runs/gap_pose_guard/new_holdout/reanchored_07.json) · [09](../runs/gap_pose_guard/new_holdout/reanchored_09.json) · [10](../runs/gap_pose_guard/new_holdout/reanchored_10.json) · [多尺度图](../runs/gap_pose_guard/new_holdout/reanchored_multiscale.png) · [ATE 图](../runs/gap_pose_guard/new_holdout/reanchored_ate.png)
+
+若干更复杂候选没有进入最终方法。迭代坐标传输和机体系 twist 平均只带来厘米级 ATE 变化，未解决中等缺口；仅按间隙时长渐进融合在 07 改善、在 05 退化；稀疏本质矩阵方向准确但存在少量退化离群值，Metric3Dv2 深度 PnP 又受局部尺度噪声影响。它们说明额外几何模块并不自动提高 OpenVO，最终保留结构更简单且跨序列作用边界明确的重锚版本。
