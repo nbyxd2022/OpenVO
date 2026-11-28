@@ -1,5 +1,9 @@
 # Frozen full-KITTI evaluation protocol
 
+The authoritative comparison design, external-baseline policy, statistics, and
+claim gates are defined in `docs/comparison-experiment-protocol.md`. If the two
+documents differ, that comparison protocol takes precedence.
+
 ## Purpose
 
 The complete KITTI odometry sequences 00--10 test whether the improvements seen
