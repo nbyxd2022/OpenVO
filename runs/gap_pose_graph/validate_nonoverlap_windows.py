@@ -100,8 +100,26 @@ parser.add_argument(
     type=Path,
     help="Export full clean trajectories as METHOD/SEQUENCE.txt for KITTI eval.",
 )
+parser.add_argument(
+    "--condition-trajectory-root",
+    type=Path,
+    help=(
+        "Export every full-sequence condition as CONDITION/METHOD/SEQUENCE.txt "
+        "with matched sparse ground truth."
+    ),
+)
 parser.add_argument("--masks", type=int, default=5)
 parser.add_argument("--seed-start", type=int, default=20261201)
+parser.add_argument(
+    "--skip-clean",
+    action="store_true",
+    help="Evaluate only manifest dropout conditions (requires --dropout-manifest).",
+)
+parser.add_argument(
+    "--dropout-manifest",
+    type=Path,
+    help="Use pre-registered full-sequence masks instead of legacy 151-frame masks.",
+)
 parser.add_argument(
     "--max-samples",
     type=int,
@@ -110,6 +128,7 @@ parser.add_argument(
 args = parser.parse_args()
 
 sys.path.insert(0, str(args.repo / "src"))
+from dropout_protocol import validate_manifest_sequence  # noqa: E402
 from refine_cycle_graph import refine_cycle_graph  # noqa: E402
 from refine_gap_translation import refine_gaps  # noqa: E402
 from refine_motion_aware_graph import (  # noqa: E402
@@ -119,6 +138,13 @@ from refine_motion_aware_graph import (  # noqa: E402
 )
 
 selection = json.loads(args.selection.read_text())
+dropout_manifest = (
+    json.loads(args.dropout_manifest.read_text())
+    if args.dropout_manifest is not None
+    else None
+)
+if args.skip_clean and dropout_manifest is None:
+    parser.error("--skip-clean requires --dropout-manifest")
 rows = []
 for sequence, sequence_values in selection["sequences"].items():
     full_times = np.loadtxt(
@@ -132,25 +158,21 @@ for sequence, sequence_values in selection["sequences"].items():
         prepared_root = args.prepared / f"{sequence}_{motion}_{start}"
         source_rgb = prepared_root / f"input_rgb/sequences/{sequence}/image_2"
         source_depth = prepared_root / f"input_depth/sequences/{sequence}/image_2"
-        for condition_index in range(-1, args.masks):
-            clean = condition_index < 0
-            condition = "clean" if clean else f"mask_{condition_index:02d}"
-            # InferDataset uses the presence of "KITTI" in the image path to
-            # apply the same crop as the official KITTI evaluation pipeline.
-            condition_root = (
-                args.output / f"KITTI_{sequence}_{motion}_{start}" / condition
+        frames = np.arange(start, stop + 1)
+        condition_specs = [] if args.skip_clean else [{
+            "name": "clean",
+            "seed": None,
+            "removed_frames": np.asarray([], dtype=int),
+            "kept_frames": frames,
+        }]
+        if dropout_manifest is not None:
+            if motion != "full" or start != 0:
+                raise ValueError("A full-sequence manifest requires full selections")
+            condition_specs.extend(
+                validate_manifest_sequence(dropout_manifest, sequence, frames)
             )
-            input_rgb = condition_root / f"input_rgb/sequences/{sequence}/image_2"
-            input_depth = condition_root / f"input_depth/sequences/{sequence}/image_2"
-            input_rgb.mkdir(parents=True, exist_ok=True)
-            input_depth.mkdir(parents=True, exist_ok=True)
-
-            frames = np.arange(start, stop + 1)
-            if clean:
-                kept = frames
-                removed = np.asarray([], dtype=int)
-                seed = None
-            else:
+        else:
+            for condition_index in range(args.masks):
                 seed = args.seed_start + condition_index
                 rng = np.random.default_rng(seed)
                 missing_counts = rng.permutation(np.repeat(np.arange(1, 6), 2))
@@ -163,8 +185,30 @@ for sequence, sequence_values in selection["sequences"].items():
                     )
                 removed = np.asarray(removed_list, dtype=int)
                 kept = frames[~np.isin(frames, removed)]
-                if len(kept) != 121 or len(removed) != 30:
-                    raise AssertionError("Random masks must retain 121 of 151 frames")
+                if len(frames) != 151 or len(kept) != 121 or len(removed) != 30:
+                    raise AssertionError("Legacy masks require a 151-frame window")
+                condition_specs.append({
+                    "name": f"mask_{condition_index:02d}",
+                    "seed": seed,
+                    "removed_frames": removed,
+                    "kept_frames": kept,
+                })
+
+        for condition_spec in condition_specs:
+            condition = condition_spec["name"]
+            clean = condition == "clean"
+            seed = condition_spec["seed"]
+            removed = np.asarray(condition_spec["removed_frames"], dtype=int)
+            kept = np.asarray(condition_spec["kept_frames"], dtype=int)
+            # InferDataset uses the presence of "KITTI" in the image path to
+            # apply the same crop as the official KITTI evaluation pipeline.
+            condition_root = (
+                args.output / f"KITTI_{sequence}_{motion}_{start}" / condition
+            )
+            input_rgb = condition_root / f"input_rgb/sequences/{sequence}/image_2"
+            input_depth = condition_root / f"input_depth/sequences/{sequence}/image_2"
+            input_rgb.mkdir(parents=True, exist_ok=True)
+            input_depth.mkdir(parents=True, exist_ok=True)
 
             for frame in kept:
                 name = f"{frame:06d}.png"
@@ -213,9 +257,19 @@ for sequence, sequence_values in selection["sequences"].items():
                     "--decoder-protocol", "published",
                 ], edges_dir / "run.log")
 
-            cache = np.load(edge_file)
-            pair_indices = cache["pair_indices"]
-            predictions = cache["predicted_edges"]
+            with np.load(edge_file) as cache:
+                pair_indices = cache["pair_indices"].copy()
+                predictions = cache["predicted_edges"].copy()
+                cached_kept = cache["kept_frames"].astype(int)
+            expected_edges = max(len(kept) - 1, 0) + max(len(kept) - 2, 0)
+            if (
+                not np.array_equal(cached_kept, kept)
+                or len(pair_indices) != expected_edges
+                or len(predictions) != expected_edges
+            ):
+                raise ValueError(
+                    f"Stale or incompatible edge cache for {sequence}/{condition}"
+                )
             skip_edges = np.asarray([
                 transform
                 for (_, _, stride, _), transform in zip(pair_indices, predictions)
@@ -271,13 +325,33 @@ for sequence, sequence_values in selection["sequences"].items():
                     "gap_guard_reanchored"
                 ],
             }
-            if args.trajectory_root is not None:
-                if not clean or motion != "full":
-                    raise ValueError(
-                        "--trajectory-root requires clean complete-sequence selections"
-                    )
+            if args.trajectory_root is not None and clean:
+                if motion != "full":
+                    raise ValueError("--trajectory-root requires full selections")
                 for method, poses in variants.items():
                     method_root = args.trajectory_root / method
+                    method_root.mkdir(parents=True, exist_ok=True)
+                    np.savetxt(
+                        method_root / f"{sequence}.txt",
+                        poses[:, :3].reshape(-1, 12),
+                    )
+            if args.condition_trajectory_root is not None:
+                if motion != "full":
+                    raise ValueError(
+                        "--condition-trajectory-root requires full selections"
+                    )
+                condition_output = args.condition_trajectory_root / condition
+                truth_root = condition_output / "ground_truth"
+                truth_root.mkdir(parents=True, exist_ok=True)
+                np.savetxt(
+                    truth_root / f"{sequence}.txt",
+                    truth[:, :3].reshape(-1, 12),
+                )
+                frame_root = condition_output / "kept_frames"
+                frame_root.mkdir(parents=True, exist_ok=True)
+                np.savetxt(frame_root / f"{sequence}.txt", kept, fmt="%d")
+                for method, poses in variants.items():
+                    method_root = condition_output / method
                     method_root.mkdir(parents=True, exist_ok=True)
                     np.savetxt(
                         method_root / f"{sequence}.txt",
@@ -344,13 +418,24 @@ window_count = sum(
 report = {
     "protocol": {
         "windows": window_count,
-        "clean_conditions": window_count,
-        "dropout_masks_per_window": args.masks,
+        "clean_conditions": 0 if args.skip_clean else window_count,
+        "dropout_masks_per_window": (
+            dropout_manifest["protocol"]["masks_per_sequence"]
+            if dropout_manifest is not None
+            else args.masks
+        ),
         "parameters_frozen": True,
         "mask_seed_range": (
             [args.seed_start, args.seed_start + args.masks - 1]
-            if args.masks
+            if args.masks and dropout_manifest is None
             else None
+        ),
+        "dropout_manifest": (
+            dropout_manifest["protocol"] if dropout_manifest is not None else None
+        ),
+        "edge_cache_scope": (
+            "exact condition only; all refinement ablations share predictions, "
+            "different masks do not because published LSTM decoding is batch-coupled"
         ),
         "motion_aware_gate": {
             "logic": "turning_risk AND relative_gap_disagreement_risk",
