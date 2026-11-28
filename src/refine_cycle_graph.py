@@ -19,39 +19,116 @@ def _validate_transform_array(name, values, length):
     return values
 
 
+def _solve_pentadiagonal(diagonal, lower_one, lower_two, right_hand_side):
+    """Solve a symmetric positive-definite system with half-bandwidth two."""
+    count = len(diagonal)
+    cholesky_diagonal = np.empty(count)
+    cholesky_one = np.zeros(count)
+    cholesky_two = np.zeros(count)
+    for index in range(count):
+        if index >= 2:
+            cholesky_two[index] = (
+                lower_two[index] / cholesky_diagonal[index - 2]
+            )
+        if index >= 1:
+            cross = (
+                cholesky_two[index] * cholesky_one[index - 1]
+                if index >= 2
+                else 0.0
+            )
+            cholesky_one[index] = (
+                lower_one[index] - cross
+            ) / cholesky_diagonal[index - 1]
+        pivot = (
+            diagonal[index]
+            - cholesky_one[index] ** 2
+            - cholesky_two[index] ** 2
+        )
+        if not np.isfinite(pivot) or pivot <= 1e-12:
+            raise np.linalg.LinAlgError("Position graph is not positive definite")
+        cholesky_diagonal[index] = np.sqrt(pivot)
+
+    intermediate = np.empty_like(right_hand_side)
+    for index in range(count):
+        value = right_hand_side[index].copy()
+        if index >= 1:
+            value -= cholesky_one[index] * intermediate[index - 1]
+        if index >= 2:
+            value -= cholesky_two[index] * intermediate[index - 2]
+        intermediate[index] = value / cholesky_diagonal[index]
+
+    solution = np.empty_like(right_hand_side)
+    for index in range(count - 1, -1, -1):
+        value = intermediate[index].copy()
+        if index + 1 < count:
+            value -= cholesky_one[index + 1] * solution[index + 1]
+        if index + 2 < count:
+            value -= cholesky_two[index + 2] * solution[index + 2]
+        solution[index] = value / cholesky_diagonal[index]
+    return solution
+
+
 def _solve_positions(initial, measurements, skip_weight, robust_scale, iterations):
     node_count = len(initial)
-    coefficients = []
-    targets = []
-    base_weights = []
-    for source, destination, transform, is_skip in measurements:
-        row = np.zeros(node_count - 1)
-        if source:
-            row[source - 1] = -1.0
-        row[destination - 1] = 1.0
-        coefficients.append(row)
-        targets.append(initial[source, :3, :3] @ transform[:3, 3])
-        base_weights.append(skip_weight if is_skip else 1.0)
-
-    coefficients = np.asarray(coefficients)
-    targets = np.asarray(targets)
-    base_weights = np.asarray(base_weights)
+    sources = np.asarray([item[0] for item in measurements], dtype=int)
+    destinations = np.asarray([item[1] for item in measurements], dtype=int)
+    if np.any(destinations <= sources) or np.any(destinations - sources > 2):
+        raise ValueError("The banded position solver supports one- and two-step edges")
+    targets = np.asarray([
+        initial[source, :3, :3] @ transform[:3, 3]
+        for source, _, transform, _ in measurements
+    ])
+    base_weights = np.asarray([
+        skip_weight if is_skip else 1.0
+        for _, _, _, is_skip in measurements
+    ])
+    destination_indices = destinations - 1
+    source_present = sources > 0
+    source_indices = sources[source_present] - 1
     weights = base_weights.copy()
     solution = None
     for _ in range(iterations):
-        root_weights = np.sqrt(weights)[:, None]
-        solution = np.linalg.lstsq(
-            coefficients * root_weights,
-            targets * root_weights,
-            rcond=None,
-        )[0]
-        residual = np.linalg.norm(coefficients @ solution - targets, axis=1)
+        diagonal = np.zeros(node_count - 1)
+        lower_one = np.zeros(node_count - 1)
+        lower_two = np.zeros(node_count - 1)
+        right_hand_side = np.zeros((node_count - 1, 3))
+        weighted_targets = weights[:, None] * targets
+        np.add.at(diagonal, destination_indices, weights)
+        np.add.at(right_hand_side, destination_indices, weighted_targets)
+        np.add.at(diagonal, source_indices, weights[source_present])
+        np.add.at(
+            right_hand_side,
+            source_indices,
+            -weighted_targets[source_present],
+        )
+        coupled_destinations = destination_indices[source_present]
+        coupled_sources = source_indices
+        coupled_weights = weights[source_present]
+        separation = coupled_destinations - coupled_sources
+        np.add.at(
+            lower_one,
+            coupled_destinations[separation == 1],
+            -coupled_weights[separation == 1],
+        )
+        np.add.at(
+            lower_two,
+            coupled_destinations[separation == 2],
+            -coupled_weights[separation == 2],
+        )
+        solution = _solve_pentadiagonal(
+            diagonal, lower_one, lower_two, right_hand_side
+        )
+        predicted = solution[destination_indices].copy()
+        predicted[source_present] -= solution[source_indices]
+        residual = np.linalg.norm(predicted - targets, axis=1)
         weights = base_weights / (1.0 + np.square(residual / robust_scale))
 
     result = initial.copy()
     result[0, :3, 3] = 0.0
     result[1:, :3, 3] = solution
-    residual = np.linalg.norm(coefficients @ solution - targets, axis=1)
+    predicted = solution[destination_indices].copy()
+    predicted[source_present] -= solution[source_indices]
+    residual = np.linalg.norm(predicted - targets, axis=1)
     return result, residual
 
 

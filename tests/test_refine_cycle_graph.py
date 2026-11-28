@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.refine_cycle_graph import refine_cycle_graph
+from src.refine_cycle_graph import _solve_pentadiagonal, refine_cycle_graph
 
 
 def trajectory(step_lengths):
@@ -112,3 +112,27 @@ def test_normal_gain_is_bounded():
             0.1,
             normal_gain=1.1,
         )
+
+
+def test_pentadiagonal_solver_matches_dense_reference():
+    rng = np.random.default_rng(7)
+    count = 40
+    lower = np.zeros((count, count))
+    lower[np.arange(count), np.arange(count)] = 2.0 + rng.random(count)
+    lower[np.arange(1, count), np.arange(count - 1)] = rng.uniform(
+        -0.2, 0.2, count - 1
+    )
+    lower[np.arange(2, count), np.arange(count - 2)] = rng.uniform(
+        -0.1, 0.1, count - 2
+    )
+    matrix = lower @ lower.T
+    right_hand_side = rng.normal(size=(count, 3))
+    lower_one = np.concatenate(([0.0], np.diag(matrix, -1)))
+    lower_two = np.concatenate(([0.0, 0.0], np.diag(matrix, -2)))
+
+    actual = _solve_pentadiagonal(
+        np.diag(matrix), lower_one, lower_two, right_hand_side
+    )
+    expected = np.linalg.solve(matrix, right_hand_side)
+
+    np.testing.assert_allclose(actual, expected, rtol=1e-11, atol=1e-11)

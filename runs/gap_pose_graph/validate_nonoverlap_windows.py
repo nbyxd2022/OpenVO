@@ -48,6 +48,13 @@ def aggregate(rows):
         "baseline", "local", "ungated_graph", "gated_graph", "combined",
         "motion_aware", "directional_graph", "directional_combined",
     )
+    if not rows:
+        return {
+            "count": 0,
+            "graph_accepted": 0,
+            "ATE": {},
+            "eligible_gaps": {"count": 0},
+        }
     baseline = np.asarray([row["ATE_baseline_m"] for row in rows])
     summary = {
         "count": len(rows),
@@ -88,6 +95,11 @@ parser.add_argument("--selection", type=Path, required=True)
 parser.add_argument("--prepared", type=Path, required=True)
 parser.add_argument("--intrinsics", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
+parser.add_argument(
+    "--trajectory-root",
+    type=Path,
+    help="Export full clean trajectories as METHOD/SEQUENCE.txt for KITTI eval.",
+)
 parser.add_argument("--masks", type=int, default=5)
 parser.add_argument("--seed-start", type=int, default=20261201)
 parser.add_argument(
@@ -259,6 +271,18 @@ for sequence, sequence_values in selection["sequences"].items():
                     "gap_guard_reanchored"
                 ],
             }
+            if args.trajectory_root is not None:
+                if not clean or motion != "full":
+                    raise ValueError(
+                        "--trajectory-root requires clean complete-sequence selections"
+                    )
+                for method, poses in variants.items():
+                    method_root = args.trajectory_root / method
+                    method_root.mkdir(parents=True, exist_ok=True)
+                    np.savetxt(
+                        method_root / f"{sequence}.txt",
+                        poses[:, :3].reshape(-1, 12),
+                    )
             eligible = np.diff(kept) > 2
             row = {
                 "sequence": sequence,
@@ -323,7 +347,11 @@ report = {
         "clean_conditions": window_count,
         "dropout_masks_per_window": args.masks,
         "parameters_frozen": True,
-        "mask_seed_range": [args.seed_start, args.seed_start + args.masks - 1],
+        "mask_seed_range": (
+            [args.seed_start, args.seed_start + args.masks - 1]
+            if args.masks
+            else None
+        ),
         "motion_aware_gate": {
             "logic": "turning_risk AND relative_gap_disagreement_risk",
             "turning_p90_threshold_deg_s": (
