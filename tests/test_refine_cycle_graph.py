@@ -79,3 +79,36 @@ def test_invalid_timestamps_are_rejected():
             np.array([0.0, 0.1, 0.1, 0.3]),
             0.1,
         )
+
+
+def test_tangent_projection_suppresses_lateral_skip_corrections():
+    direct = np.tile(np.eye(4), (12, 1, 1))
+    direct[:, 2, 3] = np.arange(12)
+    skips = np.tile(np.eye(4), (10, 1, 1))
+    skips[:, 0, 3] = 0.2
+    skips[:, 2, 3] = 2.0
+
+    isotropic, isotropic_diagnostics = refine_cycle_graph(
+        direct, skips, np.arange(12) * 0.1, 0.1
+    )
+    tangent, tangent_diagnostics = refine_cycle_graph(
+        direct, skips, np.arange(12) * 0.1, 0.1, normal_gain=0.0
+    )
+
+    assert isotropic_diagnostics["accepted"]
+    assert tangent_diagnostics["accepted"]
+    assert np.max(np.abs(isotropic[:, 0, 3])) > 0.01
+    np.testing.assert_allclose(tangent[:, 0, 3], 0.0, atol=1e-10)
+    np.testing.assert_allclose(tangent[:, 2, 3], direct[:, 2, 3], atol=1e-10)
+
+
+def test_normal_gain_is_bounded():
+    direct = trajectory(np.ones(3))
+    with np.testing.assert_raises(ValueError):
+        refine_cycle_graph(
+            direct,
+            skip_transforms(np.full(2, 2.0)),
+            np.arange(4) * 0.1,
+            0.1,
+            normal_gain=1.1,
+        )

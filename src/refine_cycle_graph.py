@@ -65,6 +65,7 @@ def refine_cycle_graph(
     skip_weight=3.0,
     robust_scale=0.05,
     coherence_threshold=0.65,
+    normal_gain=1.0,
     min_regular_edges=8,
     iterations=8,
 ):
@@ -75,6 +76,9 @@ def refine_cycle_graph(
         skip_edges: ``[N-2,4,4]`` OpenVO predictions for pairs ``i -> i+2``.
         timestamps_s: increasing timestamps for the N observed frames.
         nominal_period: expected regular inter-frame duration in seconds.
+        normal_gain: retained fraction of each skip-edge cycle residual that is
+            orthogonal to the baseline two-frame chord.  ``1`` reproduces the
+            isotropic graph and ``0`` admits tangent corrections only.
 
     Returns:
         ``(refined_poses, diagnostics)``.  When the gate rejects the redundant
@@ -100,6 +104,8 @@ def refine_cycle_graph(
     ):
         if not np.isfinite(value) or value <= 0:
             raise ValueError(f"{name} must be finite and positive")
+    if not np.isfinite(normal_gain) or not 0.0 <= normal_gain <= 1.0:
+        raise ValueError("normal_gain must be finite and between zero and one")
     if not isinstance(min_regular_edges, int) or min_regular_edges < 1:
         raise ValueError("min_regular_edges must be a positive integer")
     if not isinstance(iterations, int) or iterations < 1:
@@ -134,6 +140,7 @@ def refine_cycle_graph(
         "accepted": bool(accepted),
         "coherence": coherence,
         "coherence_threshold": float(coherence_threshold),
+        "normal_gain": float(normal_gain),
         "regular_skip_edges": int(regular_skip.sum()),
         "total_skip_edges": int(len(skip_edges)),
         "cycle_translation_mean_m": mean_magnitude,
@@ -150,7 +157,26 @@ def refine_cycle_graph(
         for index in range(len(adjacent))
     ]
     for source in np.flatnonzero(regular_skip):
-        measurements.append((source, source + 2, skip_edges[source], True))
+        transform = skip_edges[source].copy()
+        if normal_gain < 1.0:
+            baseline_translation = composed[source, :3, 3]
+            magnitude = np.linalg.norm(baseline_translation)
+            if magnitude > 1e-9:
+                tangent = baseline_translation / magnitude
+                cycle = transform[:3, 3] - baseline_translation
+                tangent_cycle = tangent * np.dot(tangent, cycle)
+                normal_cycle = cycle - tangent_cycle
+                transform[:3, 3] = (
+                    baseline_translation
+                    + tangent_cycle
+                    + normal_gain * normal_cycle
+                )
+            else:
+                transform[:3, 3] = (
+                    baseline_translation
+                    + normal_gain * (transform[:3, 3] - baseline_translation)
+                )
+        measurements.append((source, source + 2, transform, True))
     refined, residual = _solve_positions(
         initial, measurements, skip_weight, robust_scale, iterations
     )

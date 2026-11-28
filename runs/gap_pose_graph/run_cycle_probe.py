@@ -240,6 +240,11 @@ edge_lookup = {
 
 adjacent = np.asarray([edge_lookup[(index, index + 1)] for index in range(len(kept) - 1)])
 independent_trajectory = accumulate(adjacent)
+args.output.mkdir(parents=True, exist_ok=True)
+np.savetxt(
+    args.output / f"{args.seq}_adjacent_trajectory.txt",
+    independent_trajectory[:, :3].reshape(-1, 12),
+)
 report = {
     "sequence": args.seq,
     "frames": int(len(kept)),
@@ -324,7 +329,6 @@ for stride in range(2, args.max_stride + 1):
             }
     report["strides"][str(stride)] = stride_report
 
-args.output.mkdir(parents=True, exist_ok=True)
 np.savez_compressed(
     args.output / f"{args.seq}_cycle_edges.npz",
     pair_indices=np.asarray(pair_indices),
