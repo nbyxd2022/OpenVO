@@ -1,0 +1,228 @@
+{
+  "selection_protocol": {
+    "candidate_stride_frames": 151,
+    "window_frames": 151,
+    "minimum_path_m": 50.0,
+    "overlap_exclusion": "exclude candidates intersecting any historical window",
+    "exclude_selection_files": [
+      "/home/yangxd/OpenVO-smoke-I8j8Ec/gap_pose_graph/nonoverlap_windows/selection.json",
+      "/home/yangxd/OpenVO-smoke-I8j8Ec/gap_pose_graph/blind_windows_v3/selection.json"
+    ],
+    "selection": "minimum and maximum cumulative rotation among eligible candidates",
+    "model_outputs_used": false
+  },
+  "sequences": {
+    "05": {
+      "existing_windows": [
+        [
+          405,
+          555
+        ],
+        [
+          600,
+          750
+        ],
+        [
+          755,
+          905
+        ],
+        [
+          1208,
+          1358
+        ],
+        [
+          1359,
+          1509
+        ],
+        [
+          1510,
+          1660
+        ]
+      ],
+      "selected": {
+        "straight": {
+          "start": 151,
+          "stop": 301,
+          "path_m": 115.54970156658781,
+          "cumulative_rotation_deg": 35.504033958238736,
+          "rotation_deg_per_100m": 30.726201346161705,
+          "eligible": true
+        },
+        "turning": {
+          "start": 1963,
+          "stop": 2113,
+          "path_m": 121.80339222876775,
+          "cumulative_rotation_deg": 121.71019831842813,
+          "rotation_deg_per_100m": 99.92348824722008,
+          "eligible": true
+        }
+      },
+      "candidates": [
+        {
+          "start": 0,
+          "stop": 150,
+          "path_m": 116.72450436897276,
+          "cumulative_rotation_deg": 108.78354705905328,
+          "rotation_deg_per_100m": 93.19683784236284,
+          "eligible": true
+        },
+        {
+          "start": 151,
+          "stop": 301,
+          "path_m": 115.54970156658781,
+          "cumulative_rotation_deg": 35.504033958238736,
+          "rotation_deg_per_100m": 30.726201346161705,
+          "eligible": true
+        },
+        {
+          "start": 906,
+          "stop": 1056,
+          "path_m": 113.09623119037192,
+          "cumulative_rotation_deg": 62.36373898911634,
+          "rotation_deg_per_100m": 55.142190268162956,
+          "eligible": true
+        },
+        {
+          "start": 1057,
+          "stop": 1207,
+          "path_m": 110.49971054698858,
+          "cumulative_rotation_deg": 63.373130818346006,
+          "rotation_deg_per_100m": 57.35139984045243,
+          "eligible": true
+        },
+        {
+          "start": 1661,
+          "stop": 1811,
+          "path_m": 134.77557417704483,
+          "cumulative_rotation_deg": 66.05527162452547,
+          "rotation_deg_per_100m": 49.01130789304113,
+          "eligible": true
+        },
+        {
+          "start": 1812,
+          "stop": 1962,
+          "path_m": 128.97331990876938,
+          "cumulative_rotation_deg": 91.74431470580244,
+          "rotation_deg_per_100m": 71.13433597793616,
+          "eligible": true
+        },
+        {
+          "start": 1963,
+          "stop": 2113,
+          "path_m": 121.80339222876775,
+          "cumulative_rotation_deg": 121.71019831842813,
+          "rotation_deg_per_100m": 99.92348824722008,
+          "eligible": true
+        },
+        {
+          "start": 2114,
+          "stop": 2264,
+          "path_m": 164.14049744848518,
+          "cumulative_rotation_deg": 60.51386591442022,
+          "rotation_deg_per_100m": 36.86711497472599,
+          "eligible": true
+        },
+        {
+          "start": 2265,
+          "stop": 2415,
+          "path_m": 40.62737486237467,
+          "cumulative_rotation_deg": 44.79957638522269,
+          "rotation_deg_per_100m": 110.26943418564788,
+          "eligible": false
+        },
+        {
+          "start": 2416,
+          "stop": 2566,
+          "path_m": 153.8127337275917,
+          "cumulative_rotation_deg": 72.43761388482073,
+          "rotation_deg_per_100m": 47.09467943864163,
+          "eligible": true
+        },
+        {
+          "start": 2567,
+          "stop": 2717,
+          "path_m": 155.5085402481858,
+          "cumulative_rotation_deg": 38.41398464183456,
+          "rotation_deg_per_100m": 24.702170427763825,
+          "eligible": true
+        }
+      ]
+    },
+    "09": {
+      "existing_windows": [
+        [
+          151,
+          301
+        ],
+        [
+          600,
+          750
+        ],
+        [
+          906,
+          1056
+        ],
+        [
+          1208,
+          1358
+        ],
+        [
+          1359,
+          1509
+        ]
+      ],
+      "selected": {
+        "straight": {
+          "start": 302,
+          "stop": 452,
+          "path_m": 150.0371572662989,
+          "cumulative_rotation_deg": 70.26025028010147,
+          "rotation_deg_per_100m": 46.82856670991008,
+          "eligible": true
+        },
+        "turning": {
+          "start": 1057,
+          "stop": 1207,
+          "path_m": 141.79008576276473,
+          "cumulative_rotation_deg": 115.22149820676293,
+          "rotation_deg_per_100m": 81.26202730390129,
+          "eligible": true
+        }
+      },
+      "candidates": [
+        {
+          "start": 0,
+          "stop": 150,
+          "path_m": 141.3555165075192,
+          "cumulative_rotation_deg": 75.40872620297625,
+          "rotation_deg_per_100m": 53.346857672134064,
+          "eligible": true
+        },
+        {
+          "start": 302,
+          "stop": 452,
+          "path_m": 150.0371572662989,
+          "cumulative_rotation_deg": 70.26025028010147,
+          "rotation_deg_per_100m": 46.82856670991008,
+          "eligible": true
+        },
+        {
+          "start": 755,
+          "stop": 905,
+          "path_m": 182.93585795512763,
+          "cumulative_rotation_deg": 87.64558737732399,
+          "rotation_deg_per_100m": 47.91055638683073,
+          "eligible": true
+        },
+        {
+          "start": 1057,
+          "stop": 1207,
+          "path_m": 141.79008576276473,
+          "cumulative_rotation_deg": 115.22149820676293,
+          "rotation_deg_per_100m": 81.26202730390129,
+          "eligible": true
+        }
+      ]
+    }
+  }
+}
