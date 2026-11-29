@@ -383,6 +383,29 @@ Relevant current implementation files:
 - `runs/gap_pose_graph/evaluate_full_kitti.py`
 - `runs/gap_pose_graph/evaluate_condition_kitti.py`
 - `runs/gap_pose_graph/render_kitti_report.py`
+- `src/full_dropout_analysis.py`
+- `runs/gap_pose_graph/analyze_full_dropout.py`
+- `runs/gap_pose_graph/plot_full_dropout.py`
+
+The frozen internal result is analyzed with one command after all 55 conditions
+finish:
+
+```bash
+python runs/gap_pose_graph/analyze_full_dropout.py \
+  --repo "$PWD" \
+  --clean-metrics runs/gap_pose_graph/full_kitti_results/clean_kitti_metrics.json \
+  --dropout-metrics /path/to/full_kitti_dropout_v1/dropout_kitti_metrics.json \
+  --validation-report /path/to/full_kitti_dropout_v1/validation/report.json \
+  --condition-trajectories /path/to/full_kitti_dropout_v1/condition_trajectories \
+  --output /path/to/full_kitti_dropout_v1/analysis
+```
+
+This command enforces 11 sequences, five masks, all six internal methods, and 55
+validation rows. It writes the hierarchical paired-bootstrap statistics, clean
+to dropout degradation, per-gap errors by missing-block length, the frozen claim
+decision, CSV/JSON/Markdown tables, and PNG/PDF figures. The default bootstrap
+seed and repetition count are part of the archived protocol and must not be
+changed after result inspection.
 
 ## 14. Primary sources for baseline protocol
 
