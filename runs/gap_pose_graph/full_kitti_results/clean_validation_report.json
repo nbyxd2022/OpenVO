@@ -1,0 +1,1327 @@
+{
+  "protocol": {
+    "windows": 11,
+    "clean_conditions": 11,
+    "dropout_masks_per_window": 0,
+    "parameters_frozen": true,
+    "mask_seed_range": null,
+    "motion_aware_gate": {
+      "logic": "turning_risk AND relative_gap_disagreement_risk",
+      "turning_p90_threshold_deg_s": 30.0,
+      "relative_gap_disagreement_threshold": 0.2,
+      "fallback": "local_gap_reanchor"
+    },
+    "directional_graph": {
+      "normal_gain": 0.0,
+      "tangent": "baseline two-frame chord in the source camera frame",
+      "gate": "original cycle-coherence gate",
+      "fallback": "local_gap_reanchor"
+    }
+  },
+  "overall": {
+    "count": 11,
+    "graph_accepted": 9,
+    "ATE": {
+      "baseline": {
+        "mean_m": 92.68924681297518,
+        "improved": 0,
+        "worsened": 0
+      },
+      "local": {
+        "mean_m": 92.68924681297518,
+        "improved": 0,
+        "worsened": 0,
+        "relative_mean_improvement": 0.0
+      },
+      "ungated_graph": {
+        "mean_m": 103.85300460994458,
+        "improved": 10,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12044285805337479
+      },
+      "gated_graph": {
+        "mean_m": 104.25579195170582,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12478842515647111
+      },
+      "combined": {
+        "mean_m": 104.25579195170582,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12478842515647111
+      },
+      "motion_aware": {
+        "mean_m": 104.25579195170582,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12478842515647111
+      },
+      "directional_graph": {
+        "mean_m": 104.30091829410752,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12527528144189065
+      },
+      "directional_combined": {
+        "mean_m": 104.30091829410752,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12527528144189065
+      }
+    },
+    "eligible_gaps": {
+      "count": 0
+    }
+  },
+  "clean": {
+    "count": 11,
+    "graph_accepted": 9,
+    "ATE": {
+      "baseline": {
+        "mean_m": 92.68924681297518,
+        "improved": 0,
+        "worsened": 0
+      },
+      "local": {
+        "mean_m": 92.68924681297518,
+        "improved": 0,
+        "worsened": 0,
+        "relative_mean_improvement": 0.0
+      },
+      "ungated_graph": {
+        "mean_m": 103.85300460994458,
+        "improved": 10,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12044285805337479
+      },
+      "gated_graph": {
+        "mean_m": 104.25579195170582,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12478842515647111
+      },
+      "combined": {
+        "mean_m": 104.25579195170582,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12478842515647111
+      },
+      "motion_aware": {
+        "mean_m": 104.25579195170582,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12478842515647111
+      },
+      "directional_graph": {
+        "mean_m": 104.30091829410752,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12527528144189065
+      },
+      "directional_combined": {
+        "mean_m": 104.30091829410752,
+        "improved": 8,
+        "worsened": 1,
+        "relative_mean_improvement": -0.12527528144189065
+      }
+    },
+    "eligible_gaps": {
+      "count": 0
+    }
+  },
+  "dropout": {
+    "count": 0,
+    "graph_accepted": 0,
+    "ATE": {},
+    "eligible_gaps": {
+      "count": 0
+    }
+  },
+  "straight": {
+    "count": 0,
+    "graph_accepted": 0,
+    "ATE": {},
+    "eligible_gaps": {
+      "count": 0
+    }
+  },
+  "turning": {
+    "count": 0,
+    "graph_accepted": 0,
+    "ATE": {},
+    "eligible_gaps": {
+      "count": 0
+    }
+  },
+  "by_sequence": {
+    "00": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 119.53563068584312,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 119.53563068584312,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 116.40432949219448,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.02619554668078968
+        },
+        "gated_graph": {
+          "mean_m": 116.40432949219448,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.02619554668078968
+        },
+        "combined": {
+          "mean_m": 116.40432949219448,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.02619554668078968
+        },
+        "motion_aware": {
+          "mean_m": 116.40432949219448,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.02619554668078968
+        },
+        "directional_graph": {
+          "mean_m": 116.99727486403137,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.021235139742416333
+        },
+        "directional_combined": {
+          "mean_m": 116.99727486403137,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.021235139742416333
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "01": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 141.559130179894,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 141.559130179894,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 303.4560818090071,
+          "improved": 0,
+          "worsened": 1,
+          "relative_mean_improvement": -1.1436701498757003
+        },
+        "gated_graph": {
+          "mean_m": 303.4560818090071,
+          "improved": 0,
+          "worsened": 1,
+          "relative_mean_improvement": -1.1436701498757003
+        },
+        "combined": {
+          "mean_m": 303.4560818090071,
+          "improved": 0,
+          "worsened": 1,
+          "relative_mean_improvement": -1.1436701498757003
+        },
+        "motion_aware": {
+          "mean_m": 303.4560818090071,
+          "improved": 0,
+          "worsened": 1,
+          "relative_mean_improvement": -1.1436701498757003
+        },
+        "directional_graph": {
+          "mean_m": 305.7200450874601,
+          "improved": 0,
+          "worsened": 1,
+          "relative_mean_improvement": -1.1596632071626158
+        },
+        "directional_combined": {
+          "mean_m": 305.7200450874601,
+          "improved": 0,
+          "worsened": 1,
+          "relative_mean_improvement": -1.1596632071626158
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "02": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 227.958059824447,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 227.958059824447,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 217.69770261450822,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.045009846187673244
+        },
+        "gated_graph": {
+          "mean_m": 217.69770261450822,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.045009846187673244
+        },
+        "combined": {
+          "mean_m": 217.69770261450822,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.045009846187673244
+        },
+        "motion_aware": {
+          "mean_m": 217.69770261450822,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.045009846187673244
+        },
+        "directional_graph": {
+          "mean_m": 215.6379139737973,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.054045669015333614
+        },
+        "directional_combined": {
+          "mean_m": 215.6379139737973,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.054045669015333614
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "03": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 9.184676749686238,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 9.184676749686238,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 7.195952386856686,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.2165263315224991
+        },
+        "gated_graph": {
+          "mean_m": 7.195952386856686,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.2165263315224991
+        },
+        "combined": {
+          "mean_m": 7.195952386856686,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.2165263315224991
+        },
+        "motion_aware": {
+          "mean_m": 7.195952386856686,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.2165263315224991
+        },
+        "directional_graph": {
+          "mean_m": 6.460470105800983,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.29660343179506216
+        },
+        "directional_combined": {
+          "mean_m": 6.460470105800983,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.29660343179506216
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "04": {
+      "count": 1,
+      "graph_accepted": 0,
+      "ATE": {
+        "baseline": {
+          "mean_m": 12.525863442416775,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 12.525863442416775,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 11.244777858240793,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.10227523156909056
+        },
+        "gated_graph": {
+          "mean_m": 12.525863442416775,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "combined": {
+          "mean_m": 12.525863442416775,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "motion_aware": {
+          "mean_m": 12.525863442416775,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "directional_graph": {
+          "mean_m": 12.525863442416775,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "directional_combined": {
+          "mean_m": 12.525863442416775,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "05": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 94.55404921495597,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 94.55404921495597,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 90.76140164191914,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.040110895350602645
+        },
+        "gated_graph": {
+          "mean_m": 90.76140164191914,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.040110895350602645
+        },
+        "combined": {
+          "mean_m": 90.76140164191914,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.040110895350602645
+        },
+        "motion_aware": {
+          "mean_m": 90.76140164191914,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.040110895350602645
+        },
+        "directional_graph": {
+          "mean_m": 91.5465509256841,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03180718662227485
+        },
+        "directional_combined": {
+          "mean_m": 91.5465509256841,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03180718662227485
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "06": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 56.63044237008057,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 56.63044237008057,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 54.84717983937255,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03148946849212975
+        },
+        "gated_graph": {
+          "mean_m": 54.84717983937255,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03148946849212975
+        },
+        "combined": {
+          "mean_m": 54.84717983937255,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03148946849212975
+        },
+        "motion_aware": {
+          "mean_m": 54.84717983937255,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03148946849212975
+        },
+        "directional_graph": {
+          "mean_m": 55.04044148909576,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.028076787226808803
+        },
+        "directional_combined": {
+          "mean_m": 55.04044148909576,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.028076787226808803
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "07": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 51.89481490579448,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 51.89481490579448,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 48.376600007173074,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.06779511411704778
+        },
+        "gated_graph": {
+          "mean_m": 48.376600007173074,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.06779511411704778
+        },
+        "combined": {
+          "mean_m": 48.376600007173074,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.06779511411704778
+        },
+        "motion_aware": {
+          "mean_m": 48.376600007173074,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.06779511411704778
+        },
+        "directional_graph": {
+          "mean_m": 48.38564590182527,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.06762080200766618
+        },
+        "directional_combined": {
+          "mean_m": 48.38564590182527,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.06762080200766618
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "08": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 155.87115941111483,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 155.87115941111483,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 150.61693318424219,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03370877747187642
+        },
+        "gated_graph": {
+          "mean_m": 150.61693318424219,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03370877747187642
+        },
+        "combined": {
+          "mean_m": 150.61693318424219,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03370877747187642
+        },
+        "motion_aware": {
+          "mean_m": 150.61693318424219,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03370877747187642
+        },
+        "directional_graph": {
+          "mean_m": 150.01633801346355,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03756192883770764
+        },
+        "directional_combined": {
+          "mean_m": 150.01633801346355,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.03756192883770764
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "09": {
+      "count": 1,
+      "graph_accepted": 0,
+      "ATE": {
+        "baseline": {
+          "mean_m": 55.25124721478068,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 55.25124721478068,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 52.101672039583065,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.057004598700806375
+        },
+        "gated_graph": {
+          "mean_m": 55.25124721478068,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "combined": {
+          "mean_m": 55.25124721478068,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "motion_aware": {
+          "mean_m": 55.25124721478068,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "directional_graph": {
+          "mean_m": 55.25124721478068,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "directional_combined": {
+          "mean_m": 55.25124721478068,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    },
+    "10": {
+      "count": 1,
+      "graph_accepted": 1,
+      "ATE": {
+        "baseline": {
+          "mean_m": 94.61664094371336,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 94.61664094371336,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement": 0.0
+        },
+        "ungated_graph": {
+          "mean_m": 89.68041983629307,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.05217074986161061
+        },
+        "gated_graph": {
+          "mean_m": 89.68041983629307,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.05217074986161061
+        },
+        "combined": {
+          "mean_m": 89.68041983629307,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.05217074986161061
+        },
+        "motion_aware": {
+          "mean_m": 89.68041983629307,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.05217074986161061
+        },
+        "directional_graph": {
+          "mean_m": 89.7283102168267,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.05166459808898406
+        },
+        "directional_combined": {
+          "mean_m": 89.7283102168267,
+          "improved": 1,
+          "worsened": 0,
+          "relative_mean_improvement": 0.05166459808898406
+        }
+      },
+      "eligible_gaps": {
+        "count": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "sequence": "00",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 4541,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.784657515331992,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 23.100752585369786,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 3724.186990597451,
+      "ATE_baseline_m": 119.53563068584312,
+      "path_baseline_m": 3991.6630219332974,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 119.53563068584312,
+      "path_local_m": 3991.6630219332974,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 116.40432949219448,
+      "path_ungated_graph_m": 3883.669326480458,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 116.40432949219448,
+      "path_gated_graph_m": 3883.669326480458,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 116.40432949219448,
+      "path_combined_m": 3883.669326480458,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 116.40432949219448,
+      "path_motion_aware_m": 3883.669326480458,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 116.99727486403137,
+      "path_directional_graph_m": 3883.5119069294306,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 116.99727486403137,
+      "path_directional_combined_m": 3883.5119069294306,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "01",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 1101,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.983186798264497,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 15.830837528294847,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 2453.2030391857943,
+      "ATE_baseline_m": 141.559130179894,
+      "path_baseline_m": 2313.0762705564107,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 141.559130179894,
+      "path_local_m": 2313.0762705564107,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 303.4560818090071,
+      "path_ungated_graph_m": 2014.0858275169808,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 303.4560818090071,
+      "path_gated_graph_m": 2014.0858275169808,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 303.4560818090071,
+      "path_combined_m": 2014.0858275169808,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 303.4560818090071,
+      "path_motion_aware_m": 2014.0858275169808,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 305.7200450874601,
+      "path_directional_graph_m": 2013.9901957461839,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 305.7200450874601,
+      "path_directional_combined_m": 2013.9901957461839,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "02",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 4661,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.6772624613085884,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 16.11818936100596,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 5067.232765432861,
+      "ATE_baseline_m": 227.958059824447,
+      "path_baseline_m": 5284.8752920828165,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 227.958059824447,
+      "path_local_m": 5284.8752920828165,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 217.69770261450822,
+      "path_ungated_graph_m": 5202.198408552277,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 217.69770261450822,
+      "path_gated_graph_m": 5202.198408552277,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 217.69770261450822,
+      "path_combined_m": 5202.198408552277,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 217.69770261450822,
+      "path_motion_aware_m": 5202.198408552277,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 215.6379139737973,
+      "path_directional_graph_m": 5202.10086543364,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 215.6379139737973,
+      "path_directional_combined_m": 5202.10086543364,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "03",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 801,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.7513906193856807,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 6.967323136985797,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 560.8884095001094,
+      "ATE_baseline_m": 9.184676749686238,
+      "path_baseline_m": 569.6246921362161,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 9.184676749686238,
+      "path_local_m": 569.6246921362161,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 7.195952386856686,
+      "path_ungated_graph_m": 557.0208582947142,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 7.195952386856686,
+      "path_gated_graph_m": 557.0208582947142,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 7.195952386856686,
+      "path_combined_m": 557.0208582947142,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 7.195952386856686,
+      "path_motion_aware_m": 557.0208582947142,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 6.460470105800983,
+      "path_directional_graph_m": 557.0013960304982,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 6.460470105800983,
+      "path_directional_combined_m": 557.0013960304982,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "04",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 271,
+      "eligible_gap_count": 0,
+      "graph_accepted": false,
+      "graph_coherence": 0.5610558700063186,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "local_gap_reanchor_graph_rejected",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 2.016044050640929,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 393.6451343954618,
+      "ATE_baseline_m": 12.525863442416775,
+      "path_baseline_m": 406.3180589412674,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 12.525863442416775,
+      "path_local_m": 406.3180589412674,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 11.244777858240793,
+      "path_ungated_graph_m": 402.10798694525454,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 12.525863442416775,
+      "path_gated_graph_m": 406.3180589412674,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 12.525863442416775,
+      "path_combined_m": 406.3180589412674,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 12.525863442416775,
+      "path_motion_aware_m": 406.3180589412674,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 12.525863442416775,
+      "path_directional_graph_m": 406.3180589412674,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 12.525863442416775,
+      "path_directional_combined_m": 406.3180589412674,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "05",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 2761,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.7732769671993394,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 15.120764457339673,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 2205.5757638579357,
+      "ATE_baseline_m": 94.55404921495597,
+      "path_baseline_m": 2342.561221552849,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 94.55404921495597,
+      "path_local_m": 2342.561221552849,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 90.76140164191914,
+      "path_ungated_graph_m": 2289.9451033463165,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 90.76140164191914,
+      "path_gated_graph_m": 2289.9451033463165,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 90.76140164191914,
+      "path_combined_m": 2289.9451033463165,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 90.76140164191914,
+      "path_motion_aware_m": 2289.9451033463165,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 91.5465509256841,
+      "path_directional_graph_m": 2289.900656018251,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 91.5465509256841,
+      "path_directional_combined_m": 2289.900656018251,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "06",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 1101,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.8674228002090344,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 13.37983954416454,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 1232.8764715409743,
+      "ATE_baseline_m": 56.63044237008057,
+      "path_baseline_m": 1290.045643837097,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 56.63044237008057,
+      "path_local_m": 1290.045643837097,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 54.84717983937255,
+      "path_ungated_graph_m": 1265.9761569650993,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 54.84717983937255,
+      "path_gated_graph_m": 1265.9761569650993,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 54.84717983937255,
+      "path_combined_m": 1265.9761569650993,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 54.84717983937255,
+      "path_motion_aware_m": 1265.9761569650993,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 55.04044148909576,
+      "path_directional_graph_m": 1265.9576054632098,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 55.04044148909576,
+      "path_directional_combined_m": 1265.9576054632098,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "07",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 1101,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.6959705738534199,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 22.427342590081388,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 694.6967407086909,
+      "ATE_baseline_m": 51.89481490579448,
+      "path_baseline_m": 753.4013273411142,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 51.89481490579448,
+      "path_local_m": 753.4013273411142,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 48.376600007173074,
+      "path_ungated_graph_m": 729.2422699653956,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 48.376600007173074,
+      "path_gated_graph_m": 729.2422699653956,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 48.376600007173074,
+      "path_combined_m": 729.2422699653956,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 48.376600007173074,
+      "path_motion_aware_m": 729.2422699653956,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 48.38564590182527,
+      "path_directional_graph_m": 728.7327410281218,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 48.38564590182527,
+      "path_directional_combined_m": 728.7327410281218,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "08",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 4071,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.7317982323429244,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 18.390448163195444,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 3222.795129352712,
+      "ATE_baseline_m": 155.87115941111483,
+      "path_baseline_m": 3406.6186358292225,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 155.87115941111483,
+      "path_local_m": 3406.6186358292225,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 150.61693318424219,
+      "path_ungated_graph_m": 3325.537093316591,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 150.61693318424219,
+      "path_gated_graph_m": 3325.537093316591,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 150.61693318424219,
+      "path_combined_m": 3325.537093316591,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 150.61693318424219,
+      "path_motion_aware_m": 3325.537093316591,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 150.01633801346355,
+      "path_directional_graph_m": 3325.3413659466005,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 150.01633801346355,
+      "path_directional_combined_m": 3325.3413659466005,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "09",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 1591,
+      "eligible_gap_count": 0,
+      "graph_accepted": false,
+      "graph_coherence": 0.6380132255356067,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "local_gap_reanchor_graph_rejected",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 14.63417180414434,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 1705.0514567133232,
+      "ATE_baseline_m": 55.25124721478068,
+      "path_baseline_m": 1761.0353705155762,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 55.25124721478068,
+      "path_local_m": 1761.0353705155762,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 52.101672039583065,
+      "path_ungated_graph_m": 1737.2729436908962,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 55.25124721478068,
+      "path_gated_graph_m": 1761.0353705155762,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 55.25124721478068,
+      "path_combined_m": 1761.0353705155762,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 55.25124721478068,
+      "path_motion_aware_m": 1761.0353705155762,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 55.25124721478068,
+      "path_directional_graph_m": 1761.0353705155762,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 55.25124721478068,
+      "path_directional_combined_m": 1761.0353705155762,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    },
+    {
+      "sequence": "10",
+      "motion": "full",
+      "start": 0,
+      "condition": "clean",
+      "seed": null,
+      "frames": 1201,
+      "eligible_gap_count": 0,
+      "graph_accepted": true,
+      "graph_coherence": 0.8245731901766593,
+      "local_bridge_count": 0,
+      "combined_bridge_count": 0,
+      "motion_selected_mode": "graph_plus_gap_reanchor",
+      "motion_risk_fallback": false,
+      "turning_p90_deg_s": 11.212421153621264,
+      "relative_gap_disagreement_mean": 0.0,
+      "truth_path_m": 919.5184515163598,
+      "ATE_baseline_m": 94.61664094371336,
+      "path_baseline_m": 976.8090867097073,
+      "eligible_baseline_translation_m_sum": 0.0,
+      "eligible_baseline_rotation_deg_sum": 0.0,
+      "ATE_local_m": 94.61664094371336,
+      "path_local_m": 976.8090867097073,
+      "eligible_local_translation_m_sum": 0.0,
+      "eligible_local_rotation_deg_sum": 0.0,
+      "ATE_ungated_graph_m": 89.68041983629307,
+      "path_ungated_graph_m": 949.5125366384518,
+      "eligible_ungated_graph_translation_m_sum": 0.0,
+      "eligible_ungated_graph_rotation_deg_sum": 0.0,
+      "ATE_gated_graph_m": 89.68041983629307,
+      "path_gated_graph_m": 949.5125366384518,
+      "eligible_gated_graph_translation_m_sum": 0.0,
+      "eligible_gated_graph_rotation_deg_sum": 0.0,
+      "ATE_combined_m": 89.68041983629307,
+      "path_combined_m": 949.5125366384518,
+      "eligible_combined_translation_m_sum": 0.0,
+      "eligible_combined_rotation_deg_sum": 0.0,
+      "ATE_motion_aware_m": 89.68041983629307,
+      "path_motion_aware_m": 949.5125366384518,
+      "eligible_motion_aware_translation_m_sum": 0.0,
+      "eligible_motion_aware_rotation_deg_sum": 0.0,
+      "ATE_directional_graph_m": 89.7283102168267,
+      "path_directional_graph_m": 949.4883890824715,
+      "eligible_directional_graph_translation_m_sum": 0.0,
+      "eligible_directional_graph_rotation_deg_sum": 0.0,
+      "ATE_directional_combined_m": 89.7283102168267,
+      "path_directional_combined_m": 949.4883890824715,
+      "eligible_directional_combined_translation_m_sum": 0.0,
+      "eligible_directional_combined_rotation_deg_sum": 0.0
+    }
+  ]
+}
