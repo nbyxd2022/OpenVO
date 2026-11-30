@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import cv2
+import numpy as np
 import torch
 
 
@@ -14,6 +15,16 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--repo", type=Path, required=True)
 parser.add_argument("--helpers", type=Path, required=True)
 parser.add_argument("--kitti-gray", type=Path, required=True)
+parser.add_argument(
+    "--color-root",
+    type=Path,
+    help="Root containing sequences/XX/image_2; defaults to HELPERS/priors",
+)
+parser.add_argument(
+    "--require-color",
+    action="store_true",
+    help="Fail instead of silently expanding image_0 when color is incomplete",
+)
 parser.add_argument("--selection", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
 parser.add_argument("--camera-file", type=Path, required=True)
@@ -28,6 +39,20 @@ from depth_processor import Depth_Processor, metric3d_vit_large  # noqa: E402
 
 selection = json.loads(args.selection.read_text())
 cameras = json.loads(args.camera_file.read_text())
+color_root = args.color_root or args.helpers / "priors"
+
+
+def has_color_signal(folder, start, stop):
+    """Reject grayscale data merely stored as a three-channel image."""
+    for frame in sorted({start, (start + stop) // 2, stop}):
+        image = cv2.imread(str(folder / f"{frame:06d}.png"), cv2.IMREAD_UNCHANGED)
+        if image is None or image.ndim != 3 or image.shape[2] < 3:
+            continue
+        if np.any(image[:, :, 0] != image[:, :, 1]) or np.any(
+            image[:, :, 0] != image[:, :, 2]
+        ):
+            return True
+    return False
 
 windows = []
 for sequence, values in selection["sequences"].items():
@@ -45,9 +70,25 @@ for sequence, motion, start, stop in windows:
     for folder in (source_view, input_view, depth_cache, depth_view):
         folder.mkdir(parents=True, exist_ok=True)
 
-    use_color = sequence in ("05", "07")
+    color_view = color_root / f"sequences/{sequence}/image_2"
+    missing_color = next(
+        (
+            color_view / f"{frame:06d}.png"
+            for frame in range(start, stop + 1)
+            if not (color_view / f"{frame:06d}.png").is_file()
+        ),
+        None,
+    )
+    use_color = missing_color is None and has_color_signal(color_view, start, stop)
+    if args.require_color and not use_color:
+        reason = (
+            f"missing frame {missing_color}"
+            if missing_color is not None
+            else "sampled image_2 frames contain no chromatic signal"
+        )
+        raise ValueError(f"KITTI {sequence} genuine color is required: {reason}")
     source_root = (
-        args.helpers / f"priors/sequences/{sequence}/image_2"
+        color_view
         if use_color
         else args.kitti_gray / f"sequences/{sequence}/image_0"
     )
@@ -57,10 +98,14 @@ for sequence, motion, start, stop in windows:
         if not source.is_file():
             raise FileNotFoundError(source)
         processing_link = source_view / name
+        if processing_link.exists() and processing_link.resolve() != source.resolve():
+            raise ValueError(f"Stale source link: {processing_link}")
         if not processing_link.exists():
             processing_link.symlink_to(source.resolve())
         input_path = input_view / name
         if use_color:
+            if input_path.exists() and input_path.resolve() != source.resolve():
+                raise ValueError(f"Stale color input: {input_path}")
             if not input_path.exists():
                 input_path.symlink_to(source.resolve())
         elif not input_path.is_file():
@@ -109,6 +154,8 @@ for sequence, motion, start, stop in windows:
         "stop": stop,
         "frames": count,
         "source_camera": "image_2" if use_color else "image_0 expanded to BGR",
+        "source_root": str(source_root.resolve()),
+        "genuine_color_required": args.require_color,
         "depth_units_per_meter": 256.0,
     }
     (window_root / "metadata.json").write_text(json.dumps(metadata, indent=2))
