@@ -46,7 +46,8 @@ def run_logged(command, log_path):
 def aggregate(rows):
     methods = (
         "baseline", "local", "ungated_graph", "gated_graph", "combined",
-        "motion_aware", "directional_graph", "directional_combined",
+        "motion_aware", "scale_consistent", "directional_graph",
+        "directional_combined",
     )
     if not rows:
         return {
@@ -135,6 +136,10 @@ from refine_motion_aware_graph import (  # noqa: E402
     DEFAULT_RELATIVE_GAP_DISAGREEMENT_THRESHOLD,
     DEFAULT_TURNING_P90_THRESHOLD_DEG_S,
     refine_motion_aware_graph,
+)
+from refine_scale_consistent_graph import (  # noqa: E402
+    DEFAULT_NORMALIZED_CYCLE_MEDIAN_THRESHOLD,
+    refine_scale_consistent_graph,
 )
 
 selection = json.loads(args.selection.read_text())
@@ -300,6 +305,13 @@ for sequence, sequence_values in selection["sequences"].items():
                 nominal_period=0.1,
                 gap_kwargs={"recovery_s": 0.5},
             )
+            scale_consistent, scale_diagnostics = refine_scale_consistent_graph(
+                baseline,
+                skip_edges,
+                timestamps_s,
+                nominal_period=0.1,
+                gap_kwargs={"recovery_s": 0.5},
+            )
             directional_graph, _ = refine_cycle_graph(
                 baseline,
                 skip_edges,
@@ -320,6 +332,7 @@ for sequence, sequence_values in selection["sequences"].items():
                 "gated_graph": gated_graph,
                 "combined": combined_variants["gap_guard_reanchored"],
                 "motion_aware": motion_aware,
+                "scale_consistent": scale_consistent,
                 "directional_graph": directional_graph,
                 "directional_combined": directional_variants[
                     "gap_guard_reanchored"
@@ -377,6 +390,11 @@ for sequence, sequence_values in selection["sequences"].items():
                 "turning_p90_deg_s": motion_diagnostics["turning_p90_deg_s"],
                 "relative_gap_disagreement_mean": motion_diagnostics[
                     "relative_gap_disagreement_mean"
+                ],
+                "scale_selected_mode": scale_diagnostics["selected_mode"],
+                "scale_risk_fallback": scale_diagnostics["risk_fallback"],
+                "normalized_cycle_median": scale_diagnostics[
+                    "normalized_cycle_median"
                 ],
                 "truth_path_m": path_length(truth),
             }
@@ -445,6 +463,14 @@ report = {
             "relative_gap_disagreement_threshold": (
                 DEFAULT_RELATIVE_GAP_DISAGREEMENT_THRESHOLD
             ),
+            "fallback": "local_gap_reanchor",
+        },
+        "scale_consistency_gate": {
+            "score": (
+                "median normalized translation cycle residual on regular "
+                "two-step spans"
+            ),
+            "threshold": DEFAULT_NORMALIZED_CYCLE_MEDIAN_THRESHOLD,
             "fallback": "local_gap_reanchor",
         },
         "directional_graph": {

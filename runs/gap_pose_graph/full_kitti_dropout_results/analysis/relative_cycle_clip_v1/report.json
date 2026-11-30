@@ -1,0 +1,1073 @@
+{
+  "protocol": {
+    "caps": [
+      0.025,
+      0.05,
+      0.075,
+      0.1
+    ],
+    "cap_definition": "norm(direct_translation - chain_translation) <= cap * norm(chain_translation)",
+    "graph_gate": "unchanged cycle-coherence gate",
+    "graph_rotations": "unchanged from adjacent-chain baseline",
+    "gap_refinement": "existing gap_guard_reanchored with recovery_s=0.5",
+    "conditions": 55
+  },
+  "overall": {
+    "count": 55,
+    "ATE": {
+      "baseline": {
+        "mean_m": 165.73774045881643,
+        "median_m": 119.42308676324049,
+        "improved": 0,
+        "worsened": 0
+      },
+      "local": {
+        "mean_m": 165.65655823153637,
+        "median_m": 119.4376086532927,
+        "improved": 41,
+        "worsened": 14,
+        "relative_mean_improvement_vs_baseline": 0.0004898234225670497
+      },
+      "current_graph": {
+        "mean_m": 174.47651742780593,
+        "median_m": 116.73351491244838,
+        "improved": 37,
+        "worsened": 5,
+        "relative_mean_improvement_vs_baseline": -0.05272653618178755
+      },
+      "current_combined": {
+        "mean_m": 174.4001105001104,
+        "median_m": 116.74630416378447,
+        "improved": 48,
+        "worsened": 7,
+        "relative_mean_improvement_vs_baseline": -0.05226552514420486
+      },
+      "clip_025_graph": {
+        "mean_m": 165.88689832502178,
+        "median_m": 117.98622277504468,
+        "improved": 37,
+        "worsened": 5,
+        "relative_mean_improvement_vs_baseline": -0.000899963193611937
+      },
+      "clip_050_graph": {
+        "mean_m": 166.5515756059958,
+        "median_m": 117.07249092449045,
+        "improved": 40,
+        "worsened": 5,
+        "relative_mean_improvement_vs_baseline": -0.004910379162443018
+      },
+      "clip_075_graph": {
+        "mean_m": 168.0798988457913,
+        "median_m": 116.83129104945594,
+        "improved": 39,
+        "worsened": 5,
+        "relative_mean_improvement_vs_baseline": -0.014131714240166399
+      },
+      "clip_100_graph": {
+        "mean_m": 169.70707687205862,
+        "median_m": 116.76578338669046,
+        "improved": 38,
+        "worsened": 5,
+        "relative_mean_improvement_vs_baseline": -0.023949502402131003
+      },
+      "clip_025_combined": {
+        "mean_m": 165.80554459132364,
+        "median_m": 117.99980463190276,
+        "improved": 47,
+        "worsened": 8,
+        "relative_mean_improvement_vs_baseline": -0.0004091049649856561
+      },
+      "clip_050_combined": {
+        "mean_m": 166.4703473256239,
+        "median_m": 117.08564281323827,
+        "improved": 50,
+        "worsened": 5,
+        "relative_mean_improvement_vs_baseline": -0.00442027787261587
+      },
+      "clip_075_combined": {
+        "mean_m": 167.99950565362192,
+        "median_m": 116.8444313034752,
+        "improved": 49,
+        "worsened": 6,
+        "relative_mean_improvement_vs_baseline": -0.013646651562548056
+      },
+      "clip_100_combined": {
+        "mean_m": 169.6274340647488,
+        "median_m": 116.77888638959722,
+        "improved": 48,
+        "worsened": 7,
+        "relative_mean_improvement_vs_baseline": -0.023468967268193818
+      }
+    }
+  },
+  "by_sequence": {
+    "00": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 262.1439830506519,
+          "median_m": 260.4402760472354,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 262.1368026776505,
+          "median_m": 260.42885168473174,
+          "improved": 4,
+          "worsened": 1,
+          "relative_mean_improvement_vs_baseline": 2.7390951025629857e-05
+        },
+        "current_graph": {
+          "mean_m": 259.89748223271994,
+          "median_m": 258.5964900389119,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.008569721081478727
+        },
+        "current_combined": {
+          "mean_m": 259.89370668306896,
+          "median_m": 258.5881797726826,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00858412366133978
+        },
+        "clip_025_graph": {
+          "mean_m": 260.81775411617116,
+          "median_m": 259.2212763677464,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.005059162217064874
+        },
+        "clip_050_graph": {
+          "mean_m": 260.2381148348299,
+          "median_m": 258.7934953281166,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.007270310741611627
+        },
+        "clip_075_graph": {
+          "mean_m": 260.05086333723614,
+          "median_m": 258.68928130431925,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00798461856365148
+        },
+        "clip_100_graph": {
+          "mean_m": 259.9866993466673,
+          "median_m": 258.62880671297023,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.008229384778851741
+        },
+        "clip_025_combined": {
+          "mean_m": 260.81222767352693,
+          "median_m": 259.21150597760777,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.005080243924071504
+        },
+        "clip_050_combined": {
+          "mean_m": 260.23374735545605,
+          "median_m": 258.78459108431423,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0072869713543139624
+        },
+        "clip_075_combined": {
+          "mean_m": 260.0468164388575,
+          "median_m": 258.6804510108519,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.008000056256828916
+        },
+        "clip_100_combined": {
+          "mean_m": 259.98280073140427,
+          "median_m": 258.6201142302899,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00824425681679696
+        }
+      }
+    },
+    "01": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 334.96019157357193,
+          "median_m": 310.13607684436624,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 334.4476224433038,
+          "median_m": 309.6174230004363,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.001530238945291271
+        },
+        "current_graph": {
+          "mean_m": 456.8563861557045,
+          "median_m": 441.0080764859824,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.3639124816877197
+        },
+        "current_combined": {
+          "mean_m": 456.39659346603366,
+          "median_m": 440.4805741502588,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.36253980307922345
+        },
+        "clip_025_graph": {
+          "mean_m": 352.14865090067536,
+          "median_m": 328.4681369027764,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.05131493162323467
+        },
+        "clip_050_graph": {
+          "mean_m": 369.59240910360506,
+          "median_m": 347.63412826717325,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.1033920400132873
+        },
+        "clip_075_graph": {
+          "mean_m": 387.3344528450938,
+          "median_m": 366.87511369157943,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.15635965881640643
+        },
+        "clip_100_graph": {
+          "mean_m": 404.632050741409,
+          "median_m": 385.4899058667798,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.20800041593161694
+        },
+        "clip_025_combined": {
+          "mean_m": 351.6351806868036,
+          "median_m": 327.8728999784083,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.0497820025564713
+        },
+        "clip_050_combined": {
+          "mean_m": 369.0796181215343,
+          "median_m": 347.0442219190488,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.10186113874510436
+        },
+        "clip_075_combined": {
+          "mean_m": 386.83078329554735,
+          "median_m": 366.29813982183,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.1548559889409496
+        },
+        "clip_100_combined": {
+          "mean_m": 404.1364226575209,
+          "median_m": 384.9234880527035,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.20652075328406544
+        }
+      }
+    },
+    "02": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 318.4916204971224,
+          "median_m": 313.54923969152225,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 318.5359197990539,
+          "median_m": 313.59692029474274,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.00013909094959017976
+        },
+        "current_graph": {
+          "mean_m": 315.355327000444,
+          "median_m": 310.95460206881506,
+          "improved": 3,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.009847334418981269
+        },
+        "current_combined": {
+          "mean_m": 315.3997326199472,
+          "median_m": 311.00210954787775,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": 0.009707909653475986
+        },
+        "clip_025_graph": {
+          "mean_m": 316.99550669814954,
+          "median_m": 313.54923969152225,
+          "improved": 2,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.004697498152816874
+        },
+        "clip_050_graph": {
+          "mean_m": 313.4459733284992,
+          "median_m": 311.55793563273073,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.015842323137882478
+        },
+        "clip_075_graph": {
+          "mean_m": 314.3838620038126,
+          "median_m": 311.23024772479044,
+          "improved": 4,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.012897540245794053
+        },
+        "clip_100_graph": {
+          "mean_m": 315.45325029861533,
+          "median_m": 311.03118608049124,
+          "improved": 3,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00953987484431964
+        },
+        "clip_025_combined": {
+          "mean_m": 317.0399000132966,
+          "median_m": 313.59692029474274,
+          "improved": 2,
+          "worsened": 3,
+          "relative_mean_improvement_vs_baseline": 0.004558112020529496
+        },
+        "clip_050_combined": {
+          "mean_m": 313.4903631760146,
+          "median_m": 311.60551366608144,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.015702947893264863
+        },
+        "clip_075_combined": {
+          "mean_m": 314.4283491032379,
+          "median_m": 311.27779801235476,
+          "improved": 4,
+          "worsened": 1,
+          "relative_mean_improvement_vs_baseline": 0.012757859649626894
+        },
+        "clip_100_combined": {
+          "mean_m": 315.49767645736654,
+          "median_m": 311.0786935898822,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": 0.009400385589682848
+        }
+      }
+    },
+    "03": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 55.19587727834287,
+          "median_m": 50.78863517584809,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 55.19373308464255,
+          "median_m": 50.78579662486371,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 3.88469901384972e-05
+        },
+        "current_graph": {
+          "mean_m": 53.304778001266776,
+          "median_m": 48.50443461841197,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.034261603770506646
+        },
+        "current_combined": {
+          "mean_m": 53.301383628868415,
+          "median_m": 48.499959197405005,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0343231006171143
+        },
+        "clip_025_graph": {
+          "mean_m": 53.7900497237326,
+          "median_m": 49.250324030643085,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02546979274413801
+        },
+        "clip_050_graph": {
+          "mean_m": 53.33045654080381,
+          "median_m": 48.69393837668014,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.033796378090560644
+        },
+        "clip_075_graph": {
+          "mean_m": 53.249662384139626,
+          "median_m": 48.53511081251426,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.035260149673658286
+        },
+        "clip_100_graph": {
+          "mean_m": 53.27197095415829,
+          "median_m": 48.52073043623092,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.034855978726140456
+        },
+        "clip_025_combined": {
+          "mean_m": 53.78677895331297,
+          "median_m": 49.24595734844827,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.025529050257215274
+        },
+        "clip_050_combined": {
+          "mean_m": 53.327034005201085,
+          "median_m": 48.68941057744041,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03385838517825425
+        },
+        "clip_075_combined": {
+          "mean_m": 53.2462209520268,
+          "median_m": 48.53062468090573,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03532249911500276
+        },
+        "clip_100_combined": {
+          "mean_m": 53.268514209213855,
+          "median_m": 48.516242515065876,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.034918605594574936
+        }
+      }
+    },
+    "04": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        },
+        "current_graph": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "current_combined": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        },
+        "clip_025_graph": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_050_graph": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_075_graph": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_100_graph": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_025_combined": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        },
+        "clip_050_combined": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        },
+        "clip_075_combined": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        },
+        "clip_100_combined": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        }
+      }
+    },
+    "05": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 118.21678506193939,
+          "median_m": 116.8630182653948,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 118.21949732156493,
+          "median_m": 116.86498136722662,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": -2.294310088130444e-05
+        },
+        "current_graph": {
+          "mean_m": 114.14553856854329,
+          "median_m": 112.28609398266254,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03443881925280732
+        },
+        "current_combined": {
+          "mean_m": 114.1469388841685,
+          "median_m": 112.28442881831678,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03442697393300367
+        },
+        "clip_025_graph": {
+          "mean_m": 115.80490263006337,
+          "median_m": 113.93723857482384,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.020402199489796
+        },
+        "clip_050_graph": {
+          "mean_m": 114.49538692767933,
+          "median_m": 112.5373115579833,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.031479439508613254
+        },
+        "clip_075_graph": {
+          "mean_m": 114.14777990755324,
+          "median_m": 112.2145167600317,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03441985968620448
+        },
+        "clip_100_graph": {
+          "mean_m": 114.07671721609617,
+          "median_m": 112.16341986544042,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.035020981527065224
+        },
+        "clip_025_combined": {
+          "mean_m": 115.8067614987699,
+          "median_m": 113.93596724862307,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.020386475253127232
+        },
+        "clip_050_combined": {
+          "mean_m": 114.49692987987655,
+          "median_m": 112.53581716006835,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.031466387620961225
+        },
+        "clip_075_combined": {
+          "mean_m": 114.14912733857928,
+          "median_m": 112.2130009132308,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.034408461719110994
+        },
+        "clip_100_combined": {
+          "mean_m": 114.07805611447642,
+          "median_m": 112.16187075229844,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03500965573792663
+        }
+      }
+    },
+    "06": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 161.9419418858074,
+          "median_m": 154.4437935050485,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 161.91222319655728,
+          "median_m": 154.39800968826026,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0001835144676175832
+        },
+        "current_graph": {
+          "mean_m": 160.07485087804042,
+          "median_m": 152.48703379296987,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011529385074828593
+        },
+        "current_combined": {
+          "mean_m": 160.04513618894794,
+          "median_m": 152.44050044162563,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011712874841262539
+        },
+        "clip_025_graph": {
+          "mean_m": 160.63230099929848,
+          "median_m": 153.1149903525094,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.008087101286165984
+        },
+        "clip_050_graph": {
+          "mean_m": 160.267678288275,
+          "median_m": 152.7108136652502,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.010338665684971316
+        },
+        "clip_075_graph": {
+          "mean_m": 160.16745619570855,
+          "median_m": 152.60329952756106,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.01095754237250117
+        },
+        "clip_100_graph": {
+          "mean_m": 160.12368690030905,
+          "median_m": 152.56505959855974,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011227820071346867
+        },
+        "clip_025_combined": {
+          "mean_m": 160.60276743502158,
+          "median_m": 153.06980576132628,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00826947259734693
+        },
+        "clip_050_combined": {
+          "mean_m": 160.2380664944664,
+          "median_m": 152.66475666331814,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.010521520067620778
+        },
+        "clip_075_combined": {
+          "mean_m": 160.13780265479477,
+          "median_m": 152.55704857322186,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011140654545718744
+        },
+        "clip_100_combined": {
+          "mean_m": 160.09403776623026,
+          "median_m": 152.51884651448896,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011410905032126837
+        }
+      }
+    },
+    "07": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 71.62754157824452,
+          "median_m": 69.32432751472855,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 71.6068889029003,
+          "median_m": 69.31558616269797,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00028833427602234187
+        },
+        "current_graph": {
+          "mean_m": 69.10503571011448,
+          "median_m": 66.36323276778003,
+          "improved": 4,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03521698235830841
+        },
+        "current_combined": {
+          "mean_m": 69.08736033158883,
+          "median_m": 66.35792420239162,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03546375026540382
+        },
+        "clip_025_graph": {
+          "mean_m": 70.09218683535536,
+          "median_m": 67.81188508562842,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02143525673308169
+        },
+        "clip_050_graph": {
+          "mean_m": 69.1698523400449,
+          "median_m": 66.90410356494495,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0343120702462598
+        },
+        "clip_075_graph": {
+          "mean_m": 68.77434891007888,
+          "median_m": 66.51719730268515,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03983373720915524
+        },
+        "clip_100_graph": {
+          "mean_m": 68.66023933409471,
+          "median_m": 66.4061462538859,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.04142683357222841
+        },
+        "clip_025_combined": {
+          "mean_m": 70.07304434353901,
+          "median_m": 67.804210702887,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.021702507170477236
+        },
+        "clip_050_combined": {
+          "mean_m": 69.15210030076143,
+          "median_m": 66.89661839346496,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.034559908422641616
+        },
+        "clip_075_combined": {
+          "mean_m": 68.75700137638162,
+          "median_m": 66.51031296196759,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.040075928038479064
+        },
+        "clip_100_combined": {
+          "mean_m": 68.64303019009365,
+          "median_m": 66.39960718024771,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.04166709232775555
+        }
+      }
+    },
+    "08": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 285.203362157622,
+          "median_m": 286.69678083485,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 285.2015461279908,
+          "median_m": 286.688158111027,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": 6.367490261852365e-06
+        },
+        "current_graph": {
+          "mean_m": 278.55875974480693,
+          "median_m": 280.02975996191526,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.023297770273629594
+        },
+        "current_combined": {
+          "mean_m": 278.5572876759399,
+          "median_m": 280.0219490548504,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.023302931744574026
+        },
+        "clip_025_graph": {
+          "mean_m": 281.40195145303625,
+          "median_m": 282.9435551535961,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.013328772409368866
+        },
+        "clip_050_graph": {
+          "mean_m": 279.4937014469986,
+          "median_m": 281.11343731018525,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.020019612207333833
+        },
+        "clip_075_graph": {
+          "mean_m": 278.9771523874661,
+          "median_m": 280.56028150189036,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.021830772691644778
+        },
+        "clip_100_graph": {
+          "mean_m": 278.78408013301504,
+          "median_m": 280.2681865946087,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.022507736150246514
+        },
+        "clip_025_combined": {
+          "mean_m": 281.40039192547476,
+          "median_m": 282.93550457650883,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.013334240534112153
+        },
+        "clip_050_combined": {
+          "mean_m": 279.4922393085434,
+          "median_m": 281.1058386308275,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.020024738859573003
+        },
+        "clip_075_combined": {
+          "mean_m": 278.97569841270644,
+          "median_m": 280.55261903067804,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.021835870719762927
+        },
+        "clip_100_combined": {
+          "mean_m": 278.7826308677407,
+          "median_m": 280.26041431402945,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02251281766563743
+        }
+      }
+    },
+    "09": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        },
+        "current_graph": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "current_combined": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        },
+        "clip_025_graph": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_050_graph": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_075_graph": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_100_graph": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "clip_025_combined": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        },
+        "clip_050_combined": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        },
+        "clip_075_combined": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        },
+        "clip_100_combined": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        }
+      }
+    },
+    "10": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 126.15613556170292,
+          "median_m": 110.65649782589985,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 126.16250112901007,
+          "median_m": 110.66318694561241,
+          "improved": 1,
+          "worsened": 4,
+          "relative_mean_improvement_vs_baseline": -5.045784954334568e-05
+        },
+        "current_graph": {
+          "mean_m": 122.7658270122502,
+          "median_m": 106.87641186335424,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02687390933748543
+        },
+        "current_combined": {
+          "mean_m": 122.7676701584251,
+          "median_m": 106.87567928539758,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.026859299297579728
+        },
+        "clip_025_graph": {
+          "mean_m": 123.89487181678271,
+          "median_m": 108.13768890961504,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.017924326350455072
+        },
+        "clip_050_graph": {
+          "mean_m": 122.85605245324295,
+          "median_m": 106.98440509761426,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02615872065014153
+        },
+        "clip_075_graph": {
+          "mean_m": 122.61560293064106,
+          "median_m": 106.7072301601825,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02806468837443258
+        },
+        "clip_100_graph": {
+          "mean_m": 122.61144426630483,
+          "median_m": 106.6991398241587,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.028097652798380054
+        },
+        "clip_025_combined": {
+          "mean_m": 123.89853211058877,
+          "median_m": 108.1401649622018,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.017895312352921248
+        },
+        "clip_050_combined": {
+          "mean_m": 122.85831607578218,
+          "median_m": 106.98450391605897,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0261407776263706
+        },
+        "clip_075_combined": {
+          "mean_m": 122.61735675348348,
+          "median_m": 106.70620790055,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.028050786372483896
+        },
+        "clip_100_combined": {
+          "mean_m": 122.6131998539644,
+          "median_m": 106.69818935472739,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.028083736807280952
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,635 @@
+{
+  "protocol": {
+    "score": "median(||t_direct - t_chain|| / ||t_chain||) over regular two-step spans",
+    "threshold": 0.1,
+    "threshold_interpretation": "reject global corrections above 10% median disagreement",
+    "fallback_graph": "adjacent-chain baseline",
+    "fallback_combined": "existing local gap_guard_reanchored",
+    "uses_ground_truth_for_decision": false,
+    "conditions": 55
+  },
+  "accepted": 50,
+  "rejected": 5,
+  "overall": {
+    "count": 55,
+    "ATE": {
+      "baseline": {
+        "mean_m": 165.73774045881638,
+        "median_m": 119.42308676324049,
+        "improved": 0,
+        "worsened": 0
+      },
+      "local": {
+        "mean_m": 165.65655823153637,
+        "median_m": 119.4376086532927,
+        "improved": 41,
+        "worsened": 14,
+        "relative_mean_improvement_vs_baseline": 0.0004898234225667069
+      },
+      "current_graph": {
+        "mean_m": 174.476517427806,
+        "median_m": 116.73351491244838,
+        "improved": 37,
+        "worsened": 5,
+        "relative_mean_improvement_vs_baseline": -0.05272653618178825
+      },
+      "current_combined": {
+        "mean_m": 174.40011050011043,
+        "median_m": 116.74630416378447,
+        "improved": 48,
+        "worsened": 7,
+        "relative_mean_improvement_vs_baseline": -0.052265525144205384
+      },
+      "scale_gate_graph": {
+        "mean_m": 163.39504519306664,
+        "median_m": 116.73351491244838,
+        "improved": 37,
+        "worsened": 0,
+        "relative_mean_improvement_vs_baseline": 0.014134953567391419
+      },
+      "scale_gate_combined": {
+        "mean_m": 163.31384040713502,
+        "median_m": 116.74630416378447,
+        "improved": 53,
+        "worsened": 2,
+        "relative_mean_improvement_vs_baseline": 0.0146249131004876
+      }
+    }
+  },
+  "by_sequence": {
+    "00": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 262.1439830506519,
+          "median_m": 260.4402760472354,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 262.1368026776505,
+          "median_m": 260.42885168473174,
+          "improved": 4,
+          "worsened": 1,
+          "relative_mean_improvement_vs_baseline": 2.7390951025629857e-05
+        },
+        "current_graph": {
+          "mean_m": 259.89748223271994,
+          "median_m": 258.5964900389119,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.008569721081478727
+        },
+        "current_combined": {
+          "mean_m": 259.89370668306896,
+          "median_m": 258.5881797726826,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00858412366133978
+        },
+        "scale_gate_graph": {
+          "mean_m": 259.89748223271994,
+          "median_m": 258.5964900389119,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.008569721081478727
+        },
+        "scale_gate_combined": {
+          "mean_m": 259.89370668306896,
+          "median_m": 258.5881797726826,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00858412366133978
+        }
+      }
+    },
+    "01": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 334.96019157357193,
+          "median_m": 310.13607684436624,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 334.4476224433038,
+          "median_m": 309.6174230004363,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.001530238945291271
+        },
+        "current_graph": {
+          "mean_m": 456.8563861557045,
+          "median_m": 441.0080764859824,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.3639124816877197
+        },
+        "current_combined": {
+          "mean_m": 456.39659346603366,
+          "median_m": 440.4805741502588,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.36253980307922345
+        },
+        "scale_gate_graph": {
+          "mean_m": 334.96019157357193,
+          "median_m": 310.13607684436624,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "scale_gate_combined": {
+          "mean_m": 334.4476224433038,
+          "median_m": 309.6174230004363,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.001530238945291271
+        }
+      }
+    },
+    "02": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 318.4916204971224,
+          "median_m": 313.54923969152225,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 318.5359197990539,
+          "median_m": 313.59692029474274,
+          "improved": 0,
+          "worsened": 5,
+          "relative_mean_improvement_vs_baseline": -0.00013909094959017976
+        },
+        "current_graph": {
+          "mean_m": 315.355327000444,
+          "median_m": 310.95460206881506,
+          "improved": 3,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.009847334418981269
+        },
+        "current_combined": {
+          "mean_m": 315.3997326199472,
+          "median_m": 311.00210954787775,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": 0.009707909653475986
+        },
+        "scale_gate_graph": {
+          "mean_m": 315.355327000444,
+          "median_m": 310.95460206881506,
+          "improved": 3,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.009847334418981269
+        },
+        "scale_gate_combined": {
+          "mean_m": 315.3997326199472,
+          "median_m": 311.00210954787775,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": 0.009707909653475986
+        }
+      }
+    },
+    "03": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 55.19587727834287,
+          "median_m": 50.78863517584809,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 55.19373308464255,
+          "median_m": 50.78579662486371,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 3.88469901384972e-05
+        },
+        "current_graph": {
+          "mean_m": 53.304778001266776,
+          "median_m": 48.50443461841197,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.034261603770506646
+        },
+        "current_combined": {
+          "mean_m": 53.301383628868415,
+          "median_m": 48.499959197405005,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0343231006171143
+        },
+        "scale_gate_graph": {
+          "mean_m": 53.304778001266776,
+          "median_m": 48.50443461841197,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.034261603770506646
+        },
+        "scale_gate_combined": {
+          "mean_m": 53.301383628868415,
+          "median_m": 48.499959197405005,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0343231006171143
+        }
+      }
+    },
+    "04": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        },
+        "current_graph": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "current_combined": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        },
+        "scale_gate_graph": {
+          "mean_m": 16.10223736174152,
+          "median_m": 15.224076856590075,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "scale_gate_combined": {
+          "mean_m": 15.795877461496033,
+          "median_m": 14.92938445872629,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.019025921265661418
+        }
+      }
+    },
+    "05": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 118.21678506193939,
+          "median_m": 116.8630182653948,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 118.21949732156493,
+          "median_m": 116.86498136722662,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": -2.294310088130444e-05
+        },
+        "current_graph": {
+          "mean_m": 114.14553856854329,
+          "median_m": 112.28609398266254,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03443881925280732
+        },
+        "current_combined": {
+          "mean_m": 114.1469388841685,
+          "median_m": 112.28442881831678,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03442697393300367
+        },
+        "scale_gate_graph": {
+          "mean_m": 114.14553856854329,
+          "median_m": 112.28609398266254,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03443881925280732
+        },
+        "scale_gate_combined": {
+          "mean_m": 114.1469388841685,
+          "median_m": 112.28442881831678,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03442697393300367
+        }
+      }
+    },
+    "06": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 161.9419418858074,
+          "median_m": 154.4437935050485,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 161.91222319655728,
+          "median_m": 154.39800968826026,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0001835144676175832
+        },
+        "current_graph": {
+          "mean_m": 160.07485087804042,
+          "median_m": 152.48703379296987,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011529385074828593
+        },
+        "current_combined": {
+          "mean_m": 160.04513618894794,
+          "median_m": 152.44050044162563,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011712874841262539
+        },
+        "scale_gate_graph": {
+          "mean_m": 160.07485087804042,
+          "median_m": 152.48703379296987,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011529385074828593
+        },
+        "scale_gate_combined": {
+          "mean_m": 160.04513618894794,
+          "median_m": 152.44050044162563,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.011712874841262539
+        }
+      }
+    },
+    "07": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 71.62754157824452,
+          "median_m": 69.32432751472855,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 71.6068889029003,
+          "median_m": 69.31558616269797,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.00028833427602234187
+        },
+        "current_graph": {
+          "mean_m": 69.10503571011448,
+          "median_m": 66.36323276778003,
+          "improved": 4,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03521698235830841
+        },
+        "current_combined": {
+          "mean_m": 69.08736033158883,
+          "median_m": 66.35792420239162,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03546375026540382
+        },
+        "scale_gate_graph": {
+          "mean_m": 69.10503571011448,
+          "median_m": 66.36323276778003,
+          "improved": 4,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03521698235830841
+        },
+        "scale_gate_combined": {
+          "mean_m": 69.08736033158883,
+          "median_m": 66.35792420239162,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.03546375026540382
+        }
+      }
+    },
+    "08": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 285.203362157622,
+          "median_m": 286.69678083485,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 285.2015461279908,
+          "median_m": 286.688158111027,
+          "improved": 3,
+          "worsened": 2,
+          "relative_mean_improvement_vs_baseline": 6.367490261852365e-06
+        },
+        "current_graph": {
+          "mean_m": 278.55875974480693,
+          "median_m": 280.02975996191526,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.023297770273629594
+        },
+        "current_combined": {
+          "mean_m": 278.5572876759399,
+          "median_m": 280.0219490548504,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.023302931744574026
+        },
+        "scale_gate_graph": {
+          "mean_m": 278.55875974480693,
+          "median_m": 280.02975996191526,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.023297770273629594
+        },
+        "scale_gate_combined": {
+          "mean_m": 278.5572876759399,
+          "median_m": 280.0219490548504,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.023302931744574026
+        }
+      }
+    },
+    "09": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        },
+        "current_graph": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "current_combined": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        },
+        "scale_gate_graph": {
+          "mean_m": 73.07546904023343,
+          "median_m": 70.52032050670063,
+          "improved": 0,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0
+        },
+        "scale_gate_combined": {
+          "mean_m": 73.00952840273021,
+          "median_m": 70.46570300289798,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.0009023635204710418
+        }
+      }
+    },
+    "10": {
+      "count": 5,
+      "ATE": {
+        "baseline": {
+          "mean_m": 126.15613556170292,
+          "median_m": 110.65649782589985,
+          "improved": 0,
+          "worsened": 0
+        },
+        "local": {
+          "mean_m": 126.16250112901007,
+          "median_m": 110.66318694561241,
+          "improved": 1,
+          "worsened": 4,
+          "relative_mean_improvement_vs_baseline": -5.045784954334568e-05
+        },
+        "current_graph": {
+          "mean_m": 122.7658270122502,
+          "median_m": 106.87641186335424,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02687390933748543
+        },
+        "current_combined": {
+          "mean_m": 122.7676701584251,
+          "median_m": 106.87567928539758,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.026859299297579728
+        },
+        "scale_gate_graph": {
+          "mean_m": 122.7658270122502,
+          "median_m": 106.87641186335424,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.02687390933748543
+        },
+        "scale_gate_combined": {
+          "mean_m": 122.7676701584251,
+          "median_m": 106.87567928539758,
+          "improved": 5,
+          "worsened": 0,
+          "relative_mean_improvement_vs_baseline": 0.026859299297579728
+        }
+      }
+    }
+  },
+  "score_by_sequence": {
+    "00": {
+      "min": 0.03375899597501577,
+      "mean": 0.03398441242883506,
+      "max": 0.034440785467226016,
+      "accepted": 5
+    },
+    "01": {
+      "min": 0.14104521885152943,
+      "mean": 0.14376841875905325,
+      "max": 0.14783480946960287,
+      "accepted": 0
+    },
+    "02": {
+      "min": 0.021430192795276908,
+      "mean": 0.02167880492935214,
+      "max": 0.022019556951493508,
+      "accepted": 5
+    },
+    "03": {
+      "min": 0.02792531880166112,
+      "mean": 0.02873335080382588,
+      "max": 0.029468842391505535,
+      "accepted": 5
+    },
+    "04": {
+      "min": 0.015401652464245475,
+      "mean": 0.016245024455191586,
+      "max": 0.017005848899663285,
+      "accepted": 5
+    },
+    "05": {
+      "min": 0.027632262893755664,
+      "mean": 0.027991701393603397,
+      "max": 0.028420450636894617,
+      "accepted": 5
+    },
+    "06": {
+      "min": 0.019715363912168184,
+      "mean": 0.020230940356090427,
+      "max": 0.02080285679700212,
+      "accepted": 5
+    },
+    "07": {
+      "min": 0.04058484187338756,
+      "mean": 0.0416953095540379,
+      "max": 0.0427543433865844,
+      "accepted": 5
+    },
+    "08": {
+      "min": 0.031729829446038846,
+      "mean": 0.03256753644062214,
+      "max": 0.03319207821080455,
+      "accepted": 5
+    },
+    "09": {
+      "min": 0.020884275068467184,
+      "mean": 0.02108759601698491,
+      "max": 0.021379937609025748,
+      "accepted": 5
+    },
+    "10": {
+      "min": 0.034285653933054806,
+      "mean": 0.03522744104378447,
+      "max": 0.03624325901538561,
+      "accepted": 5
+    }
+  }
+}
