@@ -289,6 +289,14 @@ class Depth_Processor:
         Process Depth
         '''
         for idx, info in enumerate(tqdm(sorted(os.listdir(images_folder)))):
+            destination = os.path.join(depths_folder, str(idx).zfill(6) + '.png')
+            existing = cv2.imread(destination, cv2.IMREAD_UNCHANGED)
+            if (
+                existing is not None
+                and existing.dtype == np.uint16
+                and existing.max() > 0
+            ):
+                continue
             images_path = os.path.join(images_folder, info)
             # read & RGB
             rgb_origin = cv2.imread(images_path)[:, :, ::-1]
@@ -349,7 +357,6 @@ class Depth_Processor:
             scale_metric = fx_net / canonical_f        # use fx after resize
             pred_depth_metric = torch.clamp(pred_depth * scale_metric, 0, 300)
             
-            destination = os.path.join(depths_folder, str(idx).zfill(6) + '.png')
             save_depth_png(pred_depth_metric, destination)
 
 
