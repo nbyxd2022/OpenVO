@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -30,8 +31,12 @@ parser.add_argument("--output", type=Path, required=True)
 parser.add_argument("--camera-file", type=Path, required=True)
 args = parser.parse_args()
 
+args.repo = args.repo.resolve()
+os.chdir(args.repo)
+os.environ["PWD"] = str(args.repo)
 sys.path[:0] = [
     str(args.helpers / "campus/Street_01/prep"),
+    str(args.repo),
     str(args.repo / "processor"),
     str(args.repo / "processor/Metric3D"),
 ]
