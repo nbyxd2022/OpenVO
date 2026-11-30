@@ -11,6 +11,9 @@ readonly SELECTION="${ROOT}/selection.json"
 readonly PREPARED="${ROOT}/prepared"
 readonly INTRINSICS="${HELPERS}/openvo_repro/priors/kitti_est_intrs.json"
 readonly EXPERIMENT="${ROOT}/experiment"
+readonly DROPOUT_MANIFEST="${EXPERIMENT}/dropout/dropout_manifest.json"
+readonly DROPOUT_BASE_SEED="20271130"
+readonly DROPOUT_MANIFEST_SHA256="bf61849cbbdc0f09a3a8ddbd7b3dfc90514fa892c67d3bb339eab48078b86aa3"
 readonly PYTHON="/home/yangxd/miniconda3/envs/openvo39/bin/python"
 readonly PREP_LOG="${ROOT}/prepare.log"
 readonly PIPELINE_LOG="${ROOT}/pipeline.log"
@@ -80,21 +83,30 @@ experiment_complete() {
         test -s "${EXPERIMENT}/dropout/validation/report.json" &&
         test -s "${EXPERIMENT}/dropout/analysis/summary.json" &&
         "${PYTHON}" -c '
-import json, sys
+import hashlib, json, sys
 from pathlib import Path
 
 clean = json.loads(Path(sys.argv[1]).read_text())
 validation = json.loads(Path(sys.argv[2]).read_text())
 summary = json.loads(Path(sys.argv[3]).read_text())
+manifest_path = Path(sys.argv[4])
 if len(clean.get("baseline", {}).get("sequences", {})) != 11:
+    raise SystemExit(1)
+if len(clean.get("scale_consistent", {}).get("sequences", {})) != 11:
     raise SystemExit(1)
 if len(validation.get("rows", [])) != 55:
     raise SystemExit(1)
 if len(summary.get("protocol", {}).get("sequences", [])) != 11:
     raise SystemExit(1)
+if "scale_consistent" not in summary.get("methods", {}):
+    raise SystemExit(1)
+if hashlib.sha256(manifest_path.read_bytes()).hexdigest() != sys.argv[5]:
+    raise SystemExit(1)
 ' "${EXPERIMENT}/clean_kitti_metrics.json" \
             "${EXPERIMENT}/dropout/validation/report.json" \
-            "${EXPERIMENT}/dropout/analysis/summary.json"
+            "${EXPERIMENT}/dropout/analysis/summary.json" \
+            "${DROPOUT_MANIFEST}" \
+            "${DROPOUT_MANIFEST_SHA256}"
 }
 
 disable_self() {
@@ -136,6 +148,7 @@ restart_pipeline() {
         --prepared "${PREPARED}" \
         --intrinsics "${INTRINSICS}" \
         --workdir "${EXPERIMENT}" \
+        --base-seed "${DROPOUT_BASE_SEED}" \
         >>"${PIPELINE_LOG}" 2>&1 &
     printf '%s\n' "$!" >"${ROOT}/watchdog_pipeline_restart_pid.txt"
 }

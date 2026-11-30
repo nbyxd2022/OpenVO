@@ -20,8 +20,9 @@ PRIMARY_METHODS = (
     "baseline",
     "local",
     "gated_graph",
-    "directional_graph",
     "combined",
+    "scale_consistent",
+    "directional_graph",
     "directional_combined",
 )
 

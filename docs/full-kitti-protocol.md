@@ -35,6 +35,12 @@ This yields 55 dropout condition-sequence runs. The same manifest is immutable
 on resume. Changing mask count, rate, or seed requires a new work directory and
 must be reported as a separate experiment.
 
+The `20270201` manifest is the archived mixed-input development protocol. The
+genuine-color held-out validation defined by comparison protocol v1.1 uses the
+same generator and parameters with newly pre-registered base seed `20271130`.
+The two manifests remain separately labelled and are not pooled as though both
+were blind tests.
+
 ## Cache validity
 
 The released OpenVO translation LSTM interprets a two-dimensional batch as an
@@ -43,7 +49,7 @@ composition. A final edge prediction from one dropout mask must not be reused
 for another mask, even when the physical source and destination frames match.
 
 Each exact condition is therefore inferred once and stored in its own compressed
-edge cache. All eight refinement ablations reuse that cache. Resume logic checks
+edge cache. All refinement ablations reuse that cache. Resume logic checks
 the complete retained-frame vector and expected edge count before accepting a
 cache, preventing stale or cross-mask results from being silently reused.
 

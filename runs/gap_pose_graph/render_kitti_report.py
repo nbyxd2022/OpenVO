@@ -11,7 +11,15 @@ METRICS = (
     ("ATE_m", "ATE (m)"),
     ("scale_error", "scale error"),
 )
-PRIMARY_METHODS = ("baseline", "local", "directional_graph", "directional_combined")
+PRIMARY_METHODS = (
+    "baseline",
+    "local",
+    "gated_graph",
+    "combined",
+    "scale_consistent",
+    "directional_graph",
+    "directional_combined",
+)
 
 
 def format_gain(reference, value):
@@ -58,16 +66,16 @@ for method in methods:
         f"{format_gain(baseline['ATE_m'], values['ATE_m'])} |"
     )
 
-if "directional_combined" in clean:
+if "scale_consistent" in clean:
     lines.extend([
         "",
-        "### Directional combined by sequence",
+        "### Scale-consistent method by sequence",
         "",
         "| Sequence | baseline t_rel | method t_rel | gain | baseline ATE | method ATE | gain |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ])
     base_sequences = clean["baseline"]["sequences"]
-    method_sequences = clean["directional_combined"]["sequences"]
+    method_sequences = clean["scale_consistent"]["sequences"]
     for sequence in sorted(base_sequences):
         base = base_sequences[sequence]
         method = method_sequences[sequence]

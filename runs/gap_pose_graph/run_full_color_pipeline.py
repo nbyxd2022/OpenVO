@@ -20,6 +20,12 @@ parser.add_argument("--selection", type=Path, required=True)
 parser.add_argument("--prepared", type=Path, required=True)
 parser.add_argument("--intrinsics", type=Path, required=True)
 parser.add_argument("--workdir", type=Path, required=True)
+parser.add_argument(
+    "--base-seed",
+    type=int,
+    default=20271130,
+    help="Pre-registered first seed for the held-out color dropout masks.",
+)
 args = parser.parse_args()
 
 args.workdir.mkdir(parents=True, exist_ok=True)
@@ -63,7 +69,7 @@ run([
     "--workdir", dropout,
     "--masks", "5",
     "--removed-fraction", "0.2",
-    "--base-seed", "20270201",
+    "--base-seed", str(args.base_seed),
 ])
 run([
     sys.executable,
@@ -82,4 +88,5 @@ print(json.dumps({
     "dropout_metrics": str(dropout / "dropout_kitti_metrics.json"),
     "dropout_validation": str(dropout / "validation/report.json"),
     "analysis": str(dropout / "analysis"),
+    "dropout_base_seed": args.base_seed,
 }, indent=2), flush=True)

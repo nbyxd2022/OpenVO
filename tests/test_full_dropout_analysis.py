@@ -8,12 +8,20 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from full_dropout_analysis import (  # noqa: E402
+    PRIMARY_METHODS,
     degradation_comparison,
     extract_metric_cubes,
     gap_length_summary,
     hierarchical_paired_summary,
     step_errors,
 )
+
+
+def test_primary_methods_include_frozen_scale_consistent_method():
+    assert "scale_consistent" in PRIMARY_METHODS
+    assert PRIMARY_METHODS.index("scale_consistent") > PRIMARY_METHODS.index(
+        "combined"
+    )
 
 
 def test_hierarchical_summary_uses_positive_values_for_error_reduction():

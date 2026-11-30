@@ -1,9 +1,12 @@
 # Authoritative comparison experiment protocol
 
-**Status:** frozen before full-sequence comparison results  
-**Protocol version:** 1.0  
-**Frozen on:** 2026-11-28  
-**Scope:** OpenVO-based direction-aware, time-gap-robust visual odometry  
+**Status:** frozen before genuine-color validation results
+
+**Protocol version:** 1.1
+
+**Frozen on:** 2026-11-30
+
+**Scope:** OpenVO-based temporal-gap and scale-consistent visual odometry
 
 This document is the single source of truth for the remaining comparison
 experiments. Results do not authorize changing the protocol retroactively. Any
@@ -16,9 +19,9 @@ improves the reported score, and reported in the thesis.
 The primary research question is:
 
 > With all released OpenVO and preprocessing weights frozen, can a
-> direction-aware translation graph plus time-gap-aware local bridge reduce the
-> accuracy degradation caused by irregularly missing frames without materially
-> degrading clean-sequence performance?
+> time-gap-aware local bridge plus multi-scale translation-consistency gate
+> reduce the accuracy degradation caused by irregularly missing frames while
+> preventing unsafe redundant constraints from degrading full trajectories?
 
 The method remains based on OpenVO. External systems demonstrate that the
 problem is relevant beyond one implementation; they do not change the method's
@@ -41,10 +44,11 @@ claim general VO superiority or state of the art solely from KITTI.
 
 - **H1 — Local bridge:** time-gap-aware 6-DoF bridging and drift-neutral
   reanchoring reduce pose error at missing-frame gaps.
-- **H2 — Directional graph:** tangent-projected cycle constraints outperform
-  isotropic translation corrections, especially in turning motion.
-- **H3 — Complementarity:** the local bridge and directional graph address
-  different error scales, so their combination outperforms either component.
+- **H2 — Scale-consistency safety:** normalized agreement between direct
+  two-step predictions and adjacent-chain composition identifies systematic
+  cross-scale translation risk before graph refinement.
+- **H3 — Complementarity:** the local bridge repairs missing-time transitions,
+  while the accepted redundant graph constraints reduce longer-horizon drift.
 - **H4 — Clean safety:** the complete method does not materially degrade clean
   full-sequence translation and rotation metrics.
 - **H5 — Irregular-gap robustness:** the complete method has lower absolute
@@ -58,13 +62,15 @@ main method is:
 1. released OpenVO relative-pose inference with the measured timestamp for each
    observed frame pair;
 2. the original cycle-coherence gate;
-3. translation graph refinement with `normal_gain=0`, retaining only the
-   baseline-chord tangent component of the skip-edge correction;
-4. isolated-gap 6-DoF bridging followed by a drift-neutral `0.5 s` reanchor.
+3. a frozen multi-scale safety score equal to the median regular-span value of
+   `||t_direct - t_chain|| / ||t_chain||`;
+4. rejection of the global translation graph when that score exceeds `0.10`;
+5. isolated-gap 6-DoF bridging followed by a drift-neutral `0.5 s` reanchor,
+   whether the global graph is accepted or rejected.
 
-Frozen graph weights, robust loss parameters, coherence gate, gap detector, and
-reanchor duration are the values already used for the directional holdout. They
-must not be retuned using full KITTI 00--10 results.
+Frozen graph weights, robust loss parameters, coherence gate, `0.10`
+scale-consistency threshold, gap detector, and reanchor duration must not be
+retuned using genuine-color KITTI 00--10 results.
 
 The released checkpoint must be identified by hash and configuration in the
 final report. Until its training-data composition is confirmed, results may be
@@ -94,9 +100,15 @@ streams must not be presented as a direct external ranking.
    20% frames removed after exact rounding, separated missing blocks of 1--5
    frames, and both endpoints retained.
 
-The dropout manifest uses base seed `20270201`, is generated without consulting
-images, poses, or model errors, and produces 55 condition-sequence runs. The
-same immutable manifest is used for every method.
+The mixed-input development manifest used base seed `20270201`.  The mandatory
+genuine-color held-out manifest uses the newly pre-registered base seed
+`20271130`, is generated without consulting images, poses, or model errors, and
+produces 55 condition-sequence runs. The same immutable held-out manifest is
+used for every method in the final color table.
+
+The pre-generated manifest is archived as
+`runs/gap_pose_graph/color_holdout_masks_20271130.json` with SHA-256
+`bf61849cbbdc0f09a3a8ddbd7b3dfc90514fa892c67d3bb339eab48078b86aa3`.
 
 ### 4.3 Mandatory temporal reference conditions
 
@@ -123,21 +135,22 @@ added later as cross-dataset validation.
 
 ## 5. Mandatory internal ablation
 
-The following six rows form the main ablation table:
+The following seven rows form the main ablation table:
 
-| ID | Method | Local bridge | Isotropic graph | Directional graph |
-|---|---|---:|---:|---:|
-| A0 | Released OpenVO |  |  |  |
-| A1 | OpenVO + Local | yes |  |  |
-| A2 | OpenVO + Isotropic Graph |  | yes |  |
-| A3 | OpenVO + Directional Graph |  |  | yes |
-| A4 | OpenVO + Isotropic Graph + Local | yes | yes |  |
-| A5 | OpenVO + Directional Graph + Local | yes |  | yes |
+| ID | Method | Local bridge | Translation graph | Scale gate | Direction projection |
+|---|---|---:|---:|---:|---:|
+| A0 | Released OpenVO |  |  |  |  |
+| A1 | OpenVO + Local | yes |  |  |  |
+| A2 | OpenVO + Gated Graph |  | yes |  |  |
+| A3 | OpenVO + Gated Graph + Local | yes | yes |  |  |
+| A4 | OpenVO + Directional Graph |  | yes |  | yes |
+| A5 | OpenVO + Directional Graph + Local | yes | yes |  | yes |
+| A6 | OpenVO + Scale-Consistent Graph + Local | yes | yes | yes |  |
 
-`A5` is the complete method. Every row reuses the same exact-condition OpenVO
-edge predictions. The ungated graph and the earlier `30 deg/s AND 20%` hard
-gate are reported as negative/supplementary ablations, not promoted to main
-methods.
+`A6` is the complete method. Every row reuses the same exact-condition OpenVO
+edge predictions. The ungated graph, metric-depth reprojection selector, simple
+2.5% correction clipping, and the earlier `30 deg/s AND 20%` hard gate are
+reported as negative/control ablations rather than promoted to the main method.
 
 The ablation must be reported for both clean 10 Hz and the frozen 20% irregular
 dropout protocol.
@@ -323,7 +336,7 @@ be reported as observations but not as the primary conclusion.
 ### Tables
 
 1. Released-checkpoint reproduction and clean KITTI 00--10 evaluation.
-2. Six-row internal ablation on clean and irregular dropout conditions.
+2. Seven-row internal ablation on clean and irregular dropout conditions.
 3. External Track M metric-scale comparison.
 4. External Track S calibrated, scale-aligned comparison.
 5. Uniform 10/5/2.5 Hz temporal-reference comparison.
@@ -347,7 +360,7 @@ only evidence.
 
 1. Finish and archive the current clean full KITTI 00--10 run.
 2. Run and archive the frozen 55-condition internal dropout experiment.
-3. Produce the six-row ablation and apply the decision rules before installing
+3. Produce the seven-row ablation and apply the decision rules before installing
    or tuning external systems.
 4. Standardize one KITTI camera stream for every external method.
 5. Reproduce ZeroVO, then DPVO, then ORB-SLAM3 on a short smoke sequence.
@@ -429,3 +442,10 @@ changed after result inspection.
 - **v1.0 — 2026-11-28:** Initial protocol frozen before inspecting full-sequence
   comparison results. Mandatory internal ablation, external baselines, fairness
   tracks, metrics, statistics, claim gates, and execution order established.
+- **v1.1 — 2026-11-30:** Development results showed that direction projection
+  contributed little and did not prevent systematic scale contamination on
+  sequence 01.  Replaced it as the complete method with the ground-truth-free
+  normalized multi-scale translation-consistency gate.  Frozen the `0.10`
+  threshold before genuine-color evaluation and registered new color-validation
+  masks starting at seed `20271130`; retained direction projection, reprojection
+  scoring, and correction clipping as required ablations.

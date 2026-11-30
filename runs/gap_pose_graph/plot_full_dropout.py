@@ -64,7 +64,7 @@ axis.grid(axis="y", alpha=0.25)
 save(figure, "ablation_translation_drift")
 
 
-complete = "directional_combined"
+complete = "scale_consistent"
 per_sequence = [
     row for row in read_csv("per_sequence.csv") if row["method"] == complete
 ]
@@ -81,7 +81,7 @@ save(figure, "complete_method_per_sequence")
 
 
 gap_rows = read_csv("gap_by_length.csv")
-shown_methods = ("baseline", "local", "directional_graph", complete)
+shown_methods = ("baseline", "local", "combined", complete)
 lengths = sorted({
     int(row["missing_frames"])
     for row in gap_rows

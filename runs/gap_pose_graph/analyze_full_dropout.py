@@ -175,9 +175,17 @@ summary["diagnostics"] = {
     "graph_rejected": int(sum(not row["graph_accepted"] for row in validation_rows)),
     "local_bridges": int(sum(row["local_bridge_count"] for row in validation_rows)),
     "combined_bridges": int(sum(row["combined_bridge_count"] for row in validation_rows)),
+    "scale_risk_fallbacks": int(sum(
+        row.get("scale_risk_fallback", False) for row in validation_rows
+    )),
+    "scale_graph_uses": int(sum(
+        row.get("scale_selected_mode")
+        == "scale_consistent_graph_plus_gap_reanchor"
+        for row in validation_rows
+    )),
 }
 
-main = "directional_combined"
+main = "scale_consistent"
 clean_t = summary["methods"][main]["clean"]["translation_percent"]
 dropout_t = summary["methods"][main]["dropout"]["translation_percent"]
 clean_r = summary["methods"][main]["clean"]["rotation_deg_per_100m"]
@@ -235,7 +243,7 @@ lines = [
     "",
     "All parameters and masks were frozen before this analysis. Positive gain means lower error.",
     "",
-    "## Six-method ablation",
+    f"## {len(methods)}-method ablation",
     "",
     "| Method | Clean t_rel | Dropout t_rel | Dropout gain (95% CI) | Dropout r_rel | Dropout ATE | Seq. W/T/L |",
     "|---|---:|---:|---:|---:|---:|---:|",
@@ -272,6 +280,9 @@ lines.extend([
     f"{summary['diagnostics']['graph_rejected']}.",
     f"- Local/combined bridges: {summary['diagnostics']['local_bridges']}/"
     f"{summary['diagnostics']['combined_bridges']}.",
+    f"- Scale-consistency graph uses/fallbacks: "
+    f"{summary['diagnostics']['scale_graph_uses']}/"
+    f"{summary['diagnostics']['scale_risk_fallbacks']}.",
     "",
 ])
 (args.output / "report.md").write_text("\n".join(lines))
