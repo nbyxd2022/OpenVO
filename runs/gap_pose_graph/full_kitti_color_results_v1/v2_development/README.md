@@ -35,3 +35,7 @@ was [33.24%, 55.87%].
 Unconditionally bridging rotation was worse than the frozen 8-degree rule
 (44.31% versus 45.82% `t_rel` gain for the complete system), supporting the
 large-turn rotation gate.  These values are development evidence only.
+
+The post-freeze holdout is preregistered in
+`runs/gap_pose_graph/tgsc_v2_holdout_masks_20271201.json` with SHA-256
+`1c4ab3cd91f6010b1778487c2dd0311c0478595cd37f54d806ce61062e0ee582`.
