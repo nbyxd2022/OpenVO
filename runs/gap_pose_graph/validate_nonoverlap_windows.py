@@ -47,7 +47,7 @@ def aggregate(rows):
     methods = (
         "baseline", "local", "ungated_graph", "gated_graph", "combined",
         "motion_aware", "scale_consistent", "directional_graph",
-        "directional_combined",
+        "directional_combined", "tgsc_v2",
     )
     if not rows:
         return {
@@ -140,6 +140,11 @@ from refine_motion_aware_graph import (  # noqa: E402
 from refine_scale_consistent_graph import (  # noqa: E402
     DEFAULT_NORMALIZED_CYCLE_MEDIAN_THRESHOLD,
     refine_scale_consistent_graph,
+)
+from refine_tgsc_vo import (  # noqa: E402
+    DEFAULT_GAP_FACTOR as TGSC_GAP_FACTOR,
+    DEFAULT_ROTATION_BRIDGE_MIN_DEG as TGSC_ROTATION_BRIDGE_MIN_DEG,
+    refine_tgsc_vo,
 )
 
 selection = json.loads(args.selection.read_text())
@@ -312,6 +317,12 @@ for sequence, sequence_values in selection["sequences"].items():
                 nominal_period=0.1,
                 gap_kwargs={"recovery_s": 0.5},
             )
+            tgsc_v2, tgsc_diagnostics = refine_tgsc_vo(
+                baseline,
+                skip_edges,
+                timestamps_s,
+                nominal_period=0.1,
+            )
             directional_graph, _ = refine_cycle_graph(
                 baseline,
                 skip_edges,
@@ -337,6 +348,7 @@ for sequence, sequence_values in selection["sequences"].items():
                 "directional_combined": directional_variants[
                     "gap_guard_reanchored"
                 ],
+                "tgsc_v2": tgsc_v2,
             }
             if args.trajectory_root is not None and clean:
                 if motion != "full":
@@ -396,6 +408,11 @@ for sequence, sequence_values in selection["sequences"].items():
                 "normalized_cycle_median": scale_diagnostics[
                     "normalized_cycle_median"
                 ],
+                "tgsc_selected_mode": tgsc_diagnostics["selected_mode"],
+                "tgsc_bridge_count": tgsc_diagnostics["bridge_count"],
+                "tgsc_rotation_bridge_count": tgsc_diagnostics[
+                    "rotation_bridge_count"
+                ],
                 "truth_path_m": path_length(truth),
             }
             for method, poses in variants.items():
@@ -420,6 +437,7 @@ for sequence, sequence_values in selection["sequences"].items():
                 "condition": condition,
                 "ATE_baseline_m": row["ATE_baseline_m"],
                 "ATE_gated_graph_m": row["ATE_gated_graph_m"],
+                "ATE_tgsc_v2_m": row["ATE_tgsc_v2_m"],
                 "graph_accepted": row["graph_accepted"],
             }), flush=True)
             if args.max_samples is not None and len(rows) >= args.max_samples:
@@ -472,6 +490,13 @@ report = {
             ),
             "threshold": DEFAULT_NORMALIZED_CYCLE_MEDIAN_THRESHOLD,
             "fallback": "local_gap_reanchor",
+        },
+        "tgsc_v2": {
+            "gap_factor": TGSC_GAP_FACTOR,
+            "rotation_bridge_min_deg": TGSC_ROTATION_BRIDGE_MIN_DEG,
+            "state_update": "persistent SE(3); no forced reanchor",
+            "lookahead": "one retained frame after the gap",
+            "graph_gate": "frozen scale-consistency rule",
         },
         "directional_graph": {
             "normal_gain": 0.0,

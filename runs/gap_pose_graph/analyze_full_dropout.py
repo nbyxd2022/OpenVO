@@ -220,7 +220,7 @@ decision = {
     "clean_rotation_relative_regression": clean_r_regression,
     "dropout_rotation_relative_regression": dropout_r_regression,
     "failure_count_increased": failure_count_increased,
-    "rule_source": "docs/comparison-experiment-protocol.md v1.0",
+    "rule_source": "docs/comparison-experiment-protocol.md v1.1",
 }
 if decision["global_improvement"]:
     decision["supported_claim"] = "global improvement"

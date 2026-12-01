@@ -1,0 +1,130 @@
+{
+  "selection_protocol": {
+    "selection": "complete sequence",
+    "model_outputs_used": false,
+    "ground_truth_used_for_selection": false
+  },
+  "sequences": {
+    "00": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 4540,
+          "frames": 4541,
+          "eligible": true
+        }
+      }
+    },
+    "01": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 1100,
+          "frames": 1101,
+          "eligible": true
+        }
+      }
+    },
+    "02": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 4660,
+          "frames": 4661,
+          "eligible": true
+        }
+      }
+    },
+    "03": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 800,
+          "frames": 801,
+          "eligible": true
+        }
+      }
+    },
+    "04": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 270,
+          "frames": 271,
+          "eligible": true
+        }
+      }
+    },
+    "05": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 2760,
+          "frames": 2761,
+          "eligible": true
+        }
+      }
+    },
+    "06": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 1100,
+          "frames": 1101,
+          "eligible": true
+        }
+      }
+    },
+    "07": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 1100,
+          "frames": 1101,
+          "eligible": true
+        }
+      }
+    },
+    "08": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 4070,
+          "frames": 4071,
+          "eligible": true
+        }
+      }
+    },
+    "09": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 1590,
+          "frames": 1591,
+          "eligible": true
+        }
+      }
+    },
+    "10": {
+      "existing_windows": [],
+      "selected": {
+        "full": {
+          "start": 0,
+          "stop": 1200,
+          "frames": 1201,
+          "eligible": true
+        }
+      }
+    }
+  }
+}

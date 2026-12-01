@@ -37,7 +37,15 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--repo", type=Path, required=True)
 parser.add_argument("--condition-trajectories", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
+parser.add_argument(
+    "--methods",
+    nargs="+",
+    help="Evaluate only these method directories; baseline must be included.",
+)
 args = parser.parse_args()
+
+if args.methods is not None and "baseline" not in args.methods:
+    parser.error("--methods must include baseline")
 
 sys.path.insert(0, str(args.repo / "odom-eval"))
 from kitti_odometry import KittiEvalOdom  # noqa: E402
@@ -53,6 +61,8 @@ for condition_root in sorted(path for path in args.condition_trajectories.iterdi
     methods = {}
     for method_root in sorted(path for path in condition_root.iterdir()
                               if path.is_dir() and path.name not in IGNORED_DIRECTORIES):
+        if args.methods is not None and method_root.name not in args.methods:
+            continue
         method_sequences = {path.stem for path in method_root.glob("*.txt")}
         if method_sequences != truth_sequences:
             raise ValueError(
