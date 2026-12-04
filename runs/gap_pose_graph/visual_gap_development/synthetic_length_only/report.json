@@ -1,0 +1,2380 @@
+{
+  "data": "synthetic four-frame pinhole tracks, not real images or KITTI",
+  "training": false,
+  "mode": "length_only",
+  "ground_truth": "scene generation and evaluation only; not supplied to the optimizer",
+  "summary": {
+    "static": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "correction_outside_trust_region": 4,
+        "no_independent_visual_gain": 1
+      },
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      }
+    },
+    "depth_scale_bias": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "correction_outside_trust_region": 4,
+        "no_independent_visual_gain": 1
+      },
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      }
+    },
+    "outliers": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "correction_outside_trust_region": 4,
+        "no_independent_visual_gain": 1
+      },
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      }
+    },
+    "poor_coverage": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "poor_spatial_coverage": 5
+      },
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      }
+    },
+    "low_parallax": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "low_calibration_parallax": 5
+      },
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      }
+    },
+    "inconsistent_depth": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "no_independent_visual_gain": 2,
+        "inconsistent_depth_or_regular_motion": 3
+      },
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      }
+    },
+    "perfect_bridge": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "no_independent_visual_gain": 5
+      },
+      "before": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "after": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      }
+    },
+    "coherent_dynamic": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "no_independent_visual_gain": 5
+      },
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      }
+    },
+    "regular_scale_bias": {
+      "cases": 5,
+      "accepted": 0,
+      "reasons": {
+        "no_independent_visual_gain": 5
+      },
+      "before": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      }
+    }
+  },
+  "rows": [
+    {
+      "scenario": "static",
+      "seed": 0,
+      "runtime_ms": 8.016359000066586,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 229,
+        "fit_tracks": 171,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 4.569444403585594,
+        "depth_scale": 1.0013030098113238,
+        "calibration_validation_px": 0.16949292174692482,
+        "length_ratio": 1.4999999999999991,
+        "rotation_correction_deg": 0.0,
+        "nfev": 13
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 1,
+      "runtime_ms": 6.807782000123552,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 232,
+        "fit_tracks": 174,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 5.763930150954314,
+        "depth_scale": 1.0017436123729158,
+        "calibration_validation_px": 0.15777712904431507,
+        "length_ratio": 1.5,
+        "rotation_correction_deg": 0.0,
+        "nfev": 14
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 2,
+      "runtime_ms": 6.928706000053353,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 223,
+        "fit_tracks": 167,
+        "validation_tracks": 56,
+        "calibration_parallax_px": 5.325358453145619,
+        "depth_scale": 0.9991240773294359,
+        "calibration_validation_px": 0.1885760519233754,
+        "length_ratio": 1.5,
+        "rotation_correction_deg": 0.0,
+        "nfev": 16
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 3,
+      "runtime_ms": 8.550115000161895,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 226,
+        "fit_tracks": 169,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.619590019788292,
+        "depth_scale": 1.0010240645608237,
+        "calibration_validation_px": 0.2057720369355839,
+        "length_ratio": 1.499143837237918,
+        "rotation_correction_deg": 0.0,
+        "nfev": 19
+      }
+    },
+    {
+      "scenario": "static",
+      "seed": 4,
+      "runtime_ms": 8.859302000018943,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 228,
+        "fit_tracks": 171,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.30048374675201,
+        "depth_scale": 1.001485802600984,
+        "calibration_validation_px": 0.16304458942184455,
+        "length_ratio": 1.481097176035051,
+        "rotation_correction_deg": 0.0,
+        "nfev": 18,
+        "validation_before_px": [
+          14.646994179375328,
+          15.549013792813327
+        ],
+        "validation_after_px": [
+          13.485204828932504,
+          14.002967936737434
+        ],
+        "validation_inlier_fraction": 0.017543859649122806
+      }
+    },
+    {
+      "scenario": "depth_scale_bias",
+      "seed": 0,
+      "runtime_ms": 7.381147999694804,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 229,
+        "fit_tracks": 171,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 4.569444403585594,
+        "depth_scale": 0.7152164364955221,
+        "calibration_validation_px": 0.16949292805010813,
+        "length_ratio": 1.4999999999999991,
+        "rotation_correction_deg": 0.0,
+        "nfev": 13
+      }
+    },
+    {
+      "scenario": "depth_scale_bias",
+      "seed": 1,
+      "runtime_ms": 7.601861999773973,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 232,
+        "fit_tracks": 174,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 5.763930150954314,
+        "depth_scale": 0.7155311521561626,
+        "calibration_validation_px": 0.1577771254051087,
+        "length_ratio": 1.5,
+        "rotation_correction_deg": 0.0,
+        "nfev": 14
+      }
+    },
+    {
+      "scenario": "depth_scale_bias",
+      "seed": 2,
+      "runtime_ms": 8.24765799961824,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 223,
+        "fit_tracks": 167,
+        "validation_tracks": 56,
+        "calibration_parallax_px": 5.325358453145619,
+        "depth_scale": 0.7136600545973845,
+        "calibration_validation_px": 0.18857605553119652,
+        "length_ratio": 1.5,
+        "rotation_correction_deg": 0.0,
+        "nfev": 16
+      }
+    },
+    {
+      "scenario": "depth_scale_bias",
+      "seed": 3,
+      "runtime_ms": 8.952611000040633,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 226,
+        "fit_tracks": 169,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.619590019788292,
+        "depth_scale": 0.7150171901740007,
+        "calibration_validation_px": 0.2057720333680004,
+        "length_ratio": 1.4991438403354989,
+        "rotation_correction_deg": 0.0,
+        "nfev": 19
+      }
+    },
+    {
+      "scenario": "depth_scale_bias",
+      "seed": 4,
+      "runtime_ms": 10.027874000115844,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 228,
+        "fit_tracks": 171,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.30048374675201,
+        "depth_scale": 0.7153470021622164,
+        "calibration_validation_px": 0.1630445896186155,
+        "length_ratio": 1.4810971792304088,
+        "rotation_correction_deg": 0.0,
+        "nfev": 18,
+        "validation_before_px": [
+          14.64699418485137,
+          15.54901379746503
+        ],
+        "validation_after_px": [
+          13.485204765894911,
+          14.002967941588913
+        ],
+        "validation_inlier_fraction": 0.017543859649122806
+      }
+    },
+    {
+      "scenario": "outliers",
+      "seed": 0,
+      "runtime_ms": 7.806930999777251,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 228,
+        "fit_tracks": 171,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 4.5423722331796,
+        "depth_scale": 1.0005643641939084,
+        "calibration_validation_px": 0.16708031136638196,
+        "length_ratio": 1.4915103361760156,
+        "rotation_correction_deg": 0.0,
+        "nfev": 18
+      }
+    },
+    {
+      "scenario": "outliers",
+      "seed": 1,
+      "runtime_ms": 6.7208300001766474,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 231,
+        "fit_tracks": 173,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 5.753704947844421,
+        "depth_scale": 1.0015483418644702,
+        "calibration_validation_px": 0.168447524314496,
+        "length_ratio": 1.5,
+        "rotation_correction_deg": 0.0,
+        "nfev": 14
+      }
+    },
+    {
+      "scenario": "outliers",
+      "seed": 2,
+      "runtime_ms": 7.686578000175359,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 223,
+        "fit_tracks": 167,
+        "validation_tracks": 56,
+        "calibration_parallax_px": 5.325358453145619,
+        "depth_scale": 0.9991240773294359,
+        "calibration_validation_px": 0.1885760519233754,
+        "length_ratio": 1.4944239027081543,
+        "rotation_correction_deg": 0.0,
+        "nfev": 18
+      }
+    },
+    {
+      "scenario": "outliers",
+      "seed": 3,
+      "runtime_ms": 8.107815000130358,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "correction_outside_trust_region",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 226,
+        "fit_tracks": 169,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.619590019788292,
+        "depth_scale": 1.0010240645608237,
+        "calibration_validation_px": 0.2057720369355839,
+        "length_ratio": 1.4962951806006226,
+        "rotation_correction_deg": 0.0,
+        "nfev": 18
+      }
+    },
+    {
+      "scenario": "outliers",
+      "seed": 4,
+      "runtime_ms": 7.653487999959907,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 227,
+        "fit_tracks": 170,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.283746048296823,
+        "depth_scale": 1.0014157680317057,
+        "calibration_validation_px": 0.20888930546125994,
+        "length_ratio": 1.473244435506219,
+        "rotation_correction_deg": 0.0,
+        "nfev": 17,
+        "validation_before_px": [
+          16.223077482886946,
+          15.577686814920426
+        ],
+        "validation_after_px": [
+          13.675873009872879,
+          14.215001747660589
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "poor_coverage",
+      "seed": 0,
+      "runtime_ms": 0.3787619998547598,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "poor_spatial_coverage",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60
+      }
+    },
+    {
+      "scenario": "poor_coverage",
+      "seed": 1,
+      "runtime_ms": 0.44544299998960923,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "poor_spatial_coverage",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60
+      }
+    },
+    {
+      "scenario": "poor_coverage",
+      "seed": 2,
+      "runtime_ms": 0.3454710004007211,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "poor_spatial_coverage",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60
+      }
+    },
+    {
+      "scenario": "poor_coverage",
+      "seed": 3,
+      "runtime_ms": 0.33114100006059743,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "poor_spatial_coverage",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60
+      }
+    },
+    {
+      "scenario": "poor_coverage",
+      "seed": 4,
+      "runtime_ms": 0.38229700021474855,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "poor_spatial_coverage",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60
+      }
+    },
+    {
+      "scenario": "low_parallax",
+      "seed": 0,
+      "runtime_ms": 0.5911620000915718,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "low_calibration_parallax",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60,
+        "calibration_parallax_px": 0.1610501675925642
+      }
+    },
+    {
+      "scenario": "low_parallax",
+      "seed": 1,
+      "runtime_ms": 0.569930999972712,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "low_calibration_parallax",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60,
+        "calibration_parallax_px": 0.17932893062785132
+      }
+    },
+    {
+      "scenario": "low_parallax",
+      "seed": 2,
+      "runtime_ms": 0.5984929998703592,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "low_calibration_parallax",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60,
+        "calibration_parallax_px": 0.1807928426597826
+      }
+    },
+    {
+      "scenario": "low_parallax",
+      "seed": 3,
+      "runtime_ms": 0.5648229998769239,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "low_calibration_parallax",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60,
+        "calibration_parallax_px": 0.1802104471991426
+      }
+    },
+    {
+      "scenario": "low_parallax",
+      "seed": 4,
+      "runtime_ms": 0.6434919996536337,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "low_calibration_parallax",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 240,
+        "fit_tracks": 180,
+        "validation_tracks": 60,
+        "calibration_parallax_px": 0.18392265249420242
+      }
+    },
+    {
+      "scenario": "inconsistent_depth",
+      "seed": 0,
+      "runtime_ms": 8.126614000047994,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 229,
+        "fit_tracks": 171,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 4.569444403585594,
+        "depth_scale": 0.9371020661755493,
+        "calibration_validation_px": 1.5242692175051218,
+        "length_ratio": 1.4547449497228333,
+        "rotation_correction_deg": 0.0,
+        "nfev": 16,
+        "validation_before_px": [
+          14.576651019596547,
+          15.57368554565325
+        ],
+        "validation_after_px": [
+          14.626592016172264,
+          16.01703635938287
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "inconsistent_depth",
+      "seed": 1,
+      "runtime_ms": 2.0952650002072915,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "inconsistent_depth_or_regular_motion",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 232,
+        "fit_tracks": 174,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 5.763930150954314,
+        "depth_scale": 1.044626635622536,
+        "calibration_validation_px": 2.4580193418374603
+      }
+    },
+    {
+      "scenario": "inconsistent_depth",
+      "seed": 2,
+      "runtime_ms": 2.2084050001467403,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "inconsistent_depth_or_regular_motion",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 223,
+        "fit_tracks": 167,
+        "validation_tracks": 56,
+        "calibration_parallax_px": 5.325358453145619,
+        "depth_scale": 1.1563232651574735,
+        "calibration_validation_px": 2.1437821744953336
+      }
+    },
+    {
+      "scenario": "inconsistent_depth",
+      "seed": 3,
+      "runtime_ms": 7.93109899996125,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 226,
+        "fit_tracks": 169,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.619590019788292,
+        "depth_scale": 1.1530203710146336,
+        "calibration_validation_px": 1.8476516043064863,
+        "length_ratio": 1.4362419799206472,
+        "rotation_correction_deg": 0.0,
+        "nfev": 17,
+        "validation_before_px": [
+          14.190230069009015,
+          14.655513103272156
+        ],
+        "validation_after_px": [
+          13.262554813942671,
+          13.836909777786026
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "inconsistent_depth",
+      "seed": 4,
+      "runtime_ms": 2.220983999905002,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "inconsistent_depth_or_regular_motion",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 228,
+        "fit_tracks": 171,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.30048374675201,
+        "depth_scale": 1.1182507562123112,
+        "calibration_validation_px": 1.4756265135292026
+      }
+    },
+    {
+      "scenario": "perfect_bridge",
+      "seed": 0,
+      "runtime_ms": 4.267544999947859,
+      "before": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "after": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 229,
+        "fit_tracks": 171,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 4.569444403585594,
+        "depth_scale": 1.0013030098113238,
+        "calibration_validation_px": 0.16949292174692482,
+        "length_ratio": 1.0014528041553357,
+        "rotation_correction_deg": 0.0,
+        "nfev": 4,
+        "validation_before_px": [
+          0.1926903659248766,
+          0.17170641113596125
+        ],
+        "validation_after_px": [
+          0.20093269079664122,
+          0.16954468465306302
+        ],
+        "validation_inlier_fraction": 1.0
+      }
+    },
+    {
+      "scenario": "perfect_bridge",
+      "seed": 1,
+      "runtime_ms": 4.237179000028846,
+      "before": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "after": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 232,
+        "fit_tracks": 174,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 5.763930150954314,
+        "depth_scale": 1.0017436123729158,
+        "calibration_validation_px": 0.15777712904431507,
+        "length_ratio": 1.0017290896355744,
+        "rotation_correction_deg": 0.0,
+        "nfev": 4,
+        "validation_before_px": [
+          0.17650957504194736,
+          0.1915244722998552
+        ],
+        "validation_after_px": [
+          0.19616430059203277,
+          0.18884502096154815
+        ],
+        "validation_inlier_fraction": 1.0
+      }
+    },
+    {
+      "scenario": "perfect_bridge",
+      "seed": 2,
+      "runtime_ms": 3.4741069998744933,
+      "before": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "after": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 223,
+        "fit_tracks": 167,
+        "validation_tracks": 56,
+        "calibration_parallax_px": 5.325358453145619,
+        "depth_scale": 0.9991240773294359,
+        "calibration_validation_px": 0.1885760519233754,
+        "length_ratio": 0.9991295799134777,
+        "rotation_correction_deg": 0.0,
+        "nfev": 4,
+        "validation_before_px": [
+          0.1649665435034819,
+          0.17410450391610457
+        ],
+        "validation_after_px": [
+          0.1682081034169487,
+          0.1671691971124275
+        ],
+        "validation_inlier_fraction": 1.0
+      }
+    },
+    {
+      "scenario": "perfect_bridge",
+      "seed": 3,
+      "runtime_ms": 3.2454319998578285,
+      "before": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "after": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 226,
+        "fit_tracks": 169,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.619590019788292,
+        "depth_scale": 1.0010240645608237,
+        "calibration_validation_px": 0.2057720369355839,
+        "length_ratio": 1.0010747833083269,
+        "rotation_correction_deg": 0.0,
+        "nfev": 4,
+        "validation_before_px": [
+          0.19552790483682278,
+          0.23653982230537438
+        ],
+        "validation_after_px": [
+          0.17842212867464324,
+          0.21159563939180587
+        ],
+        "validation_inlier_fraction": 1.0
+      }
+    },
+    {
+      "scenario": "perfect_bridge",
+      "seed": 4,
+      "runtime_ms": 3.571433999695728,
+      "before": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "after": {
+        "translation_m": 0.0,
+        "rotation_deg": 0.0
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 228,
+        "fit_tracks": 171,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.30048374675201,
+        "depth_scale": 1.001485802600984,
+        "calibration_validation_px": 0.16304458942184455,
+        "length_ratio": 1.0014744407405367,
+        "rotation_correction_deg": 0.0,
+        "nfev": 4,
+        "validation_before_px": [
+          0.1941709275872519,
+          0.1718292937205234
+        ],
+        "validation_after_px": [
+          0.17178825355302738,
+          0.16542288425036214
+        ],
+        "validation_inlier_fraction": 1.0
+      }
+    },
+    {
+      "scenario": "coherent_dynamic",
+      "seed": 0,
+      "runtime_ms": 7.144258999687736,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 232,
+        "fit_tracks": 174,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 4.575933894293847,
+        "depth_scale": 1.0012764794110711,
+        "calibration_validation_px": 0.17660309490504783,
+        "length_ratio": 1.1930651084491917,
+        "rotation_correction_deg": 0.0,
+        "nfev": 14,
+        "validation_before_px": [
+          13.894879396684228,
+          14.319505480454001
+        ],
+        "validation_after_px": [
+          14.070711285616438,
+          14.765463334940229
+        ],
+        "validation_inlier_fraction": 0.017241379310344827
+      }
+    },
+    {
+      "scenario": "coherent_dynamic",
+      "seed": 1,
+      "runtime_ms": 6.898878999891167,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 233,
+        "fit_tracks": 174,
+        "validation_tracks": 59,
+        "calibration_parallax_px": 5.774155354064207,
+        "depth_scale": 1.001214291551522,
+        "calibration_validation_px": 0.1688497302606572,
+        "length_ratio": 1.160237174611914,
+        "rotation_correction_deg": 0.0,
+        "nfev": 15,
+        "validation_before_px": [
+          12.846774409098737,
+          13.1611198108931
+        ],
+        "validation_after_px": [
+          11.039637163402768,
+          11.354619714072356
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "coherent_dynamic",
+      "seed": 2,
+      "runtime_ms": 7.460507999894617,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 233,
+        "fit_tracks": 174,
+        "validation_tracks": 59,
+        "calibration_parallax_px": 5.474979450240497,
+        "depth_scale": 1.002010139951731,
+        "calibration_validation_px": 0.16356354026248365,
+        "length_ratio": 1.1803495878481132,
+        "rotation_correction_deg": 0.0,
+        "nfev": 16,
+        "validation_before_px": [
+          13.667571462962124,
+          13.891748660190816
+        ],
+        "validation_after_px": [
+          11.692944156154754,
+          11.84230329389434
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "coherent_dynamic",
+      "seed": 3,
+      "runtime_ms": 5.501579999872774,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 230,
+        "fit_tracks": 172,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 5.736363597191701,
+        "depth_scale": 1.0000766891412536,
+        "calibration_validation_px": 0.22667092307225278,
+        "length_ratio": 1.1411051893970252,
+        "rotation_correction_deg": 0.0,
+        "nfev": 11,
+        "validation_before_px": [
+          13.087128033102514,
+          13.539131786758507
+        ],
+        "validation_after_px": [
+          11.857192786404632,
+          12.1985861520678
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "coherent_dynamic",
+      "seed": 4,
+      "runtime_ms": 7.062866000069334,
+      "before": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.28864511081949756,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 235,
+        "fit_tracks": 176,
+        "validation_tracks": 59,
+        "calibration_parallax_px": 5.481666108517353,
+        "depth_scale": 1.0014287168366047,
+        "calibration_validation_px": 0.1610641115504441,
+        "length_ratio": 1.130711526716192,
+        "rotation_correction_deg": 0.0,
+        "nfev": 15,
+        "validation_before_px": [
+          13.15841795425141,
+          13.39771959342353
+        ],
+        "validation_after_px": [
+          12.170379224778948,
+          12.569596237201063
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "regular_scale_bias",
+      "seed": 0,
+      "runtime_ms": 7.739077999758592,
+      "before": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 229,
+        "fit_tracks": 171,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 4.569444403585594,
+        "depth_scale": 1.1014333089211519,
+        "calibration_validation_px": 0.1694929133853887,
+        "length_ratio": 1.4144322048277278,
+        "rotation_correction_deg": 0.0,
+        "nfev": 17,
+        "validation_before_px": [
+          15.450635861188559,
+          16.103714373773556
+        ],
+        "validation_after_px": [
+          13.137664737327466,
+          13.478082691003305
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "regular_scale_bias",
+      "seed": 1,
+      "runtime_ms": 8.97359200007486,
+      "before": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 232,
+        "fit_tracks": 174,
+        "validation_tracks": 58,
+        "calibration_parallax_px": 5.763930150954314,
+        "depth_scale": 1.101917973419784,
+        "calibration_validation_px": 0.1577771300199603,
+        "length_ratio": 1.4039668851898213,
+        "rotation_correction_deg": 0.0,
+        "nfev": 18,
+        "validation_before_px": [
+          16.34735235428964,
+          17.24530618765789
+        ],
+        "validation_after_px": [
+          11.427804816231593,
+          11.789468806539755
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "regular_scale_bias",
+      "seed": 2,
+      "runtime_ms": 7.137048999993567,
+      "before": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 223,
+        "fit_tracks": 167,
+        "validation_tracks": 56,
+        "calibration_parallax_px": 5.325358453145619,
+        "depth_scale": 1.0990364864495072,
+        "calibration_validation_px": 0.18857604682930776,
+        "length_ratio": 1.3930468373982083,
+        "rotation_correction_deg": 0.0,
+        "nfev": 14,
+        "validation_before_px": [
+          15.365007856289228,
+          15.876683477519688
+        ],
+        "validation_after_px": [
+          11.408506717959858,
+          11.544297887890174
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "regular_scale_bias",
+      "seed": 3,
+      "runtime_ms": 7.6202390000617015,
+      "before": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 226,
+        "fit_tracks": 169,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.619590019788292,
+        "depth_scale": 1.101126472317814,
+        "calibration_validation_px": 0.2057720344283266,
+        "length_ratio": 1.3887249320732613,
+        "rotation_correction_deg": 0.0,
+        "nfev": 14,
+        "validation_before_px": [
+          14.937094694543315,
+          15.488359801922362
+        ],
+        "validation_after_px": [
+          12.524659881289772,
+          13.071426378935836
+        ],
+        "validation_inlier_fraction": 0.0
+      }
+    },
+    {
+      "scenario": "regular_scale_bias",
+      "seed": 4,
+      "runtime_ms": 7.284852000339015,
+      "before": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "after": {
+        "translation_m": 0.07216127770487445,
+        "rotation_deg": 1.5297058540778352
+      },
+      "diagnostic": {
+        "accepted": false,
+        "reason": "no_independent_visual_gain",
+        "mode": "length_only",
+        "config": {
+          "min_tracks": 48,
+          "min_cells": 6,
+          "pixel_sigma": 1.0,
+          "inlier_px": 3.0,
+          "min_inlier_fraction": 0.65,
+          "min_parallax_px": 1.0,
+          "max_validation_median_px": 2.0,
+          "min_validation_gain": 0.1,
+          "min_validation_gain_px": 0.1,
+          "log_length_prior_sigma": 0.15,
+          "rotation_prior_sigma_deg": 2.0,
+          "max_length_ratio": 1.5,
+          "max_rotation_deg": 5.0,
+          "max_depth_scale": 2.0,
+          "min_information_singular_value": 1.0,
+          "min_information_ratio": 0.01,
+          "max_nfev": 100
+        },
+        "input_tracks": 240,
+        "valid_tracks": 228,
+        "fit_tracks": 171,
+        "validation_tracks": 57,
+        "calibration_parallax_px": 5.30048374675201,
+        "depth_scale": 1.1016343813681138,
+        "calibration_validation_px": 0.16304458879502035,
+        "length_ratio": 1.3720078591692113,
+        "rotation_correction_deg": 0.0,
+        "nfev": 15,
+        "validation_before_px": [
+          14.494747793572651,
+          14.877077745359369
+        ],
+        "validation_after_px": [
+          13.484033279019043,
+          14.00306889393879
+        ],
+        "validation_inlier_fraction": 0.017543859649122806
+      }
+    }
+  ]
+}
